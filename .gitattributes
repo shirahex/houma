@@ -1,0 +1,7 @@
+# Containers run Linux: a CRLF in a shell script would stop them from starting.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
