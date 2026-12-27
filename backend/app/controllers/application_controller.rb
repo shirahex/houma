@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::API
   include ErrorResponses
   include Authentication
+  include Positions
 
   # Rails can copy the JSON body under a key named after the controller. This API does not use it.
   wrap_parameters false
