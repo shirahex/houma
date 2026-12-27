@@ -12,6 +12,10 @@ module ErrorResponses
                    status: :unprocessable_content, fields: fields_with_errors(error.document))
     end
 
+    rescue_from Mongoid::Errors::DocumentNotFound do
+      render_error(:not_found, "This resource does not exist.", status: :not_found)
+    end
+
     rescue_from ActionDispatch::Http::Parameters::ParseError do
       render_error(:malformed_json, "The request body is not valid JSON.", status: :bad_request)
     end
