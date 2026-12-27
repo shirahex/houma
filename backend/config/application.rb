@@ -11,5 +11,12 @@ module Houma
   class Application < Rails::Application
     config.load_defaults 8.1
     config.api_only = true
+
+    # API mode removes cookies. The session needs them: it lives in one encrypted cookie
+    # that JavaScript cannot read.
+    config.session_store :cookie_store, key: "_houma_session", httponly: true, same_site: :lax,
+                                        secure: Rails.env.production?
+    config.middleware.use ActionDispatch::Cookies
+    config.middleware.use config.session_store, config.session_options
   end
 end
