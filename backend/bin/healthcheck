@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# Used by Docker Compose: the slim image has no curl.
+require "net/http"
+
+response = Net::HTTP.get_response("localhost", "/api/v1/health", 3000)
+exit response.is_a?(Net::HTTPSuccess)

@@ -1,0 +1,11 @@
+<% %w[development test production].each do |environment| %>
+<%= environment %>:
+  clients:
+    default:
+      hosts:
+        - <%= ENV.fetch("MONGODB_HOST", "localhost:27017") %>
+      database: houma_<%= environment %>
+      options:
+        # Fail quickly when MongoDB is down. The default keeps the user waiting for 30 seconds.
+        server_selection_timeout: 5
+<% end %>

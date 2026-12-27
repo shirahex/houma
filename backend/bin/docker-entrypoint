@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# A container that was killed leaves this file behind, and Rails then refuses to start.
+rm -f tmp/pids/server.pid
+
+if [ "$1 $2" = "bin/rails server" ]; then
+  bin/rails db:mongoid:create_indexes
+fi
+
+exec "$@"
