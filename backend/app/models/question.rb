@@ -18,7 +18,7 @@ class Question
 
   index({ location: "2dsphere" })
 
-  # Not stored: it depends on who is looking. NearbyQuestions and QuestionsController fill it.
+  # Not stored: it depends on who is looking.
   attr_accessor :distance_m
 
   validates :title, presence: true, length: { maximum: 120 }
@@ -26,6 +26,17 @@ class Question
   validates :place_name, presence: true, length: { maximum: 60 }
   validates :location, presence: true
   validates :reach_km, inclusion: { in: REACHES_KM }
+
+  # The questions with these ids, in the same order, with their authors.
+  def self.in_order(ids)
+    by_id = includes(:author).in(id: ids).index_by(&:id)
+
+    ids.filter_map { |id| by_id[id] }
+  end
+
+  def measure_from(position)
+    self.distance_m = position&.distance_to(location)
+  end
 
   def title=(value)
     super(value.to_s.squish)
