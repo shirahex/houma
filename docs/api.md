@@ -23,9 +23,11 @@ Every error has the same shape. `code` is stable and made for programs, `message
 | 400 | `malformed_json` | The body is not valid JSON |
 | 401 | `sign_in_required` | The route needs an account |
 | 401 | `invalid_credentials` | Wrong email or wrong password, the answer does not say which |
+| 404 | `not_found` | Nothing has this id |
 | 409 | `email_taken` | The email already has an account |
 | 415 | `json_required` | A `POST` without `Content-Type: application/json` |
 | 422 | `validation_failed` | At least one field is not valid |
+| 422 | `location_required` | The list of questions needs a valid `lat` and `lng` |
 | 429 | `too_many_requests` | More than 10 sign-in attempts in 3 minutes, for one email and one IP address |
 | 503 | `service_unavailable` | MongoDB does not answer |
 
@@ -45,6 +47,49 @@ The session is one encrypted cookie, sent by the server at sign-up and at sign-i
 ```
 
 `display_name` is `null` when the user did not give one.
+
+## Questions
+
+| Method | Route | Account | Success |
+|---|---|---|---|
+| GET | `/questions?lat=&lng=&radius_km=&page=` | | 200, one page of questions, the closest first |
+| GET | `/questions/:id?lat=&lng=` | | 200, the question. `lat` and `lng` are optional |
+| POST | `/questions` | needed | 201, the question |
+
+`radius_km` is 10 by default and 50 at most. A page has 20 questions. Two questions at the same distance are sorted by id, so no question is repeated or lost between two pages.
+
+```json
+{ "questions": [], "page": 1, "next_page": false }
+```
+
+To create a question:
+
+```json
+{
+  "title": "Une pharmacie ouverte la nuit ?",
+  "content": "Je viens d'arriver dans le quartier.",
+  "place_name": "Gauthier",
+  "location": { "lat": 33.58983, "lng": -7.63063 },
+  "reach_km": 3
+}
+```
+
+`reach_km` is 1, 3 or 10 (the default): people within this distance can answer. The other fields are required. The limits are 120 characters for `title`, 2000 for `content` and 60 for `place_name`.
+
+The answer adds these fields:
+
+```json
+{
+  "id": "6b319c68925e0590ee05de81",
+  "distance_m": 310,
+  "answers_count": 0,
+  "favorites_count": 0,
+  "author": { "id": "6b319c68925e0590ee05de80", "display_name": null },
+  "created_at": "2026-12-28T00:10:00Z"
+}
+```
+
+`distance_m` is a straight line, in metres. It is `null` when the request has no position.
 
 ## Health
 
