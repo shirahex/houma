@@ -23,11 +23,12 @@ Every error has the same shape. `code` is stable and made for programs, `message
 | 400 | `malformed_json` | The body is not valid JSON |
 | 401 | `sign_in_required` | The route needs an account |
 | 401 | `invalid_credentials` | Wrong email or wrong password, the answer does not say which |
+| 403 | `too_far` | The person is outside the reach of the question |
 | 404 | `not_found` | Nothing has this id |
 | 409 | `email_taken` | The email already has an account |
 | 415 | `json_required` | A `POST` without `Content-Type: application/json` |
 | 422 | `validation_failed` | At least one field is not valid |
-| 422 | `location_required` | The list of questions needs a valid `lat` and `lng` |
+| 422 | `location_required` | The list of questions and a new answer need a valid `lat` and `lng` |
 | 429 | `too_many_requests` | More than 10 sign-in attempts in 3 minutes, for one email and one IP address |
 | 503 | `service_unavailable` | MongoDB does not answer |
 
@@ -82,14 +83,51 @@ The answer adds these fields:
 {
   "id": "6b319c68925e0590ee05de81",
   "distance_m": 310,
+  "within_reach": true,
   "answers_count": 0,
   "favorites_count": 0,
+  "favorite": false,
   "author": { "id": "6b319c68925e0590ee05de80", "display_name": null },
   "created_at": "2026-12-28T00:10:00Z"
 }
 ```
 
-`distance_m` is a straight line, in metres. It is `null` when the request has no position.
+`distance_m` is a straight line, in metres. `within_reach` says if someone at this position can answer. Both are `null` when the request has no position. `favorite` says if the current user likes the question.
+
+## Answers
+
+| Method | Route | Account | Success |
+|---|---|---|---|
+| GET | `/questions/:id/answers?page=` | | 200, one page of 20 answers, the oldest first |
+| POST | `/questions/:id/answers` | needed | 201, the answer |
+
+```json
+{ "content": "Oui, au coin de la rue.", "location": { "lat": 33.58961, "lng": -7.6407 } }
+```
+
+The server measures the distance from `location` to the question. It answers 403 `too_far` beyond `reach_km`. The exact limit is accepted. The author of a question follows the same rule.
+
+```json
+{
+  "id": "6b319c68925e0590ee05de82",
+  "content": "Oui, au coin de la rue.",
+  "distance_m": 900,
+  "author": { "id": "6b319c68925e0590ee05de83", "display_name": "Salma" },
+  "created_at": "2026-12-28T00:12:00Z"
+}
+```
+
+The position is never stored. Only the distance is kept, rounded to 100 m.
+
+## Favorites
+
+| Method | Route | Account | Success |
+|---|---|---|---|
+| PUT | `/questions/:id/favorite` | needed | 204, liked |
+| DELETE | `/questions/:id/favorite` | needed | 204, not liked |
+| GET | `/favorites?lat=&lng=&page=` | needed | 200, one page of questions, the last like first |
+
+Repeating a `PUT` or a `DELETE` changes nothing. `GET /favorites` has the same shape as `GET /questions`. `lat` and `lng` are optional.
 
 ## Health
 
