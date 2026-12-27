@@ -74,6 +74,15 @@ RSpec.describe "/api/v1/questions" do
       expect(json).to include("page" => 1, "next_page" => false)
     end
 
+    it "says if the visitor is close enough to answer" do
+      create_question(title: "too far", reach_km: 1, location: north_of_center(1_500))
+      create_question(title: "close enough", reach_km: 3, location: north_of_center(2_000))
+
+      get "/api/v1/questions", params: { lat: 33.595, lng: -7.61866 }
+
+      expect(json["questions"].pluck("title", "within_reach")).to eq([ [ "too far", false ], [ "close enough", true ] ])
+    end
+
     it "never shows the email of an author" do
       create_question(author: create_user(email: "private@example.com"))
 

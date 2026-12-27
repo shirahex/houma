@@ -4,12 +4,11 @@ module Api
       before_action :require_sign_in, only: :create
 
       def index
-        center = GeoPoint.parse(params[:lat], params[:lng])
-        return render_location_required unless center
+        return render_location_required unless position_in_url
 
-        nearby = NearbyQuestions.new(center:, radius_km: params[:radius_km], page: params[:page])
+        nearby = NearbyQuestions.new(center: position_in_url, radius_km: params[:radius_km], page: params[:page])
         render json: {
-          questions: nearby.questions.map { |question| QuestionSerializer.new(question) },
+          questions: QuestionSerializer.list(nearby.questions, user: current_user),
           page: nearby.page,
           next_page: nearby.next_page?
         }
@@ -17,30 +16,22 @@ module Api
 
       def show
         question = Question.find(params[:id])
-        viewer = GeoPoint.parse(params[:lat], params[:lng])
-        question.distance_m = viewer.distance_to(question.location) if viewer
+        question.measure_from(position_in_url)
 
-        render json: QuestionSerializer.new(question)
+        render json: QuestionSerializer.list([ question ], user: current_user).first
       end
 
       def create
         question = Question.create!(question_params)
 
-        render json: QuestionSerializer.new(question), status: :created
+        render json: QuestionSerializer.new(question, favorite: false), status: :created
       end
 
       private
 
       def question_params
-        fields = params.permit(:title, :content, :place_name, :reach_km, location: [ :lat, :lng ])
-        location = GeoPoint.parse(fields.dig(:location, :lat), fields.dig(:location, :lng))
-
-        fields.merge(location:, author: current_user)
-      end
-
-      def render_location_required
-        render_error(:location_required, "Give a valid lat and lng to sort the questions by distance.",
-                     status: :unprocessable_content)
+        params.permit(:title, :content, :place_name, :reach_km)
+              .merge(location: position_in_body, author: current_user)
       end
     end
   end

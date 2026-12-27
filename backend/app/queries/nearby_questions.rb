@@ -1,29 +1,21 @@
 # One page of the questions around a point, the closest first.
 # MongoDB measures, filters and sorts. Ruby only receives the questions of the page.
 class NearbyQuestions
-  PAGE_SIZE = 20
+  include Paginated
+
   DEFAULT_RADIUS_KM = 10
   MAX_RADIUS_KM = 50
-
-  attr_reader :page
 
   def initialize(center:, radius_km: nil, page: nil)
     @center = center
     @radius_km = (radius_km.presence || DEFAULT_RADIUS_KM).to_f.clamp(0, MAX_RADIUS_KM)
-    @page = page.to_i.clamp(1, 1_000)
+    self.page = page
   end
 
   def questions
-    found = rows.first(PAGE_SIZE)
-    by_id = Question.includes(:author).in(id: found.pluck("_id")).index_by(&:id)
+    distances = rows_of_page.to_h { |row| [ row["_id"], row["distance_m"] ] }
 
-    found.filter_map do |row|
-      by_id[row["_id"]]&.tap { |question| question.distance_m = row["distance_m"] }
-    end
-  end
-
-  def next_page?
-    rows.size > PAGE_SIZE
+    Question.in_order(distances.keys).each { |question| question.distance_m = distances[question.id] }
   end
 
   private
@@ -42,8 +34,7 @@ class NearbyQuestions
       } },
       # Two questions at the same distance keep the same order on every page.
       { "$sort" => { "distance_m" => 1, "_id" => 1 } },
-      { "$skip" => (page - 1) * PAGE_SIZE },
-      # One more than the page, to know if there is a next one without counting everything.
+      { "$skip" => offset },
       { "$limit" => PAGE_SIZE + 1 },
       { "$project" => { "distance_m" => 1 } }
     ]

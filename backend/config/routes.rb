@@ -5,7 +5,11 @@ Rails.application.routes.draw do
       resources :users, only: :create
       resource :session, only: [ :create, :destroy ]
       resource :me, only: :show, controller: :current_user
-      resources :questions, only: [ :index, :show, :create ]
+      resources :questions, only: [ :index, :show, :create ] do
+        resources :answers, only: [ :index, :create ]
+        resource :favorite, only: [ :update, :destroy ]
+      end
+      resources :favorites, only: :index
     end
   end
 end
