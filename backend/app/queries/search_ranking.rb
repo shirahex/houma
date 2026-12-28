@@ -5,24 +5,28 @@
 #   written in another language.
 class SearchRanking
   MAX_RESULTS = 10
-  # One good score is enough. Both limits were chosen with: bin/rails search:evaluate
+  MAX_CLOSEST = 3
+  # One good score is enough to be sure: more than half of the words, or a close meaning. The second
+  # limit was chosen with: bin/rails search:evaluate
   MIN_WORDS = 0.5
-  MIN_MEANING = 0.55
+  MIN_MEANING = 0.6
 
   # The candidates are { id:, title:, content: }, the closest place first.
-  def initialize(text, candidates, ranker:, min_words: MIN_WORDS, min_meaning: MIN_MEANING)
+  def initialize(text, candidates, ranker:, min_meaning: MIN_MEANING)
     @text = text
     @candidates = candidates
     @ranker = ranker
-    @min_words = min_words
     @min_meaning = min_meaning
   end
 
-  # The best sum of the two scores first. Between two equal sums, the closest place stays first.
+  # The service sorts well, but its score alone cannot say that nothing answers the search. So when
+  # no question is sure, the three closest are returned, and the interface says what they are.
   def ids
-    @candidates.pluck(:id).select { |id| words[id] > @min_words || meaning[id] >= @min_meaning }
-               .sort_by.with_index { |id, index| [ -words[id] - meaning[id], index ] }
-               .first(MAX_RESULTS)
+    sure? ? sure_ids.first(MAX_RESULTS) : closest_ids.first(MAX_CLOSEST)
+  end
+
+  def sure?
+    sure_ids.any?
   end
 
   # False when the service did not answer: the interface says it.
@@ -32,8 +36,22 @@ class SearchRanking
 
   private
 
+  def sure_ids
+    @sure_ids ||= sorted_ids.select { |id| words[id].positive? || meaning[id] >= @min_meaning }
+  end
+
+  def closest_ids
+    by_meaning? ? sorted_ids : []
+  end
+
+  # The best sum of the two scores first. Between two equal sums, the closest place stays first.
+  def sorted_ids
+    @candidates.pluck(:id).sort_by.with_index { |id, index| [ -words[id] - meaning[id], index ] }
+  end
+
+  # Half of the words or less is often a small word like "pour", so it counts as nothing.
   def words
-    @words ||= WordSearch.new(@text, @candidates).scores
+    @words ||= WordSearch.new(@text, @candidates).scores.transform_values { |score| score > MIN_WORDS ? score : 0 }
   end
 
   # Without the service every meaning is 0, and the words decide alone.
@@ -44,6 +62,10 @@ class SearchRanking
   def service_scores
     return @service_scores if defined?(@service_scores)
 
-    @service_scores = @candidates.empty? ? {} : @ranker.search_scores(@text, @candidates)
+    @service_scores = @candidates.empty? ? {} : @ranker.search_scores(@text, texts)
+  end
+
+  def texts
+    @candidates.map { |candidate| { id: candidate[:id], text: candidate.values_at(:title, :content).join(" ") } }
   end
 end

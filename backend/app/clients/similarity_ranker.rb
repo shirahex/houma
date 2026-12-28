@@ -20,7 +20,7 @@ class SimilarityRanker
     results("/rank", text, candidates, timeout: READ_TIMEOUT_S)&.pluck("id") || []
   end
 
-  # How close each { id:, title:, content: } is to a search of a few words, by id. Returns nil when
+  # How close each candidate is to a search of a few words, by id. Returns nil when
   # the service does not answer.
   def search_scores(text, candidates)
     results("/search", text, candidates, timeout: SEARCH_TIMEOUT_S)&.to_h { |result| result.values_at("id", "score") }

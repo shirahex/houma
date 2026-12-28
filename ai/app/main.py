@@ -4,11 +4,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-from app.similarity import embed, search_score, similarity
+from app.similarity import embed, similarity
 
 # Two questions that mean the same thing. Chosen for the model in similarity.py,
 # with evaluation/evaluate.py.
-THRESHOLD = 0.63
+THRESHOLD = 0.72
 
 
 class Candidate(BaseModel):
@@ -19,17 +19,6 @@ class Candidate(BaseModel):
 class RankRequest(BaseModel):
     text: str = Field(min_length=1, max_length=200)
     candidates: list[Candidate] = Field(max_length=100)
-
-
-class Question(BaseModel):
-    id: str
-    title: str = Field(max_length=200)
-    content: str = Field(max_length=500)
-
-
-class SearchRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=200)
-    candidates: list[Question] = Field(max_length=100)
 
 
 class Result(BaseModel):
@@ -50,6 +39,13 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="Houma, questions compared by meaning", lifespan=lifespan)
 
 
+def compare(request: RankRequest) -> list[Result]:
+    return [
+        Result(id=candidate.id, score=similarity(request.text, candidate.text))
+        for candidate in request.candidates
+    ]
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
@@ -58,23 +54,12 @@ def health() -> dict[str, str]:
 @app.post("/rank")
 def rank(request: RankRequest) -> Response:
     """The candidates that mean almost the same thing as the text, the closest first."""
-    results = [
-        Result(id=candidate.id, score=similarity(request.text, candidate.text))
-        for candidate in request.candidates
-    ]
-    kept = [result for result in results if result.score >= THRESHOLD]
+    kept = [result for result in compare(request) if result.score >= THRESHOLD]
     return Response(results=sorted(kept, key=lambda result: result.score, reverse=True))
 
 
 @app.post("/search")
-def search(request: SearchRequest) -> Response:
+def search(request: RankRequest) -> Response:
     """How close each question is to a search. The API of the app also compares the words,
     then decides what to show: backend/app/queries/search_ranking.rb."""
-    return Response(
-        results=[
-            Result(
-                id=question.id, score=search_score(request.text, question.title, question.content)
-            )
-            for question in request.candidates
-        ]
-    )
+    return Response(results=compare(request))

@@ -11,12 +11,19 @@ class SearchEvaluation
     "other" => "A word in another language",
     "latin" => "Darija in Latin letters",
     "meaning" => "The first test, mostly other languages",
-    "none" => "No answer exists: shows nothing"
+    "none" => "No answer exists, and the page says so"
   }.freeze
 
-  # Gives the scores of the service again, to try many settings without asking it again.
-  Memory = Data.define(:scores) do
-    def search_scores(text, _) = scores.fetch(text)
+  # Remembers the scores of the service, to try many settings without asking it again.
+  class Memory
+    def initialize(ranker)
+      @ranker = ranker
+      @scores = {}
+    end
+
+    def search_scores(text, candidates)
+      @scores[text] ||= @ranker.search_scores(text, candidates) || raise("The service of the ai/ folder does not answer.")
+    end
   end
 
   def initialize(ranker: SimilarityRanker.new)
@@ -24,20 +31,15 @@ class SearchEvaluation
     @candidates = data["questions"].map { |question| question.slice("id", "title", "content").symbolize_keys }
     @choice = data["choice"]
     @measure = data["measure"]
-    @service = Memory.new(scores: (@choice + @measure).to_h do |search|
-      [ search["text"], ranker.search_scores(search["text"], @candidates) || raise("Start the service first: docker compose --profile ai up") ]
-    end)
-    @no_service = Memory.new(scores: Hash.new({}))
+    @service = Memory.new(ranker)
+    @no_service = SimilarityRanker.new(url: nil)
   end
 
   # Only looks at the first group of searches.
   def try_settings
-    puts "Settings tried on the #{@choice.size} searches of the choice, the 10 best"
-    results = [ 0.4, 0.5, 0.6 ].product((30..80).map { |step| step / 100.0 }).map do |min_words, min_meaning|
-      [ quality(@choice, @service, min_words:, min_meaning:), min_words, min_meaning ]
-    end
-    results.max_by(10) { |quality, *| quality[:f1] }.each do |quality, min_words, min_meaning|
-      puts format("  words %.2f  meaning %.2f  precision %.2f  recall %.2f  F1 %.2f", min_words, min_meaning, *quality.values)
+    puts "The lowest score of the meaning, tried on the #{@choice.size} searches of the choice"
+    [ 0.50, 0.52, 0.54, 0.56, 0.58, 0.60, 0.62, 0.64, 0.66 ].each do |min_meaning|
+      puts format("  %.2f  precision %.2f  recall %.2f  F1 %.2f", min_meaning, *quality(@choice, @service, min_meaning:).values)
     end
   end
 
@@ -50,14 +52,14 @@ class SearchEvaluation
     found = @measure.reject { |search| search["kind"] == "none" }
     puts format("%-42s%-20s%s", "All with an answer", *each_way { |ranker| "#{successes(found, ranker)} of #{found.size}" })
     %i[precision recall].each do |name|
-      puts format("%-42s%-20.2f%.2f", name.capitalize, *each_way { |ranker| quality(@measure, ranker)[name] })
+      puts format("%-42s%-20.2f%.2f", "#{name.capitalize} of the sure results", *each_way { |ranker| quality(@measure, ranker)[name] })
     end
   end
 
   # The searches that do not work, to understand why.
   def failures(group = @choice)
     group.reject { |search| success?(search, @service) }.each do |search|
-      puts "  #{search["kind"]}: #{search["text"]}. Shown: #{results(search, @service).first(TOP).join(", ").presence || "nothing"}. Good: #{search["relevant"].join(", ")}"
+      puts "  #{search["kind"]}: #{search["text"]}. Shown: #{ranking(search, @service).then { |ranking| "#{ranking.ids.first(TOP).join(", ")}#{" (not sure)" unless ranking.sure?}" }}. Good: #{search["relevant"].join(", ")}"
     end
   end
 
@@ -67,23 +69,23 @@ class SearchEvaluation
     [ @service, @no_service ].map { |ranker| yield ranker }
   end
 
-  def results(search, ranker, **settings)
-    SearchRanking.new(search["text"], @candidates, ranker:, **settings).ids
+  def ranking(search, ranker, **settings)
+    SearchRanking.new(search["text"], @candidates, ranker:, **settings)
   end
 
   def successes(searches, ranker)
     searches.count { |search| success?(search, ranker) }
   end
 
-  # A good question in the first three, or nothing when there is no good question.
+  # A good question in the first three. Without a good question, no result can be sure.
   def success?(search, ranker)
-    shown = results(search, ranker)
-    search["relevant"].empty? ? shown.empty? : shown.first(TOP).intersect?(search["relevant"])
+    ranking = ranking(search, ranker)
+    search["relevant"].empty? ? !ranking.sure? : ranking.ids.first(TOP).intersect?(search["relevant"])
   end
 
-  # Precision: the good ones among the results shown. Recall: the good ones found.
+  # Of the sure results only. Precision: the good ones among those shown. Recall: the good ones found.
   def quality(searches, ranker, **settings)
-    shown = searches.map { |search| results(search, ranker, **settings) }
+    shown = searches.map { |search| ranking(search, ranker, **settings) }.map { |ranking| ranking.sure? ? ranking.ids : [] }
     good = searches.zip(shown).sum { |search, ids| (ids & search["relevant"]).size }.to_f
     precision = good / [ shown.sum(&:size), 1 ].max
     recall = good / searches.sum { |search| search["relevant"].size }

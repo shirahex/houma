@@ -1,11 +1,11 @@
 # Compares a search with the words of the questions, the way people type: half a word ("pharm"),
-# without accents ("ecole"), with a mistake ("vetrinaire").
+# without accents ("ecole"), with a mistake ("vetrinaire") or in the other alphabet ("بلومبي").
 class WordSearch
   MIN_LETTERS = 3
   # A word of the title says more about a question than a word of its content.
   CONTENT_WEIGHT = 0.7
-  # A corrected word is less sure than a word written the same way.
-  CORRECTED_WEIGHT = 0.7
+  # A corrected word, or a word with the same sound, is less sure than a word written the same way.
+  GUESSED_WEIGHT = 0.7
   # One mistake in "ecolle", two in "farmacie". "piano" is not a mistake for "pain".
   LETTERS_PER_MISTAKE = 4
   # "écoles" also finds "école": the end of the search can have up to two letters more.
@@ -33,7 +33,8 @@ class WordSearch
   # The words of the questions that count as this word of the search, with a weight from 0 to 1.
   # A word that somebody wrote is not a mistake: "cours" must not become "jours".
   def matches(wanted)
-    same_start(wanted).presence || corrections(wanted)
+    guesses = vocabulary.select { |word| Sound.same?(word, wanted) }.index_with(GUESSED_WEIGHT)
+    guesses.merge(same_start(wanted).presence || corrections(wanted))
   end
 
   # 1 for the same word, less when many letters are missing.
@@ -51,7 +52,7 @@ class WordSearch
   def corrections(wanted)
     allowed = wanted.length / LETTERS_PER_MISTAKE
     close = vocabulary.select { |word| (word.length - wanted.length).abs <= allowed }
-    close.select { |word| DidYouMean::Levenshtein.distance(word, wanted) <= allowed }.index_with(CORRECTED_WEIGHT)
+    close.select { |word| DidYouMean::Levenshtein.distance(word, wanted) <= allowed }.index_with(GUESSED_WEIGHT)
   end
 
   def best(match, words)

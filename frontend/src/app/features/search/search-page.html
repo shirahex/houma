@@ -24,9 +24,14 @@
     }
     @if (results.questions.length > 0) {
       <div role="status">
-        <h2>{{ texts.search.found(results.questions.length) }}</h2>
-        @if (results.by_meaning && results.questions.length > 1) {
-          <p class="text-secondary mb-0">{{ texts.search.order }}</p>
+        @if (results.sure) {
+          <h2>{{ texts.search.found(results.questions.length) }}</h2>
+          @if (results.by_meaning && results.questions.length > 1) {
+            <p class="text-secondary mb-0">{{ texts.search.order }}</p>
+          }
+        } @else {
+          <h2>{{ texts.search.notSure }}</h2>
+          <p class="text-secondary mb-0">{{ texts.search.closest }}</p>
         }
       </div>
       <ol class="list-unstyled mb-0">
@@ -40,6 +45,9 @@
           </li>
         }
       </ol>
+      @if (!results.sure) {
+        <a class="btn btn-primary mt-4" routerLink="/questions/nouvelle">{{ texts.nav.ask }}</a>
+      }
     } @else {
       <app-state-message
         [text]="texts.search.empty"

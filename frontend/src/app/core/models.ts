@@ -70,6 +70,8 @@ export interface SearchResults {
   questions: Question[];
   /** False when the optional service is off: the API has searched the words only. */
   by_meaning: boolean;
+  /** False when the questions are only the closest ones, and may not answer the search. */
+  sure: boolean;
 }
 
 export interface Page<T> {

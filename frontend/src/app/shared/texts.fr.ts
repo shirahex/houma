@@ -110,6 +110,9 @@ export const FRENCH = {
         : `${count} questions trouvées à moins de 10\u00a0km`,
     order:
       'La plus proche de votre recherche est la première. Les suivantes peuvent être hors sujet.',
+    notSure: 'Pas de correspondance exacte',
+    closest:
+      'Voici les plus proches par le sens, à moins de 10\u00a0km. Vous pouvez aussi poser la vôtre.',
     wordsOnly:
       'La recherche par le sens est arrêtée. Voici les questions qui contiennent vos mots, dans leur langue.',
     empty: 'Aucune question ne correspond à moins de 10\u00a0km. Posez-la aux voisins.',

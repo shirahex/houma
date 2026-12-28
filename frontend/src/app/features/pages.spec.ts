@@ -231,6 +231,7 @@ describe('Pages', () => {
           buildQuestion({ id: 'b', title: 'Near' }),
         ],
         by_meaning: true,
+        sure: true,
       });
       await harness.fixture.whenStable();
 
@@ -239,9 +240,19 @@ describe('Pages', () => {
       expect(text()).not.toContain(TEXTS.search.wordsOnly);
     });
 
+    it('says when the questions are only the closest ones, and offers to ask', async () => {
+      await harness.navigateByUrl(url);
+      answer('/questions/search', { questions: [buildQuestion()], by_meaning: true, sure: false });
+      await harness.fixture.whenStable();
+
+      expect(text()).toContain(TEXTS.search.notSure);
+      expect(text()).not.toContain(TEXTS.search.found(1));
+      expect(page().querySelector('.page a[href="/questions/nouvelle"]')).not.toBeNull();
+    });
+
     it('says when only the words were searched', async () => {
       await harness.navigateByUrl(url);
-      answer('/questions/search', { questions: [], by_meaning: false });
+      answer('/questions/search', { questions: [], by_meaning: false, sure: false });
       await harness.fixture.whenStable();
 
       expect(text()).toContain(TEXTS.search.wordsOnly);

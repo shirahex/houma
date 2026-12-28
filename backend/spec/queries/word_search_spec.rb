@@ -38,6 +38,13 @@ RSpec.describe WordSearch do
     expect(found("jour")).to eq(%w[gym])
   end
 
+  it "finds a word written in the other alphabet" do
+    plumber = [ { id: "plumber", title: "شكون يعرف شي بلومبي مزيان؟", content: "" } ]
+
+    %w[plombier plombi].each { |text| expect(described_class.new(text, plumber).scores).to eq("plumber" => 0.7) }
+    expect(found("فارماسي")).to eq(%w[pharmacy])
+  end
+
   it "does not correct a word that is only a little similar" do
     bakery = described_class.new("piano boucherie", [ { id: "bread", title: "Une boulangerie avec du pain ?", content: "" } ])
 

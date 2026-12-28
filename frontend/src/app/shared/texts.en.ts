@@ -108,6 +108,8 @@ export const ENGLISH: typeof FRENCH = {
         ? '1 question found within 10\u00a0km'
         : `${count} questions found within 10\u00a0km`,
     order: 'The closest to your search is first. The next ones can be off topic.',
+    notSure: 'No exact match',
+    closest: 'Here are the closest in meaning, within 10\u00a0km. You can also ask your own.',
     wordsOnly:
       'The search by meaning is off. These questions contain your words, in their language.',
     empty: 'No question matches within 10\u00a0km. Ask it to the neighbours.',

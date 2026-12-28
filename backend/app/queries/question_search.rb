@@ -3,10 +3,10 @@
 class QuestionSearch
   RADIUS_M = 10_000
   MAX_CANDIDATES = 100
-  # The model reads about this much of a text, and ignores the rest.
+  # The first lines say what a question is about. A longer text makes the search slower.
   MAX_CONTENT = 500
 
-  delegate :by_meaning?, to: :ranking
+  delegate :by_meaning?, :sure?, to: :ranking
 
   def initialize(text:, center:, ranker: SimilarityRanker.new)
     @text = text.to_s.squish.first(120)

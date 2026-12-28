@@ -10,7 +10,8 @@ module Api
         search = QuestionSearch.new(text: params[:text], center: position_in_url)
         render json: {
           questions: QuestionSerializer.list(search.questions, user: current_user),
-          by_meaning: search.by_meaning?
+          by_meaning: search.by_meaning?,
+          sure: search.sure?
         }
       end
     end
