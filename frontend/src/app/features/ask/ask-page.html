@@ -14,6 +14,7 @@
       />
       <p id="title-hint" class="form-text mb-0">{{ texts.ask.titleHint }}</p>
       <app-field-error id="title-error" [control]="form.controls.title" />
+      <app-similar-questions [title]="title()" [location]="location()" />
     </div>
 
     <div>

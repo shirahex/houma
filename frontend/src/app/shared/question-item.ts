@@ -6,6 +6,13 @@ import { LikeButton } from './like-button';
 import { StreetPlate } from './street-plate';
 import { TEXTS } from './texts';
 
+export function answersText({ answers_count }: Question): string {
+  if (answers_count === 0) {
+    return TEXTS.feed.noAnswer;
+  }
+  return answers_count === 1 ? TEXTS.feed.oneAnswer : TEXTS.feed.answers(answers_count);
+}
+
 /** A question in a list: title, first lines, plate, answers and like button. */
 @Component({
   selector: 'app-question-item',
@@ -18,11 +25,5 @@ export class QuestionItem {
   readonly likedChange = output<boolean>();
 
   protected readonly texts = TEXTS;
-  protected readonly answers = computed(() => {
-    const count = this.question().answers_count;
-    if (count === 0) {
-      return TEXTS.feed.noAnswer;
-    }
-    return count === 1 ? TEXTS.feed.oneAnswer : TEXTS.feed.answers(count);
-  });
+  protected readonly answers = computed(() => answersText(this.question()));
 }

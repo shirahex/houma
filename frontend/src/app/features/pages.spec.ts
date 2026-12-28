@@ -120,6 +120,57 @@ describe('Pages', () => {
       });
     });
 
+    describe('with similar questions nearby', () => {
+      const search = () => server.match((request) => request.url === '/api/v1/questions/similar');
+
+      beforeEach(async () => {
+        // Only the clock of the pause. Angular keeps its own timers.
+        vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] });
+        await harness.navigateByUrl('/questions/nouvelle');
+      });
+
+      afterEach(() => vi.useRealTimers());
+
+      async function writeAndPause(title: string): Promise<void> {
+        write('#title', title);
+        TestBed.tick();
+        await vi.advanceTimersByTimeAsync(600);
+      }
+
+      it('shows them after a pause, not at each letter', async () => {
+        write('#title', 'Une pharm');
+        TestBed.tick();
+        await vi.advanceTimersByTimeAsync(200);
+        await writeAndPause('Une pharmacie de nuit');
+
+        const requests = search();
+        expect(requests.map(({ request }) => request.params.get('title'))).toEqual([
+          'Une pharmacie de nuit',
+        ]);
+        requests[0].flush({ questions: [buildQuestion({ title: 'أين توجد صيدلية؟' })] });
+        TestBed.tick();
+        expect(page().querySelector('app-similar-questions a')!.textContent).toContain(
+          'أين توجد صيدلية؟',
+        );
+      });
+
+      it('stays silent after an error, and searches again for the next title', async () => {
+        await writeAndPause('Une pharmacie');
+        search()[0].flush(null, { status: 500, statusText: 'Error' });
+        TestBed.tick();
+        expect(page().querySelector('app-similar-questions')!.textContent!.trim()).toBe('');
+
+        await writeAndPause('Une pharmacie de nuit');
+        expect(search()).toHaveLength(1);
+      });
+
+      it('does not search for a few letters', async () => {
+        await writeAndPause('Une');
+
+        expect(search()).toHaveLength(0);
+      });
+    });
+
     it('shows the missing fields and sends nothing', async () => {
       TestBed.inject(Session).start(AMINE);
       await harness.navigateByUrl('/questions/nouvelle');

@@ -61,6 +61,14 @@ export class ApiClient {
     return this.http.get<Question>(`${API_URL}/questions/${id}`, { params: { lat, lng } });
   }
 
+  getSimilarQuestions(title: string, { lat, lng }: Coordinates): Observable<Question[]> {
+    return this.http
+      .get<{ questions: Question[] }>(`${API_URL}/questions/similar`, {
+        params: { title, lat, lng },
+      })
+      .pipe(map(({ questions }) => questions));
+  }
+
   createQuestion(question: NewQuestion): Observable<Question> {
     return this.http.post<Question>(`${API_URL}/questions`, question);
   }

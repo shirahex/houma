@@ -86,6 +86,9 @@ export const TEXTS = {
     tooFar: (km: number) =>
       `Vous êtes trop loin pour répondre. Cette question est pour les personnes à moins de ${km}\u00a0km.`,
   },
+  similar: {
+    title: "Déjà demandé près d'ici",
+  },
   ask: {
     title: 'Titre',
     titleHint: 'Une phrase courte, comme vous la diriez à un voisin.',

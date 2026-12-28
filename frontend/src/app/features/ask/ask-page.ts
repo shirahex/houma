@@ -21,12 +21,13 @@ import { MapView } from '../../shared/map/map-view';
 import { PlaceChooser } from '../../shared/place-chooser';
 import { StreetPlate } from '../../shared/street-plate';
 import { TEXTS } from '../../shared/texts';
+import { SimilarQuestions } from './similar-questions';
 
 const DRAFT = 'question';
 
 @Component({
   selector: 'app-ask-page',
-  imports: [FieldError, MapView, PlaceChooser, ReactiveFormsModule, StreetPlate],
+  imports: [FieldError, MapView, PlaceChooser, ReactiveFormsModule, SimilarQuestions, StreetPlate],
   templateUrl: './ask-page.html',
 })
 export class AskPage {
@@ -54,7 +55,8 @@ export class AskPage {
     reach_km: [DEFAULT_REACH_KM as number],
   });
 
-  private readonly location = toSignal(this.form.controls.location.valueChanges, {
+  protected readonly title = toSignal(this.form.controls.title.valueChanges, { initialValue: '' });
+  protected readonly location = toSignal(this.form.controls.location.valueChanges, {
     initialValue: this.currentPlace.place() as Coordinates,
   });
   private readonly reachKm = toSignal(this.form.controls.reach_km.valueChanges, {
