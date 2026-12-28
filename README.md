@@ -47,7 +47,7 @@ Everything is done. These were added:
 - **"Mes questions"**, to come back to what I asked and read the answers.
 - **A profile page:** day or night, language, usual reach of my questions, my place, my name and my password.
 - **The pages of a real site:** about, frequent questions, contact, privacy, terms and legal notice. They describe what the code really does.
-- **[Search by meaning](#search-by-meaning)**: "صيدلية" finds a question written in French.
+- **[Search](#search)**, with half a word, a mistake or another language: "cour" finds "cours", "plombier" finds "بلومبي" and "صيدلية" finds a question written in French.
 - **[Similar questions](#similar-questions)** while someone writes a title.
 
 The map uses OpenStreetMap and not Google Maps, see [Decisions](#decisions).
@@ -79,7 +79,7 @@ The browser sees one address only, so the session cookie works without CORS.
 backend/
   app/controllers/   read the request, choose the status
   app/models/        fields, indexes, validations, GeoPoint
-  app/queries/       lists read from MongoDB, page by page
+  app/queries/       lists read from MongoDB, page by page, and the search
   app/policies/      who can answer
   app/serializers/   the JSON of the API
   db/demo_data.yml   the demo questions
@@ -94,43 +94,49 @@ docs/api.md          the API in detail
 
 ### The optional AI service
 
-Two features compare texts by meaning. They need one more service, off by default because its image is about 1 GB:
+Two features compare texts by meaning. They need one more service, off by default because its image is about 1.5 GB:
 
 ```
 docker compose --profile ai up --build
 ```
 
-It is a small FastAPI service with the model `paraphrase-multilingual-MiniLM-L12-v2`, used as it is, without training. It runs on the processor, without a key and without sending a text to another company.
+It is a small FastAPI service with the open model [BGE-M3](https://huggingface.co/BAAI/bge-m3) (MIT licence), used as it is, without training. It runs on the processor, without a key and without sending a text to another company.
 
-### Search by meaning
+### Search
 
 ![A search in Arabic finds a question in French](docs/screenshots/search.png)
 
-MongoDB selects the 100 closest questions within 10 km. The service compares the search with their title and content, and Rails returns at most 10, the closest meaning first. Without the service, Rails searches the words instead, and the page says so.
+MongoDB selects the 100 closest questions within 10 km. Each one then gets two scores:
 
-The test has 60 short searches in four languages for the 40 example questions, and 12 of them have no good answer. They were written with an AI assistant and [committed before the search existed](ai/evaluation/search.json). One half chose the settings: read the title and the content together, with a threshold of 0.43. The other half measured them:
+- **The words**, in Ruby ([word_search.rb](backend/app/queries/word_search.rb)). "cour" finds "cours", "ecole" finds "école" and "vetrinaire" finds "vétérinaire". Darija borrows many French words, so the words are also compared by their sound across the two alphabets ([sound.rb](backend/app/queries/sound.rb)): "plombier" and "plombi" find "بلومبي".
+- **The meaning**, in the Python service. "piscine" finds "Swimming lessons for adults?".
 
-| Searches of the second half | By meaning | By words |
-|---|---|---|
-| A good question in the first 3 | **16 of 24** | 2 of 24 |
-| in French | 4 of 6 | 1 of 6 |
-| in English | 4 of 6 | 0 of 6 |
-| in Arabic | 6 of 6 | 0 of 6 |
-| in Darija | 2 of 6 | 1 of 6 |
-| when the answer is only in another language | 13 of 20 | 0 of 20 |
-| No result when nothing is good | 3 of 4 | 4 of 4 |
-| Precision of all the results shown | 0.37 | 1.00 |
-| Recall | 0.57 | 0.07 |
+One good score is enough, and the best sum comes first ([search_ranking.rb](backend/app/queries/search_ranking.rb)). When no question has a good score, the page says so and shows the three closest. Without the service, the words decide alone, and the page says it too.
 
-What this says:
+My first version compared only the meaning. It could not find "cours" in a title that contains it, and its test did not show it, because almost all its searches were in another language than the answer. I saw it by using the app. A second test has short words, half words and mistakes. 100 searches chose the settings and the model. 63 others, [committed before the change](https://github.com/shirahex/houma/commit/658dabe), only measured the result:
 
-- It finds across languages, which words cannot do. That was the goal.
-- **Six results in ten are off topic.** On the first half the precision was 0.71, so the settings fit those searches too well. They were not changed after the measure. The page warns that the next results can be off topic.
-- It is weak in Darija: for example "فين نخلي الباليزة" (where to leave the suitcase) gives a plumber. Darija in Latin letters was not tested.
-- The test is small and most searches are in another language than their answer, which is hard for the search by words. These numbers show a direction, not a guarantee.
+| A good question in the first 3 | First version | Now | Now, without the service |
+|---|---|---|---|
+| A word of the question | 8 of 10 | 10 of 10 | 10 of 10 |
+| Half a word | 3 of 9 | 8 of 9 | 8 of 9 |
+| A spelling mistake | 4 of 8 | 8 of 8 | 7 of 8 |
+| A word in another language | 8 of 11 | 10 of 11 | 1 of 11 |
+| Darija in Latin letters | 1 of 6 | 2 of 6 | 0 of 6 |
+| A sentence | 4 of 7 | 5 of 7 | 0 of 7 |
+| **All** | **28 of 51** | **43 of 51** | **26 of 51** |
+| No answer exists, and the page is not sure | 11 of 12 | 12 of 12 | 12 of 12 |
+| Precision of the sure results | 0.57 | 0.94 | 0.94 |
+| Recall of the sure results | 0.51 | 0.51 | 0.48 |
+
+- **Darija in Latin letters is still weak**, above all in a sentence like "bghit nt3llem n3oum" (I want to learn to swim).
+- **The page is careful.** Its sure results contain only half of the good questions. The model sorts well, but its score does not separate a good answer from a bad one, so the others can only appear under "the closest".
+- I tried five models with the searches of the choice. A bigger version of the first model and a small E5 were not better. A model that reads the search and the question together (a reranker) was not better either, and took about 5 seconds to read 40 questions.
+- The searches were written with an AI assistant and there are few of them. These numbers show a direction, not a guarantee.
+
+With the service started:
 
 ```
-docker compose run --build --rm ai python -m evaluation.evaluate_search
+docker compose exec backend bin/rails search:evaluate
 ```
 
 ### Similar questions
@@ -141,15 +147,15 @@ While someone writes the title of a question, the app shows up to three question
 
 The service compares the new title with the titles of the 100 closest questions within 10 km. If it is off or slow, the form works the same and shows no error.
 
-The test has 48 pairs of questions, written with an AI assistant, half with the same meaning and half close but different ("a pharmacy open at night" and "a bakery open at night"). One half of the pairs chose the threshold, 0.63. The other half measured it:
+The test has 48 pairs of questions, written with an AI assistant, half with the same meaning and half close but different ("a pharmacy open at night" and "a bakery open at night"). One half of the pairs chose the threshold, 0.72. The other half measured it:
 
 | Pairs measured | Precision | Recall |
 |---|---|---|
-| All (24) | 0.75 | 0.50 |
-| Without Darija (16) | 1.00 | 0.50 |
-| With Darija (8) | 0.50 | 0.50 |
+| All (24) | 0.70 | 0.58 |
+| Without Darija (16) | 0.86 | 0.75 |
+| With Darija (8) | 0.33 | 0.25 |
 
-So it misses one similar question in two, and it is weak in Darija. My first criterion (F1) gave a precision of 0.55 on the same second half. I changed it to F0.5, because a wrong suggestion disturbs more than a missing one. The test is small: these numbers show a direction, not a guarantee.
+It is weak in Darija. The model was chosen for the search: with the first model this feature had a precision of 0.75 and a recall of 0.50, and it was better in Darija (0.50 and 0.50). I kept one model for both, because two would need much more memory. The threshold has the best F0.5 on the first half, because a wrong suggestion disturbs more than a missing one. The test is small: these numbers show a direction, not a guarantee.
 
 ```
 docker compose run --build --rm ai python -m evaluation.evaluate
@@ -197,7 +203,7 @@ All routes are under `/api/v1`, in JSON. Errors always have the same shape, with
 | GET | `/me/questions` | The questions I asked |
 | GET | `/questions?lat=&lng=&page=` | Nearby questions, the closest first |
 | POST | `/questions` | Ask |
-| GET | `/questions/search?text=&lat=&lng=` | Search nearby, by meaning |
+| GET | `/questions/search?text=&lat=&lng=` | Search nearby, by words and meaning |
 | GET | `/questions/similar?title=&lat=&lng=` | Similar questions nearby |
 | GET | `/questions/:id` | One question |
 | GET, POST | `/questions/:id/answers` | Read, answer |
@@ -232,6 +238,6 @@ GitHub Actions runs all of them, and starts the app with the same command as abo
 - **There is no email confirmation and no "forgot password".** Both need an email service.
 - **Nothing can be edited, deleted or reported** by the users. This comes before opening the app to the public.
 - **An account cannot be deleted by its owner.** The privacy page says it. A real launch would need it first, with a review of the legal pages by a professional.
-- **The search compares the 100 closest questions one by one.** With many more, I would store the 384 numbers of each question and use a vector index.
+- **The search compares the 100 closest questions one by one.** With many more, I would store the 1024 numbers of each question and use a vector index.
 - **The free images of OpenStreetMap are not made for heavy traffic.** I would use a paid provider, with one address to change.
 - **Not tested with a screen reader or on a real phone.** I tested the keyboard, the contrast and a 360 px screen in a desktop browser.
