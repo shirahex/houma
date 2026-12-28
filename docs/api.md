@@ -29,7 +29,7 @@ Every error has the same shape. `code` is stable and made for programs, `message
 | 415 | `json_required` | A `POST` without `Content-Type: application/json` |
 | 422 | `validation_failed` | At least one field is not valid |
 | 422 | `location_required` | The list of questions and a new answer need a valid `lat` and `lng` |
-| 429 | `too_many_requests` | More than 10 sign-in attempts in 3 minutes, for one email and one IP address |
+| 429 | `too_many_requests` | More than 10 sign-in attempts in 3 minutes, for one email and one IP address, or more than 10 attempts to change a password |
 | 503 | `service_unavailable` | MongoDB does not answer |
 
 ## Accounts
@@ -42,6 +42,8 @@ The session is one encrypted cookie, sent by the server at sign-up and at sign-i
 | POST | `/session` | `email`, `password` | 201, the account |
 | DELETE | `/session` | | 204, also when nobody is signed in |
 | GET | `/me` | | 200, the account |
+| PATCH | `/me` | `display_name`, empty to remove it | 200, the account |
+| PATCH | `/me/password` | `current_password`, `password` | 204. A wrong current password gives 422 with the code `wrong` on `current_password` |
 
 ```json
 { "id": "6b319c68925e0590ee05de81", "email": "amine@example.com", "display_name": "Amine" }

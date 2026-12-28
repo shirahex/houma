@@ -6,6 +6,11 @@ module Api
       def show
         render json: CurrentUserSerializer.new(current_user)
       end
+
+      def update
+        current_user.update!(params.permit(:display_name))
+        render json: CurrentUserSerializer.new(current_user)
+      end
     end
   end
 end

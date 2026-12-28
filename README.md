@@ -149,7 +149,8 @@ All routes are under `/api/v1`, in JSON. Errors always have the same shape, with
 |---|---|---|
 | POST | `/users` | Sign up |
 | POST, DELETE | `/session` | Sign in, sign out |
-| GET | `/me` | My account |
+| GET, PATCH | `/me` | My account, change my name |
+| PATCH | `/me/password` | Change my password |
 | GET | `/me/questions` | The questions I asked |
 | GET | `/questions?lat=&lng=&page=` | Nearby questions, the closest first |
 | POST | `/questions` | Ask |
