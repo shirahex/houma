@@ -55,3 +55,6 @@ class SeenAtOnce {
 }
 
 globalThis.IntersectionObserver = SeenAtOnce as unknown as typeof IntersectionObserver;
+
+globalThis.matchMedia = (media) =>
+  ({ media, matches: false, addEventListener: () => undefined }) as unknown as MediaQueryList;

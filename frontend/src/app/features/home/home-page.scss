@@ -1,10 +1,31 @@
 .sky {
+  position: relative;
   display: flex;
   min-height: calc(100svh - var(--header-height));
   flex-direction: column;
   justify-content: space-between;
-  background: var(--bs-primary);
+  background: var(--sky);
   color: #fff;
+  transition: background-color 0.6s;
+}
+
+.moon {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  width: 52px;
+  fill: #f3ead2;
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s,
+    transform 0.8s;
+
+  // It rises when the night comes.
+  :host-context([data-bs-theme='dark']) & {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .words {
@@ -44,32 +65,40 @@ h2 {
 // A wall of carved plaster, like in a riad, above a floor of small bricks.
 .carved {
   padding-bottom: 24px;
-  background: #eddcb9 url('/textures/carved-plaster.webp') center top / 480px;
+  background: var(--shade) url('/textures/carved-plaster.webp') center top / 480px;
+  background-blend-mode: multiply;
 }
 
 .floor {
   height: 36px;
-  border-bottom: 5px solid #d8c08f;
-  background: #b97443 url('/textures/bejmat.webp') center top / auto 72px;
+  border-bottom: 5px solid var(--frame-edge);
+  background: var(--shade) url('/textures/bejmat.webp') center top / auto 72px;
+  background-blend-mode: multiply;
 }
 
 // The smooth part of the wall, with its frame.
 .panel {
   max-width: 1120px;
   padding: 36px 30px;
-  border: 1px solid #c9ae77;
+  border: 1px solid var(--frame-edge);
   margin: 24px 10px 0;
-  background: #faf1de url('/textures/plaster.webp') center / 480px;
+  background: var(--shade) url('/textures/plaster.webp') center / 480px;
+  background-blend-mode: multiply;
   box-shadow:
-    inset 0 0 0 6px #f0e0bd,
-    inset 0 0 0 8px var(--bs-primary),
-    0 3px 0 #c5a970,
+    inset 0 0 0 6px var(--frame),
+    inset 0 0 0 8px var(--accent),
+    0 3px 0 var(--frame-edge),
     0 5px 14px rgb(110 78 28 / 28%);
 }
 
 @media (min-width: 992px) {
+  .moon {
+    top: 48px;
+    right: 44%;
+    width: 84px;
+  }
+
   .sky {
-    position: relative;
     display: block;
     min-height: 0;
     // The sky above the tower: enough for the words, and more when the screen is high.
@@ -107,11 +136,11 @@ h2 {
     padding: 60px 72px 56px;
     margin: 64px auto 0;
     box-shadow:
-      inset 0 0 0 12px #f0e0bd,
-      inset 0 0 0 15px var(--bs-primary),
-      inset 0 0 0 20px #f7ead0,
-      inset 0 0 0 21px #c9ae77,
-      0 4px 0 #c5a970,
+      inset 0 0 0 12px var(--frame),
+      inset 0 0 0 15px var(--accent),
+      inset 0 0 0 20px var(--frame),
+      inset 0 0 0 21px var(--frame-edge),
+      0 4px 0 var(--frame-edge),
       0 10px 26px rgb(110 78 28 / 30%);
   }
 

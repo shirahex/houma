@@ -1,7 +1,7 @@
 :host {
   display: block;
   overflow: hidden;
-  background: var(--bs-primary);
+  background: var(--sky);
   color: #fff;
 }
 
@@ -72,7 +72,7 @@ app-house {
 }
 
 .far {
-  fill: #3b66b3;
+  fill: var(--far-roofs);
 }
 
 .lamps {

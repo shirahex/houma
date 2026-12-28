@@ -1,18 +1,15 @@
 import { Component, computed, input, linkedSignal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Place, Question } from '../../core/models';
-import { DistancePipe, WalkingTimePipe } from '../../shared/format';
-import { answersText } from '../../shared/question-item';
-import { StreetPlate } from '../../shared/street-plate';
+import { DistancePipe } from '../../shared/format';
 import { TEXTS } from '../../shared/texts';
 import { House } from '../../shared/house/house';
 import { HOUSE_KINDS, HOUSES } from '../../shared/house/houses';
-import { Taxi } from './taxi';
+import { Road } from './road';
 
 /** The nearest questions as a street: one house for each, the closest first. */
 @Component({
   selector: 'app-street',
-  imports: [DistancePipe, House, RouterLink, StreetPlate, Taxi, WalkingTimePipe],
+  imports: [DistancePipe, House, Road],
   templateUrl: './street.html',
   styleUrl: './street.scss',
 })
@@ -24,7 +21,6 @@ export class Street {
   readonly message = input.required<string>();
 
   protected readonly texts = TEXTS;
-  protected readonly answersText = answersText;
 
   protected readonly houses = computed(() =>
     HOUSE_KINDS.map((kind, index) => ({

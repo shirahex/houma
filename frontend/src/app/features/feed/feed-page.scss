@@ -27,7 +27,7 @@ section {
 
     &[aria-pressed='true'] {
       background: var(--bs-body-color);
-      color: #fff;
+      color: var(--bs-body-bg);
     }
   }
 }
@@ -48,7 +48,7 @@ section {
   left: 12px;
   padding: 10px 14px;
   border: 1px solid var(--bs-body-color);
-  background: #fff;
+  background: var(--bs-body-bg);
 
   a {
     display: block;

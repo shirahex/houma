@@ -9,7 +9,8 @@ import { DISTRICTS } from '../../core/districts';
 import { Drafts } from '../../core/drafts';
 import { Coordinates, NewQuestion, Place } from '../../core/models';
 import { Notices } from '../../core/notices';
-import { DEFAULT_REACH_KM, REACHES_KM } from '../../core/reaches';
+import { Preferences } from '../../core/preferences';
+import { REACHES_KM } from '../../core/reaches';
 import { Session } from '../../core/session';
 import { SignInRedirect } from '../../core/sign-in-redirect';
 import { errorText } from '../../shared/error-text';
@@ -22,6 +23,7 @@ import { PageHead } from '../../shared/page-head';
 import { PlaceChooser } from '../../shared/place-chooser';
 import { StreetPlate } from '../../shared/street-plate';
 import { TEXTS } from '../../shared/texts';
+import { unnamedPlace } from '../../shared/unnamed-place';
 import { SimilarQuestions } from './similar-questions';
 
 const DRAFT = 'question';
@@ -61,7 +63,7 @@ export class AskPage {
     content: ['', [Validators.required, Validators.maxLength(2_000)]],
     place_name: ['', [Validators.required, Validators.maxLength(60)]],
     location: [{ lat: 0, lng: 0 }],
-    reach_km: [DEFAULT_REACH_KM as number],
+    reach_km: [inject(Preferences).reachKm()],
   });
 
   protected readonly title = toSignal(this.form.controls.title.valueChanges, { initialValue: '' });
@@ -69,7 +71,7 @@ export class AskPage {
     initialValue: this.currentPlace.place() as Coordinates,
   });
   private readonly reachKm = toSignal(this.form.controls.reach_km.valueChanges, {
-    initialValue: DEFAULT_REACH_KM as number,
+    initialValue: this.form.getRawValue().reach_km,
   });
   protected readonly pins = computed<MapPin[]>(() => [
     { id: 'new', sign: '?', label: '', location: this.location() },
@@ -128,7 +130,7 @@ export class AskPage {
 
   private setPlace({ name, lat, lng }: Place): void {
     // "Ma position" means nothing to the other people: the author writes the name of the place.
-    const hasName = name !== TEXTS.place.myPosition && name !== TEXTS.place.pickedPoint;
+    const hasName = !unnamedPlace(name);
     this.form.patchValue({
       place_name: hasName ? name : this.nameWrittenByAuthor(),
       location: { lat, lng },

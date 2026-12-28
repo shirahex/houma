@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Preferences } from './core/preferences';
 import { NoticeBar } from './shared/notice-bar';
 import { SiteFooter } from './shared/site-footer';
 import { SiteHeader } from './shared/site-header';
@@ -24,4 +25,9 @@ import { TEXTS } from './shared/texts';
 })
 export class App {
   protected readonly texts = TEXTS.nav;
+
+  constructor() {
+    // Applies the colours, and follows the device when it goes from day to night.
+    inject(Preferences);
+  }
 }

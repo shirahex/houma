@@ -54,16 +54,16 @@ path {
 
 .open {
   .glaze {
-    fill: rgb(255 207 92 / 34%);
+    fill: var(--glow);
   }
 
   .edge,
   .scallops {
-    stroke: var(--bs-primary);
+    stroke: var(--accent);
   }
 
   path {
-    fill: var(--bs-primary);
+    fill: var(--accent);
   }
 
   .other {

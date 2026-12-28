@@ -9,6 +9,7 @@ import {
   NewAccount,
   NewQuestion,
   Page,
+  PasswordChange,
   Question,
 } from './models';
 
@@ -31,6 +32,14 @@ export class ApiClient {
 
   getMe(): Observable<Account> {
     return this.http.get<Account>(`${API_URL}/me`);
+  }
+
+  changeName(display_name: string): Observable<Account> {
+    return this.http.patch<Account>(`${API_URL}/me`, { display_name });
+  }
+
+  changePassword(passwords: PasswordChange): Observable<void> {
+    return this.http.patch<void>(`${API_URL}/me/password`, passwords);
   }
 
   signUp(account: NewAccount): Observable<Account> {

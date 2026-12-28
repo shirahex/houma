@@ -1,13 +1,32 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-bs-theme="light">
   <head>
     <meta charset="utf-8" />
     <title>Houma</title>
     <base href="/" />
+    <script>
+      // Before the first image: without this, a dark page would start with a white flash.
+      // The rest of the app reads the same choices in core/preferences.ts and core/language.ts.
+      try {
+        const theme = JSON.parse(localStorage.getItem('theme') ?? '"auto"');
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        const root = document.documentElement;
+        root.dataset.bsTheme = theme === 'dark' || (theme === 'auto' && dark) ? 'dark' : 'light';
+        root.lang = localStorage.getItem('language') === '"en"' ? 'en' : 'fr';
+      } catch {
+        // The choices cannot be read: the page stays in French, by day.
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   </head>
   <body>
+    <!-- Less red and less green: a picture seen at night. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <filter id="moonlight" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0.36 0 0 0 0  0 0.42 0 0 0  0 0 0.62 0 0.02  0 0 0 1 0" />
+      </filter>
+    </svg>
     <app-root></app-root>
   </body>
 </html>

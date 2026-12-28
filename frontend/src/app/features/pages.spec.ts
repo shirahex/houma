@@ -143,6 +143,78 @@ describe('Pages', () => {
     });
   });
 
+  describe('Profile', () => {
+    const choose = async (selector: string) => {
+      page().querySelector<HTMLInputElement>(selector)!.click();
+      await harness.fixture.whenStable();
+    };
+
+    it('goes from day to night, and remembers it', async () => {
+      await harness.navigateByUrl('/profil');
+      expect(document.documentElement.dataset['bsTheme']).toBe('light');
+
+      await choose('.scenes label:last-child input');
+
+      expect(document.documentElement.dataset['bsTheme']).toBe('dark');
+      expect(localStorage.getItem('theme')).toBe('"dark"');
+    });
+
+    it('suggests the chosen reach for the next question', async () => {
+      await harness.navigateByUrl('/profil');
+      await choose('#reach-3');
+      await harness.navigateByUrl('/questions/nouvelle');
+
+      expect(page().querySelector<HTMLInputElement>('#reach-3')!.checked).toBe(true);
+    });
+
+    it('shows the preferences to a visitor, without the forms of the account', async () => {
+      await harness.navigateByUrl('/profil');
+
+      expect(text()).toContain(TEXTS.profile.visitor);
+      expect(page().querySelector('#display-name')).toBeNull();
+    });
+
+    it('changes the name of the account', async () => {
+      TestBed.inject(Session).start(AMINE);
+      await harness.navigateByUrl('/profil');
+      expect(page().querySelector<HTMLInputElement>('#display-name')!.value).toBe('Amine');
+
+      write('#display-name', 'Amine B.');
+      await click(TEXTS.profile.saveName);
+      answer('/me', { ...AMINE, display_name: 'Amine B.' });
+
+      expect(TestBed.inject(Session).user()!.display_name).toBe('Amine B.');
+      expect(TestBed.inject(Notices).current()!.text).toBe(TEXTS.profile.nameSaved);
+    });
+
+    it('says under the field that the current password is wrong', async () => {
+      TestBed.inject(Session).start(AMINE);
+      await harness.navigateByUrl('/profil');
+      write('#current-password', 'wrong');
+      write('#new-password', 'another long password');
+      page().querySelector('app-password-form form')!.dispatchEvent(new Event('submit'));
+      refuse(server, '/me/password', 422, 'validation_failed', {
+        current_password: [{ code: 'wrong' }],
+      });
+      await harness.fixture.whenStable();
+
+      expect(page().querySelector('#current-password-error')!.textContent).toContain(
+        TEXTS.fieldErrors['wrong'],
+      );
+    });
+
+    it('signs out', async () => {
+      TestBed.inject(Session).start(AMINE);
+      await harness.navigateByUrl('/profil');
+      await click(TEXTS.nav.signOut);
+      answer('/session', null);
+      await harness.fixture.whenStable();
+
+      expect(TestBed.inject(Session).user()).toBeNull();
+      expect(TestBed.inject(Router).url).toBe('/');
+    });
+  });
+
   describe('My questions', () => {
     it('asks a visitor to sign in first', async () => {
       await harness.navigateByUrl('/mes-questions');

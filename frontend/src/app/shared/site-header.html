@@ -29,12 +29,13 @@
       >
     }
     @if (user()) {
-      <button type="button" (click)="signOut()">
+      <a routerLink="/profil" routerLinkActive="current" ariaCurrentWhenActive="page">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" />
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20.5c0-4 3.6-6.3 8-6.3s8 2.3 8 6.3" />
         </svg>
-        {{ texts.signOut }}
-      </button>
+        {{ texts.profile }}
+      </a>
     } @else {
       <a routerLink="/connexion" routerLinkActive="current" ariaCurrentWhenActive="page">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
@@ -45,6 +46,8 @@
       </a>
     }
   </nav>
+
+  <app-quick-switches class="d-none d-lg-flex" />
 
   <a
     class="btn btn-light text-primary d-none d-lg-inline-block ms-2"

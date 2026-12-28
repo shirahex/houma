@@ -61,6 +61,11 @@ export interface NewAccount extends Credentials {
   display_name: string;
 }
 
+export interface PasswordChange {
+  current_password: string;
+  password: string;
+}
+
 export interface Page<T> {
   items: T[];
   hasMore: boolean;

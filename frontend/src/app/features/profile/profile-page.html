@@ -1,0 +1,100 @@
+<app-page-head house="flats">
+  <h1>{{ texts.titles.profile }}</h1>
+  <p class="mb-0">{{ texts.profile.intro }}</p>
+</app-page-head>
+
+<div class="page">
+  <fieldset>
+    <legend>{{ texts.profile.theme }}</legend>
+    <div class="choices scenes">
+      @for (theme of themes; track theme) {
+        <label>
+          <input
+            type="radio"
+            name="theme"
+            [checked]="preferences.theme() === theme"
+            (change)="preferences.useTheme(theme)"
+          />
+          <!-- A small street, always in its own colours. -->
+          <span class="scene" aria-hidden="true">
+            @if (theme !== 'dark') {
+              <span class="day" data-bs-theme="light"><app-house kind="medina" /></span>
+            }
+            @if (theme !== 'light') {
+              <span class="night" data-bs-theme="dark"><app-house lit kind="medina" /></span>
+            }
+          </span>
+          {{ texts.profile.themes[theme] }}
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{ texts.profile.language }}</legend>
+    <p>{{ texts.profile.languageNote }}</p>
+    <div class="choices">
+      @for (choice of languages; track choice.code) {
+        <label [lang]="choice.code">
+          <input
+            type="radio"
+            name="language"
+            [checked]="language === choice.code"
+            (change)="changeLanguage(choice.code)"
+          />
+          <app-street-plate big [name]="choice.name" />
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <section>
+    <h2>{{ texts.profile.place }}</h2>
+    <p>{{ texts.profile.placeNote }}</p>
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <app-street-plate [name]="place().name" />
+      <a class="btn btn-link" routerLink="/lieu" [queryParams]="{ retour: '/profil' }">{{
+        texts.place.change
+      }}</a>
+    </div>
+  </section>
+
+  <fieldset>
+    <legend>{{ texts.profile.reach }}</legend>
+    <p>{{ texts.profile.reachNote }}</p>
+    @for (km of reachesKm; track km) {
+      <div class="form-check py-2">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="reach"
+          [id]="'reach-' + km"
+          [checked]="preferences.reachKm() === km"
+          (change)="preferences.useReach(km)"
+        />
+        <label class="form-check-label" [for]="'reach-' + km">
+          {{ texts.reaches[km] }},
+          <span class="text-secondary">{{ texts.ask.reachChoice(km) }}</span>
+        </label>
+      </div>
+    }
+  </fieldset>
+
+  <section>
+    <h2>{{ texts.profile.account }}</h2>
+    @if (user(); as user) {
+      <p>{{ user.email }}</p>
+      <app-name-form class="d-block mb-5" [account]="user" />
+      <h3>{{ texts.profile.changePassword }}</h3>
+      <app-password-form class="d-block mb-5" [email]="user.email" />
+      <button type="button" class="btn btn-outline-dark" (click)="signOut()">
+        {{ texts.nav.signOut }}
+      </button>
+    } @else {
+      <p>{{ texts.profile.visitor }}</p>
+      <a class="btn btn-primary" routerLink="/connexion" [queryParams]="{ retour: '/profil' }">{{
+        texts.nav.signIn
+      }}</a>
+    }
+  </section>
+</div>

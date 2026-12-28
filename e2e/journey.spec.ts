@@ -10,7 +10,10 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
   const answer = 'Demande au gardien, il en connaît un.';
   const header = page.getByRole('navigation', { name: 'Navigation principale' });
 
-  const signOut = () => header.getByRole('button', { name: 'Se déconnecter' }).click();
+  const signOut = async () => {
+    await header.getByRole('link', { name: 'Profil' }).click();
+    await page.getByRole('button', { name: 'Se déconnecter' }).click();
+  };
   const signIn = async (address: string, password: string) => {
     await header.getByRole('link', { name: 'Se connecter' }).click();
     await page.getByLabel('Email').fill(address);
@@ -67,7 +70,7 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
   await test.step('sign out, and sign in again with the new account', async () => {
     await signOut();
     await signIn(email, 'a long password');
-    await expect(header.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+    await expect(header.getByRole('link', { name: 'Profil' })).toBeVisible();
   });
 
   await test.step('find the question again in "Mes questions"', async () => {
@@ -98,6 +101,18 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
     await expect(favorite).toBeVisible();
     await favorite.getByRole('button', { name: 'Retirer des favoris' }).click();
     await expect(favorite).toBeHidden();
+  });
+
+  await test.step('choose the night and English, and find them again on the next page', async () => {
+    await header.getByRole('link', { name: 'Profil' }).click();
+    await page.getByText('Nuit', { exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+    await page.locator('label').filter({ hasText: 'English' }).click();
+    await expect(page.getByRole('heading', { name: 'Profile and preferences' })).toBeVisible();
+
+    await page.goto('/autour');
+    await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+    await expect(page.getByRole('link', { name: 'My favorites' })).toBeVisible();
   });
 });
 

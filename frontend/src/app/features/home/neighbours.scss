@@ -1,6 +1,6 @@
 .night {
   overflow: hidden;
-  background: var(--enamel-edge);
+  background: var(--night);
   color: #fff;
 }
 
@@ -60,7 +60,7 @@ li .rail {
   height: 20px;
   border-radius: 8px 8px 1px 1px;
   background: var(--lamp);
-  outline: 5px solid var(--enamel-edge);
+  outline: 5px solid var(--night);
 }
 
 .title {

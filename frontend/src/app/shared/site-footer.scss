@@ -1,6 +1,6 @@
 footer {
   overflow: hidden;
-  background: var(--bs-primary);
+  background: var(--sky);
   color: #fff;
 }
 
@@ -8,6 +8,10 @@ footer {
   max-width: 1120px;
   padding: 32px 16px 40px;
   margin: 0 auto;
+}
+
+app-quick-switches {
+  margin: 0 0 8px -10px;
 }
 
 ul {

@@ -45,6 +45,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/place/place-page').then((file) => file.PlacePage),
   },
   {
+    path: 'profil',
+    title: TEXTS.titles.profile,
+    loadComponent: () => import('./features/profile/profile-page').then((file) => file.ProfilePage),
+  },
+  {
     path: 'connexion',
     title: TEXTS.titles.signIn,
     loadComponent: () => import('./features/auth/sign-in-page').then((file) => file.SignInPage),

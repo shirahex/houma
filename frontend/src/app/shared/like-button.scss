@@ -11,16 +11,16 @@ button {
   gap: 7px;
 
   &:hover svg {
-    stroke: var(--bs-danger);
+    stroke: var(--like);
   }
 
   &[aria-pressed='true'] {
-    color: var(--bs-danger);
+    color: var(--like);
 
     svg {
-      fill: var(--bs-danger);
+      fill: var(--like);
       animation: beat 0.4s;
-      stroke: var(--bs-danger);
+      stroke: var(--like);
     }
   }
 }

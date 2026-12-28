@@ -10,7 +10,7 @@
 header {
   height: var(--header-height);
   padding: 0 4px 0 16px;
-  background: var(--bs-primary);
+  background: var(--sky);
   color: #fff;
 }
 
@@ -32,8 +32,7 @@ header {
   }
 }
 
-nav a,
-nav button {
+nav a {
   display: flex;
   min-width: 60px;
   min-height: 52px;
@@ -78,7 +77,6 @@ nav .mine {
   }
 
   nav a,
-  nav button,
   nav .mine {
     display: flex;
     min-height: 44px;
