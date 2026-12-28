@@ -5,6 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { Notices } from '../core/notices';
 import { Session } from '../core/session';
 import { TEXTS } from '../shared/texts';
+import { FakeMap } from '../testing/fake-map';
 import { AMINE, buildQuestion, refuse } from '../testing/fixtures';
 import { testProviders } from '../testing/providers';
 
@@ -241,6 +242,121 @@ describe('Pages', () => {
       await harness.fixture.whenStable();
 
       expect(TestBed.inject(Router).url).toBe('/');
+    });
+  });
+
+  describe('Map', () => {
+    const near = { lat: 33.592, lng: -7.61 };
+    const far = { lat: 33.55, lng: -7.64 };
+
+    async function openFeed(
+      questions = [
+        buildQuestion({ id: 'a', title: 'Near', location: near }),
+        buildQuestion({ id: 'b', title: 'Far', location: far, distance_m: 5_000 }),
+      ],
+    ): Promise<void> {
+      await harness.navigateByUrl('/');
+      answer('/questions', { questions, next_page: true });
+      await harness.fixture.whenStable();
+    }
+
+    const highlightedRow = () =>
+      page().querySelector('.row-of-ruler.highlighted')?.getAttribute('data-question');
+
+    it('shows the person and the questions with the numbers of the list', async () => {
+      await openFeed();
+
+      expect(FakeMap.last.person).toMatchObject({ lat: 33.59062, lng: -7.61391 });
+      expect(FakeMap.last.pins.map(({ id, sign }) => id + sign)).toEqual(['a1', 'b2']);
+      expect(FakeMap.last.circles.map(({ radiusKm }) => radiusKm)).toEqual([1, 3]);
+    });
+
+    it('links the list and the map in both directions', async () => {
+      await openFeed();
+
+      page().querySelectorAll('.row-of-ruler')[1].dispatchEvent(new MouseEvent('mouseenter'));
+      await harness.fixture.whenStable();
+      expect(FakeMap.last.highlighted).toBe('b');
+
+      FakeMap.last.events.pinHovered('a');
+      await harness.fixture.whenStable();
+      expect(highlightedRow()).toBe('a');
+    });
+
+    it('goes to the question chosen on the map', async () => {
+      Element.prototype.scrollIntoView = vi.fn();
+      await openFeed();
+
+      FakeMap.last.events.pinSelected('b');
+      await harness.fixture.whenStable();
+
+      expect(document.activeElement?.textContent?.trim()).toBe('Far');
+      expect(page().querySelector('.card-on-map')!.textContent).toContain('Far');
+    });
+
+    it('frames the person and the 8 nearest questions, and stays there when the list grows', async () => {
+      const list = (from: number, count: number) =>
+        Array.from({ length: count }, (_, index) =>
+          buildQuestion({
+            id: String(from + index),
+            location: { lat: 33.5 + from + index, lng: -7 },
+          }),
+        );
+      await openFeed(list(0, 10));
+      expect(FakeMap.last.frames.at(-1)).toHaveLength(9);
+      const frames = FakeMap.last.frames.length;
+
+      await click(TEXTS.feed.more);
+      answer('/questions', { questions: list(10, 5), next_page: false });
+      await harness.fixture.whenStable();
+
+      expect(FakeMap.last.pins).toHaveLength(15);
+      expect(FakeMap.last.frames).toHaveLength(frames);
+    });
+
+    it('says when the background of the map does not load', async () => {
+      await openFeed();
+
+      FakeMap.last.events.backgroundLoaded(false);
+      await harness.fixture.whenStable();
+
+      expect(text()).toContain(TEXTS.map.failed);
+    });
+
+    it('shows the reach of the author around the question', async () => {
+      await harness.navigateByUrl('/questions/q1');
+      answer('/questions/q1', buildQuestion({ location: near, reach_km: 3 }));
+      await harness.fixture.whenStable();
+
+      expect(FakeMap.last.circles).toEqual([{ kind: 'reach', center: near, radiusKm: 3 }]);
+    });
+
+    it('moves the question to the point touched, and keeps the name the author wrote', async () => {
+      const name = () => page().querySelector<HTMLInputElement>('#place-name')!.value;
+      await harness.navigateByUrl('/questions/nouvelle');
+      expect(name()).toBe('Centre-ville');
+
+      FakeMap.last.events.pointPicked(far);
+      await harness.fixture.whenStable();
+      expect(name()).toBe('');
+      expect(FakeMap.last.circles[0].center).toEqual(far);
+
+      write('#place-name', 'Rue des Oliviers');
+      FakeMap.last.events.pointPicked(near);
+      await harness.fixture.whenStable();
+      expect(name()).toBe('Rue des Oliviers');
+      expect(FakeMap.last.pins[0].location).toEqual(near);
+    });
+
+    it('uses a point of the map as the current place', async () => {
+      await harness.navigateByUrl('/lieu');
+      FakeMap.last.events.pointPicked(far);
+      await harness.fixture.whenStable();
+      await click(TEXTS.place.usePoint);
+
+      const { request } = server.expectOne((sent) => sent.url === '/api/v1/questions');
+      expect(request.params.get('lat')).toBe('33.55');
+      expect(text()).toContain(TEXTS.place.pickedPoint);
     });
   });
 });
