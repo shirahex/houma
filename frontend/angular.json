@@ -29,6 +29,7 @@
               "node_modules/@fontsource-variable/reem-kufi/index.css",
               "node_modules/@fontsource/ibm-plex-sans-arabic/400.css",
               "node_modules/@fontsource/ibm-plex-sans-arabic/600.css",
+              "node_modules/leaflet/dist/leaflet.css",
               "src/styles.scss"
             ],
             "stylePreprocessorOptions": {
@@ -40,7 +41,8 @@
                   "if-function"
                 ]
               }
-            }
+            },
+            "allowedCommonJsDependencies": ["leaflet"]
           },
           "configurations": {
             "production": {
