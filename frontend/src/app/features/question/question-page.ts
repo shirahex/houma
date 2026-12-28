@@ -8,11 +8,16 @@ import { PagedList } from '../../core/paged-list';
 import { errorText } from '../../shared/error-text';
 import { DistancePipe, TimeAgoPipe, WalkingTimePipe } from '../../shared/format';
 import { LikeButton } from '../../shared/like-button';
+import { cornersAround } from '../../shared/map/geometry';
+import { MapView } from '../../shared/map/map-view';
 import { StateMessage } from '../../shared/state-message';
 import { StreetPlate } from '../../shared/street-plate';
 import { TEXTS } from '../../shared/texts';
 import { AnswerForm } from './answer-form';
 import { AnswerItem } from './answer-item';
+
+/** Beyond this, showing the person on the map would make the circle too small. */
+const NEAR_M = 10_000;
 
 @Component({
   selector: 'app-question-page',
@@ -21,6 +26,7 @@ import { AnswerItem } from './answer-item';
     AnswerItem,
     DistancePipe,
     LikeButton,
+    MapView,
     RouterLink,
     StateMessage,
     StreetPlate,
@@ -32,7 +38,7 @@ import { AnswerItem } from './answer-item';
 })
 export class QuestionPage implements OnInit {
   private readonly api = inject(ApiClient);
-  private readonly place = inject(CurrentPlace).place;
+  protected readonly place = inject(CurrentPlace).place;
 
   /** Comes from the address: /questions/:id */
   readonly id = input.required<string>();
@@ -45,6 +51,21 @@ export class QuestionPage implements OnInit {
   protected readonly reach = computed(() => {
     const km = this.question()?.reach_km ?? 0;
     return TEXTS.question.reach(TEXTS.reaches[km], km);
+  });
+
+  protected readonly map = computed(() => {
+    const question = this.question();
+    if (!question) {
+      return null;
+    }
+    const { id, location, reach_km, distance_m } = question;
+    const area = cornersAround(location, reach_km);
+    const personIsNear = distance_m !== null && distance_m <= NEAR_M;
+    return {
+      pins: [{ id, sign: '?', label: '', location }],
+      circles: [{ kind: 'reach' as const, center: location, radiusKm: reach_km }],
+      frame: personIsNear ? [...area, this.place()] : area,
+    };
   });
 
   ngOnInit(): void {

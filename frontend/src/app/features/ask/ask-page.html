@@ -60,6 +60,19 @@
       }
     </div>
 
+    <div>
+      <p>{{ texts.ask.mapHint }}</p>
+      <app-map
+        class="in-page"
+        mode="pick"
+        [label]="texts.map.ask"
+        [pins]="pins()"
+        [circles]="circles()"
+        [frame]="frame()"
+        (pointPicked)="movePlace($event)"
+      />
+    </div>
+
     <fieldset>
       <legend class="form-label fs-6 fw-semibold">{{ texts.ask.reach }}</legend>
       @for (km of reachesKm; track km) {

@@ -1,12 +1,13 @@
-import { Component, ElementRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Component, computed, ElementRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ApiClient } from '../../core/api-client';
 import { ApiError } from '../../core/api-error';
 import { CurrentPlace } from '../../core/current-place';
+import { DISTRICTS } from '../../core/districts';
 import { Drafts } from '../../core/drafts';
-import { NewQuestion, Place } from '../../core/models';
+import { Coordinates, NewQuestion, Place } from '../../core/models';
 import { Notices } from '../../core/notices';
 import { DEFAULT_REACH_KM, REACHES_KM } from '../../core/reaches';
 import { Session } from '../../core/session';
@@ -14,6 +15,9 @@ import { SignInRedirect } from '../../core/sign-in-redirect';
 import { errorText } from '../../shared/error-text';
 import { FieldError } from '../../shared/field-error';
 import { isReady, showServerErrors } from '../../shared/forms';
+import { cornersAround } from '../../shared/map/geometry';
+import { MapCircle, MapPin } from '../../shared/map/map-types';
+import { MapView } from '../../shared/map/map-view';
 import { PlaceChooser } from '../../shared/place-chooser';
 import { StreetPlate } from '../../shared/street-plate';
 import { TEXTS } from '../../shared/texts';
@@ -22,7 +26,7 @@ const DRAFT = 'question';
 
 @Component({
   selector: 'app-ask-page',
-  imports: [FieldError, PlaceChooser, ReactiveFormsModule, StreetPlate],
+  imports: [FieldError, MapView, PlaceChooser, ReactiveFormsModule, StreetPlate],
   templateUrl: './ask-page.html',
 })
 export class AskPage {
@@ -50,6 +54,20 @@ export class AskPage {
     reach_km: [DEFAULT_REACH_KM as number],
   });
 
+  private readonly location = toSignal(this.form.controls.location.valueChanges, {
+    initialValue: this.currentPlace.place() as Coordinates,
+  });
+  private readonly reachKm = toSignal(this.form.controls.reach_km.valueChanges, {
+    initialValue: DEFAULT_REACH_KM as number,
+  });
+  protected readonly pins = computed<MapPin[]>(() => [
+    { id: 'new', sign: '?', label: '', location: this.location() },
+  ]);
+  protected readonly circles = computed<MapCircle[]>(() => [
+    { kind: 'reach', center: this.location(), radiusKm: this.reachKm() },
+  ]);
+  protected readonly frame = computed(() => cornersAround(this.location(), this.reachKm()));
+
   constructor() {
     this.setPlace(this.currentPlace.place());
 
@@ -66,6 +84,10 @@ export class AskPage {
   protected choosePlace(place: Place): void {
     this.setPlace(place);
     this.choosingPlace.set(false);
+  }
+
+  protected movePlace(point: Coordinates): void {
+    this.setPlace({ name: TEXTS.place.pickedPoint, ...point });
   }
 
   protected submit(): void {
@@ -95,7 +117,16 @@ export class AskPage {
 
   private setPlace({ name, lat, lng }: Place): void {
     // "Ma position" means nothing to the other people: the author writes the name of the place.
-    const place_name = name === TEXTS.place.myPosition ? '' : name;
-    this.form.patchValue({ place_name, location: { lat, lng } });
+    const hasName = name !== TEXTS.place.myPosition && name !== TEXTS.place.pickedPoint;
+    this.form.patchValue({
+      place_name: hasName ? name : this.nameWrittenByAuthor(),
+      location: { lat, lng },
+    });
+  }
+
+  /** Empty when the name is the one of a district, because the question has just left it. */
+  private nameWrittenByAuthor(): string {
+    const { value } = this.form.controls.place_name;
+    return DISTRICTS.some(({ name }) => name === value) ? '' : value;
   }
 }

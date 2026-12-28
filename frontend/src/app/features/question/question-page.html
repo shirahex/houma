@@ -21,6 +21,17 @@
         {{ question.created_at | timeAgo }}
       </p>
       <p class="text-secondary">{{ reach() }}</p>
+      @if (map(); as map) {
+        <app-map
+          class="in-page"
+          mode="still"
+          [label]="texts.map.question"
+          [person]="place()"
+          [pins]="map.pins"
+          [circles]="map.circles"
+          [frame]="map.frame"
+        />
+      }
     </article>
 
     <section class="mt-5" aria-labelledby="answers-title">
