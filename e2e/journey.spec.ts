@@ -5,9 +5,18 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
   page,
 }) => {
   const run = Date.now();
+  const email = `newcomer-${run}@houma.example`;
   const title = `Où trouver un plombier ce soir ? (${run})`;
   const answer = 'Demande au gardien, il en connaît un.';
   const header = page.getByRole('navigation', { name: 'Navigation principale' });
+
+  const signOut = () => header.getByRole('button', { name: 'Se déconnecter' }).click();
+  const signIn = async (address: string, password: string) => {
+    await header.getByRole('link', { name: 'Se connecter' }).click();
+    await page.getByLabel('Email').fill(address);
+    await page.getByLabel('Mot de passe', { exact: true }).fill(password);
+    await page.getByRole('button', { name: 'Se connecter' }).click();
+  };
 
   // The images of the map belong to OpenStreetMap. An automatic test must not use their servers.
   await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
@@ -36,8 +45,8 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
 
   await test.step('sign up, and find the text again', async () => {
     await page.getByRole('link', { name: 'Créer un compte' }).click();
-    await page.getByLabel('Email').fill(`newcomer-${run}@houma.example`);
-    await page.getByLabel('Mot de passe').fill('a long password');
+    await page.getByLabel('Email').fill(email);
+    await page.getByLabel('Mot de passe', { exact: true }).fill('a long password');
     await page.getByRole('button', { name: 'Créer mon compte' }).click();
     await expect(page.getByLabel('Titre')).toHaveValue(title);
     await page.getByRole('button', { name: 'Publier ma question' }).click();
@@ -45,12 +54,15 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
     await expect(page.getByText('Portée : Mon quartier, 3 km autour du lieu.')).toBeVisible();
   });
 
+  await test.step('sign out, and sign in again with the new account', async () => {
+    await signOut();
+    await signIn(email, 'a long password');
+    await expect(header.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+  });
+
   await test.step('a neighbour signs in, answers and likes', async () => {
-    await header.getByRole('button', { name: 'Se déconnecter' }).click();
-    await header.getByRole('link', { name: 'Se connecter' }).click();
-    await page.getByLabel('Email').fill('salma@houma.example');
-    await page.getByLabel('Mot de passe').fill('houma-demo');
-    await page.getByRole('button', { name: 'Se connecter' }).click();
+    await signOut();
+    await signIn('salma@houma.example', 'houma-demo');
 
     await page.getByRole('link', { name: title }).click();
     await page.getByLabel('Votre réponse').fill(answer);
