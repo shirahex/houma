@@ -8,11 +8,12 @@ import { Session } from '../../core/session';
 import { errorText } from '../../shared/error-text';
 import { FieldError } from '../../shared/field-error';
 import { isReady } from '../../shared/forms';
+import { ShowPassword } from '../../shared/show-password';
 import { TEXTS } from '../../shared/texts';
 
 @Component({
   selector: 'app-sign-in-page',
-  imports: [FieldError, ReactiveFormsModule, RouterLink],
+  imports: [FieldError, ReactiveFormsModule, RouterLink, ShowPassword],
   templateUrl: './sign-in-page.html',
 })
 export class SignInPage {

@@ -119,6 +119,9 @@ export const TEXTS = {
   auth: {
     email: 'Email',
     password: 'Mot de passe',
+    showPassword: 'Afficher le mot de passe',
+    show: 'Afficher',
+    hide: 'Masquer',
     passwordHint: '8 caractères au minimum.',
     displayName: 'Prénom ou pseudo (facultatif)',
     displayNameHint: 'Sans nom, vos questions sont signées « Voisin ».',

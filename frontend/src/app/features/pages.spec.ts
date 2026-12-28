@@ -284,6 +284,22 @@ describe('Pages', () => {
       );
     });
 
+    it('shows the password on demand, on both pages', async () => {
+      for (const address of ['/connexion', '/inscription']) {
+        await harness.navigateByUrl(address);
+        const field = page().querySelector<HTMLInputElement>('#password')!;
+        write('#password', 'a long password');
+        expect(field.type).toBe('password');
+
+        await click(TEXTS.auth.show);
+        expect(field.type).toBe('text');
+        expect(field.value).toBe('a long password');
+
+        await click(TEXTS.auth.hide);
+        expect(field.type).toBe('password');
+      }
+    });
+
     it('never sends the person to another site after signing in', async () => {
       await harness.navigateByUrl('/connexion?retour=%2F%2Fevil.example');
       write('#email', 'amine@example.com');

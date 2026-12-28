@@ -20,14 +20,18 @@
 
     <div>
       <label class="form-label" for="password">{{ texts.auth.password }}</label>
-      <input
-        id="password"
-        class="form-control"
-        type="password"
-        autocomplete="current-password"
-        aria-describedby="password-error"
-        formControlName="password"
-      />
+      <div class="d-flex gap-2">
+        <input
+          #password
+          id="password"
+          class="form-control"
+          type="password"
+          autocomplete="current-password"
+          aria-describedby="password-error"
+          formControlName="password"
+        />
+        <app-show-password [field]="password" />
+      </div>
       <app-field-error id="password-error" [control]="form.controls.password" />
     </div>
 
