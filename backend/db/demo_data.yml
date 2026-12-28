@@ -1,0 +1,464 @@
+# Invented people and questions, at real places of Casablanca and Rabat.
+# "at" is the latitude, then the longitude. They come from OpenStreetMap.
+
+people:
+  # The two demo accounts of the README. The other people cannot sign in.
+  amine: { email: amine@houma.example, name: Amine, password: houma-demo, at: [33.5913, -7.6152] }
+  salma: { email: salma@houma.example, name: Salma, password: houma-demo, at: [33.5889, -7.6296] }
+  youssef: { email: youssef@houma.example, name: Youssef, at: [33.5829, -7.6359] }
+  hajar: { email: hajar@houma.example, name: هاجر, at: [33.5979, -7.6409] }
+  karim: { email: karim@houma.example, name: Karim, at: [33.5573, -7.6361] }
+  nadia: { email: nadia@houma.example, name: Nadia, at: [33.5781, -7.6071] }
+  daniel: { email: daniel@houma.example, name: Daniel, at: [33.5902, -7.6398] }
+  imane: { email: imane@houma.example, name: Imane, at: [33.5711, -7.6771] }
+  omar: { email: omar@houma.example, name: Omar, at: [33.6052, -7.5401] }
+  unnamed: { email: unnamed@houma.example, at: [33.5925, -7.5969] }
+  meryem: { email: meryem@houma.example, name: Meryem, at: [33.9990, -6.8531] }
+  anas: { email: anas@houma.example, name: Anas, at: [34.0188, -6.8317] }
+
+questions:
+  - title: Une pharmacie ouverte après minuit dans le quartier ?
+    content: Je viens d'emménager et je ne connais pas encore les pharmacies de garde. Où regardez-vous la liste ?
+    by: amine
+    place: Gauthier
+    at: [33.5881, -7.6318]
+    reach_km: 3
+    days_ago: 1
+    liked_by: [salma, youssef, daniel]
+    answers:
+      - { by: salma, content: "Chaque pharmacie affiche sur sa porte la liste des pharmacies de garde. Je prends une photo au début de la semaine." }
+      - { by: youssef, content: "Appelle avant d'y aller, ça évite un trajet pour rien." }
+
+  - title: Un endroit calme pour réviser le soir ?
+    content: Je cherche une bibliothèque ou un café tranquille, avec des prises, ouvert après 20 h.
+    by: salma
+    place: Parc de la Ligue Arabe
+    at: [33.58817, -7.62334]
+    reach_km: 10
+    days_ago: 2
+    liked_by: [amine, nadia, youssef, hajar]
+    answers:
+      - { by: nadia, content: "Les cafés autour du parc sont bruyants à l'heure des matchs. Le reste du temps, l'étage est souvent vide." }
+      - { by: amine, content: "Je cherche la même chose. On peut réviser à deux si tu veux." }
+      - { by: youssef, content: "Regarde aussi du côté des instituts culturels, plusieurs ont une salle de lecture." }
+
+  - title: Any doctor around here who speaks English?
+    content: My parents are visiting next week and they only speak English. A general practitioner would be perfect.
+    by: daniel
+    place: Racine
+    at: [33.5902, -7.6418]
+    reach_km: 10
+    days_ago: 3
+    liked_by: [amine]
+    answers:
+      - { by: hajar, content: "Many doctors trained abroad. Ask the secretary on the phone, they usually know." }
+      - { by: salma, content: "Your embassy often has a list on its website. That is how my neighbour found hers." }
+
+  - title: Où recharger une carte de tram le dimanche ?
+    content: Le distributeur ne prend pas ma carte bancaire. Est-ce qu'il y a un guichet à côté ?
+    by: amine
+    place: Place des Nations Unies
+    at: [33.59500, -7.61866]
+    reach_km: 3
+    days_ago: 1
+    liked_by: [daniel]
+    answers:
+      - { by: salma, content: "Garde des pièces et des petits billets, les distributeurs les acceptent." }
+
+  - title: شكون يعرف شي بلومبي مزيان فبورغون؟
+    content: عندي مشكل ديال الما فالكوزينة، وبغيت شي واحد يجي هاد السيمانة.
+    by: hajar
+    place: Bourgogne
+    at: [33.5991, -7.6402]
+    reach_km: 3
+    days_ago: 4
+    liked_by: [salma]
+    answers:
+      - { by: salma, content: "سولي مول الدروگري اللي حداك، ديما كيعرف شي معلم قريب." }
+      - { by: daniel, content: "Demande un prix avant qu'il commence, et une photo de la pièce changée." }
+
+  - title: Réparer un écran de téléphone sans attendre une semaine ?
+    content: La boutique près de chez moi annonce dix jours. Quelqu'un a une adresse sérieuse au marché ?
+    by: youssef
+    place: Joutia de Derb Ghallef
+    at: [33.57091, -7.63009]
+    reach_km: 10
+    days_ago: 5
+    liked_by: [amine, karim]
+    answers:
+      - { by: karim, content: "Va dans une allée où plusieurs réparateurs travaillent côte à côte, et compare deux prix." }
+      - { by: nadia, content: "Sauvegarde tes photos avant. Et reste devant pendant la réparation, ça prend moins d'une heure." }
+
+  - title: Des livres d'occasion en arabe aux Habous ?
+    content: Je veux améliorer ma lecture. Je cherche des romans simples ou des livres pour adolescents.
+    by: daniel
+    place: Habous
+    at: [33.5786, -7.6076]
+    reach_km: 10
+    days_ago: 6
+    liked_by: [nadia]
+    answers:
+      - { by: nadia, content: "Il y a plusieurs librairies dans le quartier. Demande le rayon des lectures scolaires, c'est le bon niveau." }
+
+  - title: Comment inscrire un enfant à l'école primaire en cours d'année ?
+    content: Nous arrivons en février avec deux enfants. Faut-il aller directement à l'école ou ailleurs ?
+    by: unnamed
+    place: Gare de l'Oasis
+    at: [33.55472, -7.63157]
+    reach_km: 10
+    days_ago: 7
+    liked_by: []
+    answers:
+      - { by: karim, content: "Commence par l'école la plus proche. Le directeur te dira quels papiers demander à l'ancienne école." }
+
+  - title: Quel moment pour acheter du poisson frais ?
+    content: Je travaille en semaine. Je peux passer tôt le matin ou en fin de journée.
+    by: amine
+    place: Marché Central
+    at: [33.59488, -7.61200]
+    reach_km: 3
+    days_ago: 2
+    liked_by: [salma, unnamed]
+    answers:
+      - { by: unnamed, content: "Le matin, il y a plus de choix. Regarde les yeux et les ouïes du poisson, pas seulement le prix." }
+
+  - title: Un cours de darija pour débutants près du centre ?
+    content: Je comprends l'arabe standard mais je suis perdue dans les taxis. Un petit groupe serait bien.
+    by: nadia
+    place: Place Mohammed V
+    at: [33.59164, -7.61984]
+    reach_km: 10
+    days_ago: 8
+    liked_by: [daniel, amine]
+    answers:
+      - { by: hajar, content: "On peut faire un échange : une heure de darija contre une heure d'anglais ?" }
+      - { by: daniel, content: "I would join a group too. I live fifteen minutes away." }
+
+  - title: Laisser une valise quelques heures près de la gare ?
+    content: Mon train est à 19 h et je dois quitter l'appartement à midi.
+    by: unnamed
+    place: Gare Casa-Voyageurs
+    at: [33.59036, -7.58966]
+    reach_km: 3
+    days_ago: 3
+    liked_by: []
+    answers:
+      - { by: amine, content: "Demande à un hôtel près de la gare. Certains gardent les bagages contre une petite somme, même sans chambre." }
+
+  - title: Visiting the mosque with small children, any tips?
+    content: We have a stroller and a three year old. Is there some shade while we wait?
+    by: daniel
+    place: Mosquée Hassan II
+    at: [33.60822, -7.63247]
+    reach_km: 10
+    days_ago: 9
+    liked_by: [hajar]
+    answers:
+      - { by: hajar, content: "Bring water and a hat, the square is very open. A baby carrier is easier than a stroller for the visit." }
+
+  - title: Un endroit pour courir le matin au bord de la mer ?
+    content: Je cherche un parcours plat de cinq kilomètres environ, avec d'autres coureurs.
+    by: imane
+    place: Aïn Diab
+    at: [33.5822, -7.6861]
+    reach_km: 10
+    days_ago: 4
+    liked_by: [youssef, salma]
+    answers:
+      - { by: youssef, content: "Le trottoir de la corniche est plat. Avant 8 h, il y a surtout des coureurs." }
+
+  - title: فين نلقى سوق رخيص ديال الخضرة؟
+    content: كنسكن هنا غير هاد الشهر، والحانوت غالي شوية. بغيت شي سوق قريب على رجلي.
+    by: imane
+    place: Hay Hassani
+    at: [33.5715, -7.6785]
+    reach_km: 3
+    days_ago: 10
+    liked_by: []
+    answers: []
+
+  - title: Un menuisier pour réparer une porte ancienne ?
+    content: La porte est en bois massif et elle ne ferme plus. Je préfère la réparer que la changer.
+    by: unnamed
+    place: Roches Noires
+    at: [33.5940, -7.5968]
+    reach_km: 10
+    days_ago: 11
+    liked_by: [nadia]
+    answers:
+      - { by: nadia, content: "Prends des photos de la charnière et du bas de la porte. Le menuisier peut donner un prix sans se déplacer." }
+
+  - title: "Bruit la nuit dans l'immeuble : à qui s'adresser ?"
+    content: La pompe à eau démarre à 3 h du matin. Le voisin dit que ce n'est pas la sienne.
+    by: omar
+    place: Aïn Sebaâ
+    at: [33.6068, -7.5401]
+    reach_km: 10
+    days_ago: 5
+    liked_by: []
+    answers:
+      - { by: unnamed, content: "Commence par le syndic. S'il n'y en a pas, parlez-en ensemble entre voisins et notez les heures." }
+
+  - title: Covoiturage le matin vers les bureaux ?
+    content: Je pars du centre vers 8 h, du lundi au vendredi. Je participe aux frais.
+    by: amine
+    place: Sidi Maârouf
+    at: [33.5299, -7.6451]
+    reach_km: 10
+    days_ago: 6
+    liked_by: [karim]
+    answers:
+      - { by: karim, content: "Je fais ce trajet depuis l'Oasis le mardi et le jeudi. Je peux te prendre au passage." }
+
+  - title: Un espace de coworking à la journée ?
+    content: J'ai besoin d'un bureau et d'une bonne connexion deux jours par semaine, sans abonnement.
+    by: karim
+    place: Technopark
+    at: [33.54288, -7.64047]
+    reach_km: 10
+    days_ago: 8
+    liked_by: [amine, salma]
+    answers:
+      - { by: salma, content: "Demande une journée d'essai avant de payer. Tu verras si le bruit te convient." }
+
+  - title: Où faire un double de clés le samedi ?
+    content: La clé est un peu spéciale, le premier magasin a refusé.
+    by: youssef
+    place: Maârif
+    at: [33.5829, -7.6381]
+    reach_km: 1
+    days_ago: 2
+    liked_by: []
+    answers:
+      - { by: daniel, content: "Va chez un serrurier et pas chez un cordonnier. Il a plus de modèles." }
+
+  - title: Un vétérinaire patient pour un chat très peureux ?
+    content: Il se cache dès qu'il voit la caisse de transport. Une visite à domicile serait idéale.
+    by: salma
+    place: Palmiers
+    at: [33.5812, -7.6275]
+    reach_km: 10
+    days_ago: 9
+    liked_by: [hajar, nadia]
+    answers:
+      - { by: nadia, content: "Laisse la caisse ouverte dans le salon plusieurs jours avant. Pour le mien, ça a tout changé." }
+
+  - title: Un couturier pour raccourcir un pantalon ?
+    content: J'en ai besoin pour un entretien vendredi.
+    by: amine
+    place: Ancienne Médina
+    at: [33.6013, -7.6190]
+    reach_km: 3
+    days_ago: 3
+    liked_by: []
+    answers:
+      - { by: hajar, content: "Apporte les chaussures que tu vas mettre, sinon la longueur sera fausse." }
+
+  - title: La fibre fonctionne-t-elle dans les vieux immeubles ?
+    content: Mon immeuble date des années trente. Le gardien ne sait pas si un câble arrive déjà.
+    by: amine
+    place: Centre-ville
+    at: [33.5899, -7.6127]
+    reach_km: 3
+    days_ago: 12
+    liked_by: [unnamed]
+    answers:
+      - { by: nadia, content: "Demande aux voisins du même escalier. Si l'un d'eux est raccordé, c'est beaucoup plus rapide." }
+      - { by: unnamed, content: "Chez moi il a fallu l'accord du syndic pour passer le câble." }
+
+  - title: Se garer près de la place un jour de semaine ?
+    content: J'accompagne ma mère à un rendez-vous à 10 h. Elle ne peut pas marcher longtemps.
+    by: nadia
+    place: Place de la Victoire
+    at: [33.58914, -7.60888]
+    reach_km: 1
+    days_ago: 1
+    liked_by: []
+    answers:
+      - { by: amine, content: "Dépose-la d'abord devant la porte, puis cherche une place. À 10 h tout est plein." }
+
+  - title: Une salle de sport sans engagement d'un an ?
+    content: Je reste six mois. Je cherche surtout une salle avec des cours le soir.
+    by: daniel
+    place: Twin Center
+    at: [33.58658, -7.63229]
+    reach_km: 10
+    days_ago: 7
+    liked_by: [youssef]
+    answers:
+      - { by: youssef, content: "Demande le prix au trimestre. Il n'est pas toujours affiché, mais il existe souvent." }
+
+  - title: أين أجد حضانة للأطفال قريبة من راسين؟
+    content: ابنتي عمرها سنتان، وأبحث عن حضانة صغيرة تفتح قبل الثامنة صباحا.
+    by: hajar
+    place: Racine
+    at: [33.5887, -7.6421]
+    reach_km: 3
+    days_ago: 13
+    liked_by: [salma]
+    answers:
+      - { by: salma, content: "زوري الحضانة وقت خروج الأطفال وتحدثي مع الآباء، ستعرفين الكثير." }
+
+  - title: Un club d'échecs ou de jeux de société ?
+    content: Niveau débutant. Je veux surtout rencontrer des gens du quartier.
+    by: salma
+    place: Gauthier
+    at: [33.5909, -7.6289]
+    reach_km: 10
+    days_ago: 10
+    liked_by: [amine, daniel, youssef]
+    answers:
+      - { by: daniel, content: "I have a chess set and two friends who play. Let's start with a table in a café." }
+      - { by: amine, content: "Je suis partant, le jeudi soir me va bien." }
+
+  - title: Une boulangerie avec du vrai pain complet ?
+    content: Beaucoup de pains sont bruns mais pas complets. Je cherche une adresse où aller à pied.
+    by: hajar
+    place: Bourgogne
+    at: [33.5976, -7.6437]
+    reach_km: 1
+    days_ago: 5
+    liked_by: []
+    answers:
+      - { by: daniel, content: "Ask them what flour they use. The good bakeries answer without looking at the label." }
+
+  - title: واش كاين شي حد كيصلح ماكينة الصابون؟
+    content: الماكينة كتخدم ولكن ما كتخويش الما. بغيت شي واحد يجي للدار.
+    by: youssef
+    place: Derb Ghallef
+    at: [33.5749, -7.6311]
+    reach_km: 3
+    days_ago: 11
+    liked_by: []
+    answers:
+      - { by: salma, content: "قبل ما تعيط لشي واحد، نقي الفيلتر اللي لتحت. مرة طرات ليا نفس الحاجة وكان غير مسدود." }
+
+  - title: Where can I find a handmade teapot?
+    content: It is a wedding gift. I would like to buy it from the person who made it.
+    by: daniel
+    place: Habous
+    at: [33.5770, -7.6052]
+    reach_km: 10
+    days_ago: 14
+    liked_by: [amine]
+    answers:
+      - { by: nadia, content: "Walk through the small streets and listen. When you hear hammering, you are at the right place." }
+
+  - title: Un terrain de foot à louer à l'heure ?
+    content: Nous sommes dix, le mercredi soir. Un petit terrain suffit.
+    by: karim
+    place: Oasis
+    at: [33.5601, -7.6402]
+    reach_km: 10
+    days_ago: 4
+    liked_by: [youssef]
+    answers:
+      - { by: youssef, content: "Réserve une semaine avant, le soir part vite. Et il te manque un gardien, je suis disponible." }
+
+  - title: Où imprimer un dossier de cinquante pages ?
+    content: En couleur et relié, pour demain matin.
+    by: amine
+    place: Centre-ville
+    at: [33.5922, -7.6161]
+    reach_km: 1
+    days_ago: 1
+    liked_by: []
+    answers: []
+
+  - title: Swimming lessons for adults?
+    content: I am 34 and I never learned. I would prefer a small group.
+    by: imane
+    place: Aïn Diab
+    at: [33.5795, -7.6829]
+    reach_km: 10
+    days_ago: 15
+    liked_by: [salma, daniel]
+    answers:
+      - { by: daniel, content: "I learned at 40. Go to the pool on a weekday morning and ask the instructor directly." }
+
+  - title: Aller à la gare à pied très tôt le matin ?
+    content: Mon train part à 6 h. Je pars de la place des Nations Unies avec un sac à dos.
+    by: amine
+    place: Gare Casa-Port
+    at: [33.59975, -7.61405]
+    reach_km: 3
+    days_ago: 6
+    liked_by: []
+    answers:
+      - { by: hajar, content: "Reste sur le grand boulevard, c'est éclairé. Compte un quart d'heure sans te presser." }
+
+  - title: Une colocation pour un étudiant près des facultés ?
+    content: Je commence un master en février. Budget modeste, je suis calme et je cuisine.
+    by: anas
+    place: Agdal
+    at: [33.9991, -6.8529]
+    reach_km: 10
+    days_ago: 3
+    liked_by: [meryem]
+    answers:
+      - { by: meryem, content: "Regarde les tableaux d'annonces dans les facultés. Beaucoup de chambres ne sont jamais en ligne." }
+
+  - title: Un abonnement de train entre Rabat et Casablanca ?
+    content: Je ferai le trajet trois fois par semaine. À partir de combien de voyages est-ce intéressant ?
+    by: meryem
+    place: Gare Rabat Agdal
+    at: [34.00110, -6.85744]
+    reach_km: 10
+    days_ago: 5
+    liked_by: [anas, amine]
+    answers:
+      - { by: anas, content: "Demande au guichet le prix du mois et divise-le par le prix d'un billet. À douze allers-retours, le calcul vaut la peine." }
+
+  - title: Comment savoir quelle pharmacie est de garde ce soir ?
+    content: Je suis à Rabat pour une semaine et je n'ai pas de voiture.
+    by: anas
+    place: Hassan
+    at: [34.0190, -6.8320]
+    reach_km: 3
+    days_ago: 2
+    liked_by: []
+    answers:
+      - { by: meryem, content: "La liste est sur la porte de la pharmacie la plus proche, même quand elle est fermée." }
+
+  - title: Faut-il une carte pour travailler à la bibliothèque ?
+    content: J'ai une semaine de lecture à faire et pas de bureau.
+    by: meryem
+    place: Bibliothèque nationale
+    at: [34.00908, -6.84300]
+    reach_km: 10
+    days_ago: 9
+    liked_by: [anas]
+    answers:
+      - { by: anas, content: "Passe à l'accueil avec ta carte d'identité et une photo, ils t'expliqueront les conditions." }
+
+  - title: Un cours de dessin en plein air ?
+    content: Je débute. J'aimerais dessiner la mer et les portes bleues avec d'autres personnes.
+    by: meryem
+    place: Kasbah des Oudayas
+    at: [34.03166, -6.83585]
+    reach_km: 10
+    days_ago: 12
+    liked_by: []
+    answers: []
+
+  - title: شي قهوة هادئة نخدم فيها حدا لاگار؟
+    content: كنتسنى التران ساعتين كل نهار جمعة. بغيت شي بلاصة فيها الويفي.
+    by: anas
+    place: Gare Rabat Ville
+    at: [34.01599, -6.83686]
+    reach_km: 3
+    days_ago: 7
+    liked_by: [meryem]
+    answers:
+      - { by: meryem, content: "طلع للطابق الفوقاني، ديما خاوي، والويفي مزيان." }
+
+  - title: A good place for a morning run near the tower?
+    content: Flat if possible, five or six kilometres. I leave before the traffic starts.
+    by: anas
+    place: Tour Hassan
+    at: [34.02415, -6.82280]
+    reach_km: 10
+    days_ago: 8
+    liked_by: []
+    answers:
+      - { by: meryem, content: "Go down to the river and follow the walkway. It is flat and there are no cars." }
