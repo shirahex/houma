@@ -11,24 +11,63 @@
   height: 210px;
 }
 
-// A quarter of each circle: the question is in the bottom left corner.
-.circle {
+svg {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: calc(2 * var(--radius));
-  border: 2px solid #9aa1a8;
-  border-radius: 50%;
-  aspect-ratio: 1;
-  transform: translate(-50%, 50%);
-  transition:
-    background-color 0.25s,
-    border-color 0.25s;
+  width: 100%;
+}
 
-  &.open {
-    border-color: var(--bs-primary);
-    // The light of the house, as far as the question can be answered.
-    background: rgb(255 207 92 / 38%);
+// Raw clay when the person is too far, glazed when they can answer.
+.glaze {
+  fill: rgb(214 192 148 / 28%);
+}
+
+.scallops {
+  fill: none;
+  stroke: #cdb587;
+  stroke-dasharray: 0 15;
+  stroke-linecap: round;
+  stroke-width: 11;
+}
+
+.edge {
+  fill: none;
+  stroke: #b99f6d;
+  stroke-width: 2;
+
+  &.wide {
+    stroke-width: 4;
+  }
+}
+
+path {
+  fill: #cdb587;
+}
+
+circle,
+path {
+  transition:
+    fill 0.3s,
+    stroke 0.3s;
+}
+
+.open {
+  .glaze {
+    fill: rgb(255 207 92 / 34%);
+  }
+
+  .edge,
+  .scallops {
+    stroke: var(--bs-primary);
+  }
+
+  path {
+    fill: var(--bs-primary);
+  }
+
+  .other {
+    fill: #e0a02a;
   }
 }
 

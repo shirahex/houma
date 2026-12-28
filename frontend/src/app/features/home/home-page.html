@@ -19,8 +19,9 @@
   <app-neighbours [question]="question" />
 }
 
-<div class="sand">
-  <section class="part" appReveal aria-labelledby="reach-title">
+<div class="carved">
+  <div class="floor" aria-hidden="true"></div>
+  <section class="panel" appReveal aria-labelledby="reach-title">
     <h2 id="reach-title">{{ texts.home.reach }}</h2>
     <p class="lead-text">{{ texts.home.reachIntro }}</p>
     <app-reach-ruler />

@@ -6,6 +6,14 @@ import { LitWindow } from '../../shared/lit-window';
 import { TEXTS } from '../../shared/texts';
 
 const MAX_KM = 11;
+const UNITS_PER_KM = 100;
+
+/** The painted border of each circle: its width, and how many motifs fill a quarter of it. */
+const BORDERS: Record<number, { width: number; motifs: number }> = {
+  1: { width: 18, motifs: 7 },
+  3: { width: 30, motifs: 14 },
+  10: { width: 46, motifs: 32 },
+};
 
 /** Explains who can answer: the person moves the red dot away from a question. */
 @Component({
@@ -22,13 +30,22 @@ export class ReachRuler {
   protected readonly distance = computed(() => formatDistance(this.km() * 1_000));
   protected readonly walkingTime = computed(() => formatWalkingTime(this.km() * 1_000));
   protected readonly reaches = computed(() =>
-    REACHES_KM.map((km) => ({
-      km,
-      name: TEXTS.reaches[km],
-      /** Where the circle crosses the ruler. */
-      position: `${(100 * km) / MAX_KM}%`,
-      open: this.km() <= km,
-    })),
+    REACHES_KM.map((km) => ({ km, name: TEXTS.reaches[km], open: this.km() <= km })),
+  );
+  /** The circles, drawn like the plates of Fès. The largest is first, under the others. */
+  protected readonly plates = computed(() =>
+    this.reaches()
+      .map(({ km, open }) => {
+        const { width, motifs } = BORDERS[km];
+        return {
+          km,
+          open,
+          radius: km * UNITS_PER_KM,
+          border: width,
+          angles: Array.from({ length: motifs }, (_, index) => (-90 * (index + 0.5)) / motifs),
+        };
+      })
+      .reverse(),
   );
 
   protected move(event: Event): void {

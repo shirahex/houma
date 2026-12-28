@@ -1,0 +1,169 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.shadow {
+  fill: rgb(0 0 0 / 38%);
+}
+
+.body {
+  fill: var(--bs-danger);
+}
+
+.body-light {
+  fill: #e4404f;
+}
+
+.body-shade {
+  fill: #a90d26;
+}
+
+.body-dark {
+  fill: #860a1e;
+}
+
+.trim,
+.seam {
+  fill: #7a0819;
+}
+
+.seam {
+  fill: none;
+  stroke: #7a0819;
+  stroke-width: 1.6;
+}
+
+.glass {
+  fill: #a9c1e2;
+}
+
+.glint {
+  fill: rgb(255 255 255 / 45%);
+}
+
+.skin {
+  fill: #b9805a;
+}
+
+.hair {
+  fill: #2a211d;
+}
+
+.scarf {
+  fill: var(--lamp);
+}
+
+.driver {
+  fill: var(--enamel-edge);
+}
+
+.sign,
+.lamp {
+  fill: var(--lamp);
+}
+
+.amber {
+  fill: #e8932e;
+}
+
+.rear {
+  fill: #ff7a70;
+}
+
+.chrome,
+.hub {
+  fill: #e4e1d8;
+}
+
+.mirror,
+.arch {
+  fill: #3b0a12;
+}
+
+.bumper {
+  fill: #454b52;
+}
+
+.rack,
+.handle,
+.rope {
+  fill: none;
+  stroke: #9aa1a8;
+  stroke-width: 3;
+}
+
+.handle {
+  stroke: #6d4123;
+}
+
+.rope {
+  stroke: #e9dcc0;
+  stroke-width: 1.6;
+}
+
+.leather {
+  fill: #b06f3c;
+}
+
+.leather-dark {
+  fill: #7d4a2c;
+}
+
+.blue-case {
+  fill: #5f86cf;
+}
+
+.rug {
+  fill: #ecdcb8;
+}
+
+.rug-lines {
+  fill: none;
+  stroke: #b4552f;
+  stroke-width: 4;
+}
+
+.tyre {
+  fill: #14171a;
+}
+
+.rim {
+  fill: #b9bec4;
+}
+
+.spokes {
+  stroke: #7d848c;
+  stroke-width: 2.5;
+}
+
+text {
+  text-anchor: middle;
+
+  &.taxi {
+    fill: #24282c;
+    font: 700 13px var(--title-font);
+  }
+
+  &.name {
+    fill: #fff;
+    font: 600 10px var(--title-font);
+    letter-spacing: 0.6px;
+  }
+}
+
+// The wheels turn while the taxi arrives, then it settles on its springs.
+.wheel {
+  animation: roll 1.5s 0.3s cubic-bezier(0.15, 0.75, 0.25, 1) backwards;
+}
+
+@keyframes roll {
+  from {
+    transform: rotate(-1260deg);
+  }
+}

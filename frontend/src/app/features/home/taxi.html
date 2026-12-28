@@ -1,0 +1,83 @@
+<svg viewBox="0 0 330 178" aria-hidden="true">
+  <defs>
+    <!-- Slightly uneven edges and some grain, like the painted houses. -->
+    <filter id="taxi-paint" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence baseFrequency="0.035" numOctaves="1" seed="4" result="wave" />
+      <feDisplacementMap in="SourceGraphic" in2="wave" scale="1.8" result="shape" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="9" />
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0 0 0 -0.42" result="grain" />
+      <feComposite in="grain" in2="shape" operator="in" result="grain-inside" />
+      <feBlend in="grain-inside" in2="shape" mode="soft-light" />
+    </filter>
+    <clipPath id="taxi-body">
+      <path
+        d="M24 122Q18 100 25 87L41 79 63 49Q68 42 79 42H170Q181 42 189 48L229 79 283 87Q300 90 303 106V121Q303 128 295 128H34Q26 128 24 122z"
+      />
+    </clipPath>
+  </defs>
+
+  <ellipse class="shadow" cx="164" cy="156" rx="152" ry="9" />
+
+  <g filter="url(#taxi-paint)">
+    <!-- The luggage, tied to the rack -->
+    <path class="leather" d="M74 10h54q4 0 4 4v20H70V14q0-4 4-4z" />
+    <path class="leather-dark" d="M70 28h62v6H70zM82 10h6v24h-6zM114 10h6v24h-6z" />
+    <path class="handle" d="M94 10V5h14v5" />
+    <path class="blue-case" d="M100-6h30q3 0 3 3v13H97V-3q0-3 3-3z" transform="translate(-8 0)" />
+    <path class="rug" d="M58 26h84v9H58z" transform="translate(2 -1)" />
+    <path class="rug-lines" d="M68 25v9M78 25v9M122 25v9M132 25v9" />
+    <path class="rope" d="M62 38Q80 0 100-6 122 0 140 38" />
+    <path class="rack" d="M54 37h122M62 37v7M96 37v7M132 37v7M168 37v7" />
+
+    <path class="sign" d="M144 17h34q3 0 3 3v15h-40V20q0-3 3-3z" />
+
+    <!-- The body -->
+    <g clip-path="url(#taxi-body)">
+      <path class="body" d="M0 0h330v140H0z" />
+      <path class="body-light" d="M0 80h230l73 7v5l-76-6H0z" />
+      <path class="body-shade" d="M0 106h330v34H0z" />
+      <path class="body-dark" d="M0 119h330v21H0z" />
+      <path class="body-light" d="M60 42h122v4H58z" />
+    </g>
+    <path class="trim" d="M22 104h281v4H22z" />
+
+    <!-- The windows, and the people behind them -->
+    <path
+      class="glass"
+      d="M50 79l19-26q3-4 9-4h19v30zM103 49h41v30h-41zM150 49h18q8 0 14 5l31 25h-63z"
+    />
+    <path
+      class="skin"
+      d="M118 62a7 8 0 1 1 14 0 7 8 0 0 1-14 0zM163 63a7 8 0 1 1 14 0 7 8 0 0 1-14 0z"
+    />
+    <path class="scarf" d="M114 79q1-9 11-9t11 9z" />
+    <path class="driver" d="M157 79q2-9 12-9t12 9z" />
+    <path class="hair" d="M118 60q0-8 7-8t7 8q-6-3-14 0zM162 58q1-6 8-6t8 6h4v2h-20z" />
+    <path class="glint" d="M58 76l16-22h7L65 76zM108 76l13-24h5l-13 24zM187 61l17 15h-7l-14-13z" />
+
+    <!-- Doors, handles, lamps and bumpers -->
+    <path class="seam" d="M100 48v74M147 48v76M214 80q4 18-1 42M62 82q-6 12-8 18" />
+    <path class="chrome" d="M107 88h13v3h-13zM153 88h13v3h-13z" />
+    <path class="mirror" d="M205 70h9q3 0 3 4v5h-10z" />
+    <path class="lamp" d="M286 90q12 2 14 11l-14-1z" />
+    <path class="amber" d="M284 101l17 1v4h-17zM24 88h8v8h-9z" />
+    <path class="rear" d="M22 96h10v9H21z" />
+    <path class="bumper" d="M266 118h44q3 0 3 4v5q0 3-3 3h-40zM16 117h32v12H20q-4 0-4-4z" />
+
+    <!-- The wheels -->
+    <path class="arch" d="M52 130a28 28 0 0 1 56 0zM222 130a28 28 0 0 1 56 0z" />
+    @for (x of [80, 250]; track x) {
+      <g [attr.transform]="'translate(' + x + ' 131)'">
+        <g class="wheel">
+          <circle class="tyre" r="23" />
+          <circle class="rim" r="13" />
+          <path class="spokes" d="M0-12V12M-12 0H12M-8.5-8.5l17 17M8.5-8.5l-17 17" />
+          <circle class="hub" r="4" />
+        </g>
+      </g>
+    }
+  </g>
+  <!-- Outside of the painted group, so the letters stay sharp -->
+  <text class="taxi" x="161" y="31">TAXI</text>
+  <text class="name" x="124" y="101">PETIT TAXI</text>
+</svg>

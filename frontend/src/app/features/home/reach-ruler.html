@@ -1,7 +1,30 @@
 <div class="drawing" aria-hidden="true">
-  @for (reach of reaches(); track reach.km) {
-    <span class="circle" [class.open]="reach.open" [style.--radius]="reach.position"></span>
-  }
+  <!-- 100 units are 1 km. The question is in the bottom left corner. -->
+  <svg viewBox="0 0 1100 1100">
+    @for (plate of plates(); track plate.km) {
+      <g [class.open]="plate.open">
+        <circle class="glaze" cy="1100" [attr.r]="plate.radius" />
+        <circle class="scallops" cy="1100" [attr.r]="plate.radius - plate.border" />
+        <circle class="edge" cy="1100" [attr.r]="plate.radius - plate.border" />
+        <circle class="edge wide" cy="1100" [attr.r]="plate.radius" />
+        @for (angle of plate.angles; track angle) {
+          <path
+            [class.other]="$odd"
+            [attr.transform]="
+              'rotate(' +
+              angle +
+              ' 0 1100) translate(' +
+              (plate.radius - plate.border / 2) +
+              ' 1100) scale(' +
+              plate.border / 40 +
+              ')'
+            "
+            d="M0-15L13 0 0 15-13 0z"
+          />
+        }
+      </g>
+    }
+  </svg>
   <app-house lit kind="medina" />
   <span class="house-number">?</span>
 </div>
@@ -17,8 +40,8 @@
   (input)="move($event)"
 />
 <div class="marks title-font" aria-hidden="true">
-  @for (reach of reaches(); track reach.km) {
-    <span [style.left]="reach.position">{{ reach.km }}&nbsp;km</span>
+  @for (plate of plates(); track plate.km) {
+    <span [style.left.%]="(100 * plate.km) / maxKm">{{ plate.km }}&nbsp;km</span>
   }
 </div>
 
