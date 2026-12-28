@@ -100,7 +100,7 @@ export const FRENCH = {
   },
   search: {
     label: 'Que cherchez-vous\u00a0?',
-    hint: 'En français, en arabe, en darija ou en anglais\u00a0: la recherche compare le sens, pas les mots.',
+    hint: 'En français, en arabe, en darija ou en anglais\u00a0: la recherche compare les mots et le sens. Un début de mot suffit.',
     submit: 'Chercher',
     examples: 'Par exemple',
     loading: 'Recherche en cours.',
@@ -108,7 +108,8 @@ export const FRENCH = {
       count === 1
         ? '1 question trouvée à moins de 10\u00a0km'
         : `${count} questions trouvées à moins de 10\u00a0km`,
-    order: 'La plus proche par le sens est la première. Les suivantes peuvent être hors sujet.',
+    order:
+      'La plus proche de votre recherche est la première. Les suivantes peuvent être hors sujet.',
     wordsOnly:
       'La recherche par le sens est arrêtée. Voici les questions qui contiennent vos mots, dans leur langue.',
     empty: 'Aucune question ne correspond à moins de 10\u00a0km. Posez-la aux voisins.',

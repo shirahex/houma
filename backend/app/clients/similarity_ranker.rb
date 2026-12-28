@@ -17,22 +17,23 @@ class SimilarityRanker
 
   # The candidates are { id:, text: }. Returns the ids of the similar ones, the closest first.
   def similar_ids(text, candidates)
-    ids("/rank", text, candidates, timeout: READ_TIMEOUT_S) || []
+    results("/rank", text, candidates, timeout: READ_TIMEOUT_S)&.pluck("id") || []
   end
 
-  # The ids that answer a search of a few words, or nil when the service does not answer.
-  def search_ids(text, candidates)
-    ids("/search", text, candidates, timeout: SEARCH_TIMEOUT_S)
+  # How close each { id:, title:, content: } is to a search of a few words, by id. Returns nil when
+  # the service does not answer.
+  def search_scores(text, candidates)
+    results("/search", text, candidates, timeout: SEARCH_TIMEOUT_S)&.to_h { |result| result.values_at("id", "score") }
   end
 
   private
 
-  def ids(path, text, candidates, timeout:)
+  def results(path, text, candidates, timeout:)
     return if @url.nil?
     return [] if candidates.empty?
 
     response = post(path, { text:, candidates: }, timeout:)
-    JSON.parse(response.body).fetch("results").pluck("id") if response.is_a?(Net::HTTPSuccess)
+    JSON.parse(response.body).fetch("results") if response.is_a?(Net::HTTPSuccess)
   rescue *PROBLEMS => error
     Rails.logger.info("No comparison by meaning: #{error.class}")
     nil

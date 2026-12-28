@@ -3,26 +3,53 @@ require "rails_helper"
 RSpec.describe WordSearch do
   let(:candidates) do
     [
-      { id: "near", text: "Un chat perdu" },
-      { id: "vet", text: "Un vétérinaire patient pour un chat ?" },
-      { id: "far", text: "Un chat à donner" }
+      { id: "pharmacy", title: "Une pharmacie de garde ?", content: "Elle doit ouvrir ce soir." },
+      { id: "darija", title: "Un cours de darija ?", content: "Je me perds dans les taxis." },
+      { id: "gym", title: "Une salle de sport ?", content: "Avec des cours le soir, tous les jours." },
+      { id: "nursery", title: "أين أجد حضانة للأطفال؟", content: "ابنتي عمرها سنتان." }
     ]
   end
 
-  def ids(text) = described_class.new(text).ids(candidates)
+  def scores(text) = described_class.new(text, candidates).scores
+  def found(text) = scores(text).select { |_, score| score.positive? }.keys
 
-  it "puts the most words first, then keeps the order of the distance" do
-    expect(ids("vétérinaire chat")).to eq(%w[vet near far])
+  it "gives 1 for a word of the title, and less for a word of the content" do
+    expect(scores("cours")).to eq("pharmacy" => 0, "darija" => 1, "gym" => 0.7, "nursery" => 0)
   end
 
-  it "ignores accents and capitals, in every alphabet" do
-    expect(ids("VETERINAIRE")).to eq(%w[vet])
-    expect(described_class.new("أين").ids([ { id: "a", text: "اين توجد صيدلية؟" } ])).to eq(%w[a])
+  it "gives the share of the words that the question contains" do
+    expect(scores("cours darija")["darija"]).to eq(1)
+    expect(scores("cours piano")["darija"]).to eq(0.5)
   end
 
-  it "needs half of the words, and ignores the very short ones" do
-    expect(ids("vétérinaire pour chien dimanche")).to eq(%w[vet])
-    expect(ids("vétérinaire chien dimanche")).to eq([])
-    expect(ids("un")).to eq([])
+  it "finds a word from its first letters, and prefers the whole word" do
+    expect(found("cour")).to eq(%w[darija gym])
+    expect(found("pharm")).to eq(%w[pharmacy])
+    expect(scores("pharm")["pharmacy"]).to be < scores("pharmaci")["pharmacy"]
+  end
+
+  it "ignores accents, capitals and one plural" do
+    expect(found("PHARMACIÉS")).to eq(%w[pharmacy])
+  end
+
+  it "accepts a mistake, but only when nobody wrote the word this way" do
+    expect(found("farmacie")).to eq(%w[pharmacy])
+    expect(found("cours")).to eq(%w[darija gym])
+    expect(found("jour")).to eq(%w[gym])
+  end
+
+  it "does not correct a word that is only a little similar" do
+    bakery = described_class.new("piano boucherie", [ { id: "bread", title: "Une boulangerie avec du pain ?", content: "" } ])
+
+    expect(bakery.scores).to eq("bread" => 0)
+  end
+
+  it "reads the Arabic letters that people often replace, and ignores the article" do
+    expect(found("حضانه")).to eq(%w[nursery])
+    expect(found("الحضانة")).to eq(%w[nursery])
+  end
+
+  it "finds nothing for another word, a very short word or no word" do
+    [ "restaurant", "de", "", "?!" ].each { |text| expect(found(text)).to eq([]) }
   end
 end

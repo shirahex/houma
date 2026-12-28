@@ -99,7 +99,7 @@ export const ENGLISH: typeof FRENCH = {
   },
   search: {
     label: 'What are you looking for?',
-    hint: 'In French, Arabic, Darija or English: the search compares the meaning, not the words.',
+    hint: 'In French, Arabic, Darija or English: the search compares the words and the meaning. The start of a word is enough.',
     submit: 'Search',
     examples: 'For example',
     loading: 'Searching.',
@@ -107,7 +107,7 @@ export const ENGLISH: typeof FRENCH = {
       count === 1
         ? '1 question found within 10\u00a0km'
         : `${count} questions found within 10\u00a0km`,
-    order: 'The closest meaning is first. The next ones can be off topic.',
+    order: 'The closest to your search is first. The next ones can be off topic.',
     wordsOnly:
       'The search by meaning is off. These questions contain your words, in their language.',
     empty: 'No question matches within 10\u00a0km. Ask it to the neighbours.',

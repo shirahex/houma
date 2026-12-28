@@ -4,13 +4,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-from app.similarity import embed, similarity
+from app.similarity import embed, search_score, similarity
 
-# Both only make sense with the model in similarity.py.
-# Two questions that mean the same thing: chosen with evaluation/evaluate.py.
+# Two questions that mean the same thing. Chosen for the model in similarity.py,
+# with evaluation/evaluate.py.
 THRESHOLD = 0.63
-# A question that answers a short search: lower, chosen with evaluation/evaluate_search.py.
-SEARCH_THRESHOLD = 0.43
 
 
 class Candidate(BaseModel):
@@ -23,13 +21,24 @@ class RankRequest(BaseModel):
     candidates: list[Candidate] = Field(max_length=100)
 
 
-class Match(BaseModel):
+class Question(BaseModel):
+    id: str
+    title: str = Field(max_length=200)
+    content: str = Field(max_length=500)
+
+
+class SearchRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=200)
+    candidates: list[Question] = Field(max_length=100)
+
+
+class Result(BaseModel):
     id: str
     score: float
 
 
-class RankResponse(BaseModel):
-    results: list[Match]
+class Response(BaseModel):
+    results: list[Result]
 
 
 @asynccontextmanager
@@ -41,28 +50,31 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="Houma, questions compared by meaning", lifespan=lifespan)
 
 
-def closest(request: RankRequest, threshold: float) -> RankResponse:
-    """The candidates above the threshold, the closest meaning first."""
-    matches = [
-        Match(id=candidate.id, score=similarity(request.text, candidate.text))
-        for candidate in request.candidates
-    ]
-    kept = [match for match in matches if match.score >= threshold]
-    return RankResponse(results=sorted(kept, key=lambda match: match.score, reverse=True))
-
-
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
 @app.post("/rank")
-def rank(request: RankRequest) -> RankResponse:
-    """The candidates that mean almost the same thing as the text."""
-    return closest(request, THRESHOLD)
+def rank(request: RankRequest) -> Response:
+    """The candidates that mean almost the same thing as the text, the closest first."""
+    results = [
+        Result(id=candidate.id, score=similarity(request.text, candidate.text))
+        for candidate in request.candidates
+    ]
+    kept = [result for result in results if result.score >= THRESHOLD]
+    return Response(results=sorted(kept, key=lambda result: result.score, reverse=True))
 
 
 @app.post("/search")
-def search(request: RankRequest) -> RankResponse:
-    """The candidates that can answer a search of a few words."""
-    return closest(request, SEARCH_THRESHOLD)
+def search(request: SearchRequest) -> Response:
+    """How close each question is to a search. The API of the app also compares the words,
+    then decides what to show: backend/app/queries/search_ranking.rb."""
+    return Response(
+        results=[
+            Result(
+                id=question.id, score=search_score(request.text, question.title, question.content)
+            )
+            for question in request.candidates
+        ]
+    )

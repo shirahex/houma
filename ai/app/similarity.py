@@ -27,3 +27,8 @@ def embed(text: str) -> np.ndarray:
 def similarity(first: str, second: str) -> float:
     """1 for the same meaning, around 0 for nothing in common."""
     return float(embed(first) @ embed(second))
+
+
+def search_score(search: str, title: str, content: str) -> float:
+    """How close a question is to a search: its title alone, or its title and content."""
+    return max(similarity(search, title), similarity(search, f"{title} {content}"))

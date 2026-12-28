@@ -39,11 +39,14 @@ RSpec.describe SimilarityRanker do
     end
   end
 
-  it "tells a search that finds nothing from a service that does not answer" do
-    with_service(body: { results: [] }.to_json) do |ranker|
-      expect(ranker.search_ids("piano", candidates)).to eq([])
+  it "returns the score of each question for a search" do
+    with_service(body: { results: [ { id: "b", score: 0.9 }, { id: "a", score: 0.2 } ] }.to_json) do |ranker|
+      expect(ranker.search_scores("plombier", candidates)).to eq("b" => 0.9, "a" => 0.2)
     end
-    with_service(status: "500 Error") { |ranker| expect(ranker.search_ids("piano", candidates)).to be_nil }
-    expect(described_class.new(url: nil).search_ids("piano", candidates)).to be_nil
+  end
+
+  it "returns nil for a search when the service does not answer" do
+    with_service(status: "500 Error") { |ranker| expect(ranker.search_scores("piano", candidates)).to be_nil }
+    expect(described_class.new(url: nil).search_scores("piano", candidates)).to be_nil
   end
 end

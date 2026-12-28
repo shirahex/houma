@@ -102,13 +102,13 @@ The answer adds these fields:
 
 ### Search
 
-`GET /questions/search?text=&lat=&lng=` answers 200 with at most 10 questions within 10 km, the best first. The service compares the meaning of the text with the title and the content of the 100 closest questions, in any language.
+`GET /questions/search?text=&lat=&lng=` answers 200 with at most 10 questions within 10 km, the best first. It compares the text with the title and the content of the 100 closest questions, in two ways: the words, even half written or with a mistake, and the meaning, in any language.
 
 ```json
 { "questions": [], "by_meaning": true }
 ```
 
-`by_meaning` is `false` when the optional service of the `ai/` folder is off. The API then searches the words: at least half of them must be in the question. More than 30 searches in a minute give 429.
+`by_meaning` is `false` when the optional service of the `ai/` folder is off. The words then decide alone: more than half of them must be in the question. More than 30 searches in a minute give 429.
 
 ### Similar questions
 

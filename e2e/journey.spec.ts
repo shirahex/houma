@@ -46,8 +46,8 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
     await expect(page.getByText('Vous êtes ici')).toBeVisible();
   });
 
-  await test.step('search a question, with or without the optional AI service', async () => {
-    await page.getByRole('searchbox').fill('pharmacie');
+  await test.step('search a question with half a word, with or without the optional AI service', async () => {
+    await page.getByRole('searchbox').fill('pharm');
     await page.getByRole('button', { name: 'Chercher' }).click();
     await expect(page.getByRole('link', { name: /^Une pharmacie ouverte/ })).toBeVisible();
     await header.getByRole('link', { name: 'Questions' }).click();
