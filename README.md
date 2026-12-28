@@ -161,13 +161,13 @@ It is weak in Darija. The model was chosen for the search: with the first model 
 docker compose run --build --rm ai python -m evaluation.evaluate
 ```
 
-### Development server
+### Development and online version
 
-`docker compose up` runs Angular with its development server and Rails in development mode, so a change in the code is visible at once. In production:
+`docker compose up` runs Angular with its development server and Rails in development mode, so a change in the code is visible at once.
 
-- `ng build` gives static files, served by a web server such as Nginx, which also forwards `/api` to Rails over HTTPS;
-- Rails runs with `RAILS_ENV=production` and a `SECRET_KEY_BASE` given by the host. The session cookie is then sent only over HTTPS;
-- MongoDB has a password, and backups.
+The [Dockerfile](Dockerfile) at the root builds the version for the internet, in one image: Rails in production mode gives the API and the files built by Angular, at one address. [render.yaml](render.yaml) describes it for Render, where a new version goes online after its tests pass. The database is on MongoDB Atlas. The secret key and the address of the database are typed in Render, never in the code.
+
+The free plan of Render has 512 MB of memory, and the model of the search by meaning needs about twice as much. So the online version searches the words only, and the page says how to try the AI on a laptop.
 
 ## Decisions
 

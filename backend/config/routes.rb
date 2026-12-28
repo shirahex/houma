@@ -17,4 +17,9 @@ Rails.application.routes.draw do
       resources :favorites, only: :index
     end
   end
+
+  # In development, the server of Angular gives the pages.
+  if Rails.public_path.join("index.html").exist?
+    get "*page", to: "pages#show", constraints: ->(request) { !request.path.start_with?("/api/") }
+  end
 end

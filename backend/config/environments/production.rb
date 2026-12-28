@@ -2,6 +2,8 @@ Rails.application.configure do
   config.enable_reloading = false
   config.eager_load = true
   config.consider_all_requests_local = false
+  # The browser asks again if a file has changed, so a new version is visible at once.
+  config.public_file_server.headers = { "cache-control" => "no-cache" }
   config.cache_store = :memory_store
   config.assume_ssl = true
   config.force_ssl = true

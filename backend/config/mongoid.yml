@@ -2,9 +2,14 @@
 <%= environment %>:
   clients:
     default:
+      <% if ENV["MONGODB_URI"].present? %>
+      # A hosted database gives one address, with the name, the password and the database.
+      uri: <%= ENV["MONGODB_URI"].to_json %>
+      <% else %>
       hosts:
         - <%= ENV.fetch("MONGODB_HOST", "localhost:27017") %>
       database: houma_<%= environment %>
+      <% end %>
       options:
         # Fail quickly when MongoDB is down. The default keeps the user waiting for 30 seconds.
         server_selection_timeout: 5

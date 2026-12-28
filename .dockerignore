@@ -1,0 +1,10 @@
+# Only the two folders of the online version
+*
+!backend
+!frontend
+**/node_modules
+**/dist
+**/.angular
+backend/log/*
+backend/tmp/*
+backend/spec
