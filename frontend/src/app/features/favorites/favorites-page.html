@@ -1,0 +1,37 @@
+<div class="page">
+  <h1>{{ texts.titles.favorites }}</h1>
+
+  <ul class="list-unstyled mb-0">
+    @for (question of favorites.items(); track question.id) {
+      <li class="border-bottom py-3">
+        @if (question.distance_m !== null) {
+          <p class="mb-1">
+            <strong class="title-font">{{ question.distance_m | distance }}</strong>&ngsp;
+            <span class="text-secondary">{{ question.distance_m | walkingTime }}</span>
+          </p>
+        }
+        <app-question-item [question]="question" (likedChange)="remove(question)" />
+      </li>
+    }
+  </ul>
+
+  @if (favorites.error(); as error) {
+    <app-state-message
+      [text]="errorText(error)"
+      [action]="texts.common.retry"
+      (actionClick)="favorites.loadMore()"
+    />
+  } @else if (favorites.loading()) {
+    <app-state-message [text]="texts.favorites.loading" />
+  } @else if (favorites.items().length === 0) {
+    <app-state-message
+      [text]="texts.favorites.empty"
+      [action]="texts.favorites.explore"
+      (actionClick)="exploreQuestions()"
+    />
+  } @else if (favorites.hasMore()) {
+    <button type="button" class="btn btn-outline-primary my-4" (click)="favorites.loadMore()">
+      {{ texts.favorites.more }}
+    </button>
+  }
+</div>
