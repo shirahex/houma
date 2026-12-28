@@ -26,5 +26,5 @@ RUN useradd --create-home houma && mkdir -p tmp log && chown houma tmp log
 USER houma
 
 EXPOSE 3000
-ENTRYPOINT ["bin/docker-entrypoint"]
-CMD ["bin/rails", "server", "--binding", "0.0.0.0"]
+# Without bin/docker-entrypoint, which loads Rails once more: this version must wake up quickly.
+CMD ["bundle", "exec", "puma"]

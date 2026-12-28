@@ -165,9 +165,9 @@ docker compose run --build --rm ai python -m evaluation.evaluate
 
 `docker compose up` runs Angular with its development server and Rails in development mode, so a change in the code is visible at once.
 
-The [Dockerfile](Dockerfile) at the root builds the version for the internet, in one image: Rails in production mode gives the API and the files built by Angular, at one address. [render.yaml](render.yaml) describes it for Render, where a new version goes online after its tests pass. The database is on MongoDB Atlas. The secret key and the address of the database are typed in Render, never in the code.
+The [Dockerfile](Dockerfile) at the root builds the version for the internet, in one image: Rails in production mode gives the API and the files built by Angular, at one address. It runs on Vercel, which stops it after five minutes without a visitor, so the first page can take a few seconds. The database is on MongoDB Atlas. The secret key and the address of the database are typed in Vercel, never in the code.
 
-The free plan of Render has 512 MB of memory, and the model of the search by meaning needs about twice as much. So the online version searches the words only, and the page says how to try the AI on a laptop.
+The model of the search by meaning needs about 1 GB of memory, so the online version searches the words only, and the page says how to try the AI on a laptop.
 
 ## Decisions
 
