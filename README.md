@@ -47,7 +47,8 @@ Everything is done. These were added:
 - **"Mes questions"**, to come back to what I asked and read the answers.
 - **A profile page:** day or night, language, usual reach of my questions, my place, my name and my password.
 - **The pages of a real site:** about, frequent questions, contact, privacy, terms and legal notice. They describe what the code really does.
-- **[Similar questions](#similar-questions-optional)**, off by default.
+- **[Search by meaning](#search-by-meaning)**: "صيدلية" finds a question written in French.
+- **[Similar questions](#similar-questions)** while someone writes a title.
 
 The map uses OpenStreetMap and not Google Maps, see [Decisions](#decisions).
 
@@ -86,24 +87,61 @@ frontend/src/app/
   core/              session, API client, current place, no HTML
   features/          one folder per page
   shared/            components used by several pages, texts in two languages, map
-ai/                  optional service that compares questions by meaning
+ai/                  optional service that compares texts by meaning, and its evaluation
 e2e/                 one journey in a real browser
 docs/api.md          the API in detail
 ```
 
-### Similar questions (optional)
+### The optional AI service
 
-While someone writes the title of a question, the app shows up to three questions already asked nearby with the same meaning, even in another language. The answer may already be there.
-
-![A title in Arabic finds a question in French](docs/screenshots/similar-questions.png)
+Two features compare texts by meaning. They need one more service, off by default because its image is about 1 GB:
 
 ```
 docker compose --profile ai up --build
 ```
 
-MongoDB first selects at most 100 questions within 10 km. A small FastAPI service then compares their titles with the new one, with the model `paraphrase-multilingual-MiniLM-L12-v2`. It runs on the processor, without a key and without sending a text to another company. If the service is off or slow, the form works the same and shows no error.
+It is a small FastAPI service with the model `paraphrase-multilingual-MiniLM-L12-v2`, used as it is, without training. It runs on the processor, without a key and without sending a text to another company.
 
-I wrote 48 pairs of questions, half with the same meaning and half close but different ("a pharmacy open at night" and "a bakery open at night"). One half of the pairs chose the threshold, 0.63. The other half measured it:
+### Search by meaning
+
+![A search in Arabic finds a question in French](docs/screenshots/search.png)
+
+MongoDB selects the 100 closest questions within 10 km. The service compares the search with their title and content, and Rails returns at most 10, the closest meaning first. Without the service, Rails searches the words instead, and the page says so.
+
+The test has 60 short searches in four languages for the 40 example questions, and 12 of them have no good answer. They were written with an AI assistant and [committed before the search existed](ai/evaluation/search.json). One half chose the settings: read the title and the content together, with a threshold of 0.43. The other half measured them:
+
+| Searches of the second half | By meaning | By words |
+|---|---|---|
+| A good question in the first 3 | **16 of 24** | 2 of 24 |
+| in French | 4 of 6 | 1 of 6 |
+| in English | 4 of 6 | 0 of 6 |
+| in Arabic | 6 of 6 | 0 of 6 |
+| in Darija | 2 of 6 | 1 of 6 |
+| when the answer is only in another language | 13 of 20 | 0 of 20 |
+| No result when nothing is good | 3 of 4 | 4 of 4 |
+| Precision of all the results shown | 0.37 | 1.00 |
+| Recall | 0.57 | 0.07 |
+
+What this says:
+
+- It finds across languages, which words cannot do. That was the goal.
+- **Six results in ten are off topic.** On the first half the precision was 0.71, so the settings fit those searches too well. They were not changed after the measure. The page warns that the next results can be off topic.
+- It is weak in Darija: for example "فين نخلي الباليزة" (where to leave the suitcase) gives a plumber. Darija in Latin letters was not tested.
+- The test is small and most searches are in another language than their answer, which is hard for the search by words. These numbers show a direction, not a guarantee.
+
+```
+docker compose run --build --rm ai python -m evaluation.evaluate_search
+```
+
+### Similar questions
+
+While someone writes the title of a question, the app shows up to three questions already asked nearby with the same meaning, even in another language. The answer may already be there.
+
+![A title in Arabic finds a question in French](docs/screenshots/similar-questions.png)
+
+The service compares the new title with the titles of the 100 closest questions within 10 km. If it is off or slow, the form works the same and shows no error.
+
+The test has 48 pairs of questions, written with an AI assistant, half with the same meaning and half close but different ("a pharmacy open at night" and "a bakery open at night"). One half of the pairs chose the threshold, 0.63. The other half measured it:
 
 | Pairs measured | Precision | Recall |
 |---|---|---|
@@ -159,6 +197,7 @@ All routes are under `/api/v1`, in JSON. Errors always have the same shape, with
 | GET | `/me/questions` | The questions I asked |
 | GET | `/questions?lat=&lng=&page=` | Nearby questions, the closest first |
 | POST | `/questions` | Ask |
+| GET | `/questions/search?text=&lat=&lng=` | Search nearby, by meaning |
 | GET | `/questions/similar?title=&lat=&lng=` | Similar questions nearby |
 | GET | `/questions/:id` | One question |
 | GET, POST | `/questions/:id/answers` | Read, answer |
@@ -181,7 +220,7 @@ docker compose run --build --rm ai pytest
 - **RSpec:** every route, known distances, the exact limit of each reach, pagination, simultaneous likes, database stopped.
 - **Angular tests:** the pages with a fake server and a fake map. Drafts, likes that fail, undo, error messages.
 - **Browser test (Playwright):** one complete journey, on a computer and on a 360 px phone. It adds a question and an account to the local database.
-- **pytest:** the service of similar questions, with the real model.
+- **pytest:** the AI service, with the real model.
 
 GitHub Actions runs all of them, and starts the app with the same command as above.
 
@@ -193,5 +232,6 @@ GitHub Actions runs all of them, and starts the app with the same command as abo
 - **There is no email confirmation and no "forgot password".** Both need an email service.
 - **Nothing can be edited, deleted or reported** by the users. This comes before opening the app to the public.
 - **An account cannot be deleted by its owner.** The privacy page says it. A real launch would need it first, with a review of the legal pages by a professional.
+- **The search compares the 100 closest questions one by one.** With many more, I would store the 384 numbers of each question and use a vector index.
 - **The free images of OpenStreetMap are not made for heavy traffic.** I would use a paid provider, with one address to change.
 - **Not tested with a screen reader or on a real phone.** I tested the keyboard, the contrast and a 360 px screen in a desktop browser.
