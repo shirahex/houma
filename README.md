@@ -45,6 +45,7 @@ Everything is done. Three things were added:
 
 - **A first page** that explains the idea with real data: the five nearest questions live in the five houses of a street, and a ruler shows who can answer.
 - **"Mes questions"**, to come back to what I asked and read the answers.
+- **The pages of a real site:** about, frequent questions, contact, privacy, terms and legal notice. They describe what the code really does.
 - **[Similar questions](#similar-questions-optional)**, off by default.
 
 The map uses OpenStreetMap and not Google Maps, see [Decisions](#decisions).
@@ -136,7 +137,8 @@ docker compose run --build --rm ai python -m evaluation.evaluate
 | Leaflet and OpenStreetMap | Google Maps needs a key and a billing account, and this project must start for everyone. The pages only know the small interface in [`map-types.ts`](frontend/src/app/shared/map/map-types.ts), so another library is one new file | Google Maps |
 | Walking time: straight line x 1.3, at 5 km/h | Streets are never straight. 1.3 is an estimate, so the interface says "env." | A routing service |
 | Reading is public, writing needs an account | A newcomer can look before signing up | Everything behind the sign-in |
-| The drawings are SVG in the templates, and the animations are CSS | No image to download and no library. The windows light up from the data. Everything stays still when the system asks for less motion | Image files, an animation library |
+| Each house is two pictures: the house, and its lights on a transparent background | The windows light up from the data, with one line of CSS. The five houses weigh about 280 kB together. The animations are CSS too, and stay still when the system asks for less motion | A video or an animation library |
+| The houses were generated with an AI tool, then cut out and assembled for this page | My first houses were drawn in code and looked mechanical. The taxi, the plates, the tiles and the layout are still code | Free stock images |
 | Signals and small services, no NgRx | The shared state is three values: the user, the place, the message on screen | A store |
 
 ## API
@@ -184,5 +186,6 @@ GitHub Actions runs all of them, and starts the app with the same command as abo
 - **Signing out deletes the cookie of the browser.** A copy of the cookie would still work, because the server keeps no list of sessions. I would store the sessions in MongoDB.
 - **There is no email confirmation and no "forgot password".** Both need an email service.
 - **Nothing can be edited, deleted or reported** by the users. This comes before opening the app to the public.
+- **An account cannot be deleted by its owner.** The privacy page says it. A real launch would need it first, with a review of the legal pages by a professional.
 - **The free images of OpenStreetMap are not made for heavy traffic.** I would use a paid provider, with one address to change.
 - **Not tested with a screen reader or on a real phone.** I tested the keyboard, the contrast and a 360 px screen in a desktop browser.
