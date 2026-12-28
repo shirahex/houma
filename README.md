@@ -41,16 +41,19 @@ If you are not in Casablanca, choose a district on the first screen. The map nee
 | 7, 8 | List my favorites, remove one | "Mes favoris", with undo |
 | 9 | Show the questions on a map | "Questions", then "Carte" on a phone |
 
-Everything is done. Three things were added:
+Everything is done. These were added:
 
 - **A first page** that explains the idea with real data: the five nearest questions live in the five houses of a street, and a ruler shows who can answer.
 - **"Mes questions"**, to come back to what I asked and read the answers.
+- **A profile page:** day or night, language, usual reach of my questions, my place, my name and my password.
 - **The pages of a real site:** about, frequent questions, contact, privacy, terms and legal notice. They describe what the code really does.
 - **[Similar questions](#similar-questions-optional)**, off by default.
 
 The map uses OpenStreetMap and not Google Maps, see [Decisions](#decisions).
 
-The interface is in French, and the texts of the users can be in any language, in both directions of writing.
+The interface is in French and in English, by day and by night. The texts of the users can be in any language, in both directions of writing.
+
+![By night, only the windows of the people who ask stay lit](docs/screenshots/home-night.png)
 
 ![The questions around Gauthier, in a list sorted by distance and on the map](docs/screenshots/around-me.png)
 
@@ -82,7 +85,7 @@ backend/
 frontend/src/app/
   core/              session, API client, current place, no HTML
   features/          one folder per page
-  shared/            components used by several pages, French texts, map
+  shared/            components used by several pages, texts in two languages, map
 ai/                  optional service that compares questions by meaning
 e2e/                 one journey in a real browser
 docs/api.md          the API in detail
@@ -139,6 +142,8 @@ docker compose run --build --rm ai python -m evaluation.evaluate
 | Reading is public, writing needs an account | A newcomer can look before signing up | Everything behind the sign-in |
 | Each house is two pictures: the house, and its lights on a transparent background | The windows light up from the data, with one line of CSS. The five houses weigh about 280 kB together. The animations are CSS too, and stay still when the system asks for less motion | A video or an animation library |
 | The houses were generated with an AI tool, then cut out and assembled for this page | My first houses were drawn in code and looked mechanical. The taxi, the plates, the tiles and the layout are still code | Free stock images |
+| The language is chosen when the app starts, and changing it loads the page again | Every text is a simple constant, and TypeScript refuses a missing translation | A translation library, which changes the language without loading the page |
+| The preferences stay in the browser | They work without an account, and the first image has the right colours | Save them in the account, to find them on another device |
 | Signals and small services, no NgRx | The shared state is three values: the user, the place, the message on screen | A store |
 
 ## API
