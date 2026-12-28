@@ -2,7 +2,7 @@
 
 Ask a question about a place, and get answers from people who are close to it. *Houma* (حومة) means neighbourhood in Darija.
 
-![The questions around Gauthier, in a list sorted by distance and on the map](docs/screenshots/around-me.png)
+![The first page: a street where each house has a real question, at its real distance](docs/screenshots/home.png)
 
 ## Start
 
@@ -36,20 +36,26 @@ If you are not in Casablanca, choose a district on the first screen. The map nee
 | 1, 2 | Sign up and sign in with email and password | "Se connecter" |
 | 3 | Post a question with a title, a content and a location | "Poser une question" |
 | 4 | Answer a question | Page of a question, if you are close enough |
-| 5 | List the questions sorted by distance | First page |
+| 5 | List the questions sorted by distance | "Questions" |
 | 6 | Like a question, which adds it to my favorites | The heart |
 | 7, 8 | List my favorites, remove one | "Mes favoris", with undo |
-| 9 | Show the questions on a map | First page, "Carte" on a phone |
+| 9 | Show the questions on a map | "Questions", then "Carte" on a phone |
 
-Everything is done. One idea was added: [similar questions](#similar-questions-optional), off by default.
+Everything is done. Three things were added:
+
+- **A first page** that explains the idea with real data: the five nearest questions live in the five houses of a street, and a ruler shows who can answer.
+- **"Mes questions"**, to come back to what I asked and read the answers.
+- **[Similar questions](#similar-questions-optional)**, off by default.
 
 The map uses OpenStreetMap and not Google Maps, see [Decisions](#decisions).
 
 The interface is in French, and the texts of the users can be in any language, in both directions of writing.
 
-| List | Map | Question |
-|---|---|---|
-| ![List on a phone](docs/screenshots/phone-list.png) | ![Map on a phone](docs/screenshots/phone-map.png) | ![Question on a phone, with the reach circle](docs/screenshots/phone-question.png) |
+![The questions around Gauthier, in a list sorted by distance and on the map](docs/screenshots/around-me.png)
+
+| First page | List | Map | Question |
+|---|---|---|---|
+| ![First page on a phone](docs/screenshots/phone-home.png) | ![List on a phone](docs/screenshots/phone-list.png) | ![Map on a phone](docs/screenshots/phone-map.png) | ![Question on a phone, with the reach circle](docs/screenshots/phone-question.png) |
 
 ## Architecture
 
@@ -130,6 +136,7 @@ docker compose run --build --rm ai python -m evaluation.evaluate
 | Leaflet and OpenStreetMap | Google Maps needs a key and a billing account, and this project must start for everyone. The pages only know the small interface in [`map-types.ts`](frontend/src/app/shared/map/map-types.ts), so another library is one new file | Google Maps |
 | Walking time: straight line x 1.3, at 5 km/h | Streets are never straight. 1.3 is an estimate, so the interface says "env." | A routing service |
 | Reading is public, writing needs an account | A newcomer can look before signing up | Everything behind the sign-in |
+| The drawings are SVG in the templates, and the animations are CSS | No image to download and no library. The windows light up from the data. Everything stays still when the system asks for less motion | Image files, an animation library |
 | Signals and small services, no NgRx | The shared state is three values: the user, the place, the message on screen | A store |
 
 ## API
@@ -141,6 +148,7 @@ All routes are under `/api/v1`, in JSON. Errors always have the same shape, with
 | POST | `/users` | Sign up |
 | POST, DELETE | `/session` | Sign in, sign out |
 | GET | `/me` | My account |
+| GET | `/me/questions` | The questions I asked |
 | GET | `/questions?lat=&lng=&page=` | Nearby questions, the closest first |
 | POST | `/questions` | Ask |
 | GET | `/questions/similar?title=&lat=&lng=` | Similar questions nearby |
@@ -165,7 +173,6 @@ docker compose run --build --rm ai pytest
 - **RSpec:** every route, known distances, the exact limit of each reach, pagination, simultaneous likes, database stopped.
 - **Angular tests:** the pages with a fake server and a fake map. Drafts, likes that fail, undo, error messages.
 - **Browser test (Playwright):** one complete journey, on a computer and on a 360 px phone. It adds a question and an account to the local database.
-
 - **pytest:** the service of similar questions, with the real model.
 
 GitHub Actions runs all of them, and starts the app with the same command as above.
