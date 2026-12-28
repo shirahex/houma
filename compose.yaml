@@ -19,6 +19,8 @@ services:
       MONGODB_HOST: mongo:27017
       # Remove this line to start with an empty app.
       DEMO_DATA: "yes"
+      # The optional service below. When it is not started, the app works without it.
+      AI_URL: http://ai:8000
     volumes:
       - ./backend:/app
     depends_on:
@@ -47,6 +49,19 @@ services:
       interval: 5s
       timeout: 5s
       retries: 24
+      start_period: 20s
+
+  # Optional: finds similar questions. Start it with: docker compose --profile ai up --build
+  ai:
+    build: ./ai
+    profiles: ["ai"]
+    volumes:
+      - ./ai:/ai
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
       start_period: 20s
 
   # Not started with the app. Run it with: docker compose run --build --rm e2e

@@ -6,6 +6,7 @@ Rails.application.routes.draw do
       resource :session, only: [ :create, :destroy ]
       resource :me, only: :show, controller: :current_user
       resources :questions, only: [ :index, :show, :create ] do
+        get :similar, on: :collection, to: "similar_questions#index"
         resources :answers, only: [ :index, :create ]
         resource :favorite, only: [ :update, :destroy ]
       end
