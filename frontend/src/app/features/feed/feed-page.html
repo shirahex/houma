@@ -48,7 +48,11 @@
           (actionClick)="exploreCasablanca()"
         />
       } @else if (questions.hasMore()) {
-        <button type="button" class="btn btn-outline-primary my-4" (click)="questions.loadMore()">
+        <button
+          type="button"
+          class="more btn btn-outline-primary my-4"
+          (click)="questions.loadMore()"
+        >
           {{ texts.feed.more }}
         </button>
       }

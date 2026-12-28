@@ -60,7 +60,8 @@ section {
 @media (max-width: 991.98px) {
   .feed:not(.shows-map) .map-side,
   .shows-map app-distance-ruler,
-  .shows-map .intro {
+  .shows-map .intro,
+  .shows-map .more {
     display: none;
   }
 
