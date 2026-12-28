@@ -1,12 +1,27 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
+import {
+  Account,
+  Answer,
+  Coordinates,
+  Credentials,
+  NewAccount,
+  NewQuestion,
+  Page,
+  Question,
+} from './models';
 
 const API_URL = '/api/v1';
 
-export interface Health {
-  status: string;
-  database: string;
+interface QuestionsResponse {
+  questions: Question[];
+  next_page: boolean;
+}
+
+interface AnswersResponse {
+  answers: Answer[];
+  next_page: boolean;
 }
 
 /** The only place that knows the URLs of the API. */
@@ -14,7 +29,60 @@ export interface Health {
 export class ApiClient {
   private readonly http = inject(HttpClient);
 
-  getHealth(): Observable<Health> {
-    return this.http.get<Health>(`${API_URL}/health`);
+  getMe(): Observable<Account> {
+    return this.http.get<Account>(`${API_URL}/me`);
+  }
+
+  signUp(account: NewAccount): Observable<Account> {
+    return this.http.post<Account>(`${API_URL}/users`, account);
+  }
+
+  signIn(credentials: Credentials): Observable<Account> {
+    return this.http.post<Account>(`${API_URL}/session`, credentials);
+  }
+
+  signOut(): Observable<void> {
+    return this.http.delete<void>(`${API_URL}/session`);
+  }
+
+  getNearbyQuestions({ lat, lng }: Coordinates, page: number): Observable<Page<Question>> {
+    return this.http
+      .get<QuestionsResponse>(`${API_URL}/questions`, { params: { lat, lng, page } })
+      .pipe(map(({ questions, next_page }) => ({ items: questions, hasMore: next_page })));
+  }
+
+  getFavorites({ lat, lng }: Coordinates, page: number): Observable<Page<Question>> {
+    return this.http
+      .get<QuestionsResponse>(`${API_URL}/favorites`, { params: { lat, lng, page } })
+      .pipe(map(({ questions, next_page }) => ({ items: questions, hasMore: next_page })));
+  }
+
+  getQuestion(id: string, { lat, lng }: Coordinates): Observable<Question> {
+    return this.http.get<Question>(`${API_URL}/questions/${id}`, { params: { lat, lng } });
+  }
+
+  createQuestion(question: NewQuestion): Observable<Question> {
+    return this.http.post<Question>(`${API_URL}/questions`, question);
+  }
+
+  getAnswers(questionId: string, page: number): Observable<Page<Answer>> {
+    return this.http
+      .get<AnswersResponse>(`${API_URL}/questions/${questionId}/answers`, { params: { page } })
+      .pipe(map(({ answers, next_page }) => ({ items: answers, hasMore: next_page })));
+  }
+
+  createAnswer(questionId: string, content: string, { lat, lng }: Coordinates): Observable<Answer> {
+    return this.http.post<Answer>(`${API_URL}/questions/${questionId}/answers`, {
+      content,
+      location: { lat, lng },
+    });
+  }
+
+  like(questionId: string): Observable<void> {
+    return this.http.put<void>(`${API_URL}/questions/${questionId}/favorite`, null);
+  }
+
+  unlike(questionId: string): Observable<void> {
+    return this.http.delete<void>(`${API_URL}/questions/${questionId}/favorite`);
   }
 }
