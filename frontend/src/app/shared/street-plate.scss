@@ -1,0 +1,79 @@
+@mixin rivets($size, $inset) {
+  right: $inset;
+  left: $inset;
+  height: $size;
+  margin-top: calc($size / -2);
+  background:
+    radial-gradient(circle calc($size / 2), #fff 95%, transparent) left / $size $size no-repeat,
+    radial-gradient(circle calc($size / 2), #fff 95%, transparent) right / $size $size no-repeat;
+}
+
+:host {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 20px 8px;
+  border: 1px solid var(--enamel-edge);
+  border-radius: 3px;
+  background: var(--bs-primary);
+  color: #fff;
+  font-family: var(--title-font);
+  line-height: 1.2;
+  text-align: center;
+  word-spacing: 0.14em;
+
+  // The white line of the plate
+  &::before {
+    position: absolute;
+    border: 1px solid #fff;
+    border-radius: 1px;
+    content: '';
+    inset: 3px;
+  }
+
+  // The two rivets
+  &::after {
+    position: absolute;
+    top: 50%;
+    content: '';
+
+    @include rivets(4px, 8px);
+  }
+}
+
+.arabic {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.name {
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+:host(.big) {
+  padding: 12px 38px 13px;
+  border-radius: 4px;
+
+  &::before {
+    border-width: 2px;
+    border-radius: 2px;
+    inset: 5px;
+  }
+
+  &::after {
+    @include rivets(6px, 15px);
+  }
+
+  .arabic {
+    font-size: 28px;
+  }
+
+  .name {
+    font-size: 21px;
+  }
+}
