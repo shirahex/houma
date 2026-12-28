@@ -29,7 +29,7 @@ li {
 }
 
 .highlighted {
-  background: #f1f4f8;
+  background: var(--sand);
 
   .house-number {
     transform: scale(1.28);

@@ -16,26 +16,18 @@
 </div>
 
 @if (example(); as question) {
-  <app-neighbours class="part" [question]="question" />
+  <app-neighbours [question]="question" />
 }
 
-<section class="part" appReveal aria-labelledby="reach-title">
-  <h2 id="reach-title">{{ texts.home.reach }}</h2>
-  <p class="lead-text">{{ texts.home.reachIntro }}</p>
-  <app-reach-ruler />
-</section>
-
-<div class="wall">
-  <section class="part" appReveal aria-labelledby="start-title">
-    <h2 id="start-title">{{ texts.home.start }}</h2>
-    <app-place-chooser class="chooser" (placeChosen)="start($event)" />
+<div class="sand">
+  <section class="part" appReveal aria-labelledby="reach-title">
+    <h2 id="reach-title">{{ texts.home.reach }}</h2>
+    <p class="lead-text">{{ texts.home.reachIntro }}</p>
+    <app-reach-ruler />
   </section>
 </div>
 
-<footer class="on-blue">
-  <div class="zellige" aria-hidden="true"></div>
-  <div class="part">
-    <p class="name title-font" lang="ar" dir="rtl">{{ appNameInArabic }}</p>
-    <p class="mb-0">{{ texts.home.meaning(appName) }}</p>
-  </div>
-</footer>
+<section class="part" appReveal aria-labelledby="start-title">
+  <h2 id="start-title">{{ texts.home.start }}</h2>
+  <app-place-chooser (placeChosen)="start($event)" />
+</section>

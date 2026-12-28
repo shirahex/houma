@@ -10,6 +10,9 @@ $asphalt: #24282c;
   $secondary: #5a6168,
   $danger: $taxi,
   $dark: $asphalt,
+  // The lime-washed walls: warmer than a white page.
+  $body-bg: #fcf9f1,
+  $input-bg: #fff,
   $body-color: $asphalt,
   $body-secondary-color: #5a6168,
   $border-color: #d3d7db,
@@ -46,7 +49,7 @@ $asphalt: #24282c;
   --enamel-edge: #{$enamel-edge};
   // The light of a window: somebody is there. It has no other use.
   --lamp: #ffcf5c;
-  --wall: #edf1f6;
+  --sand: #f2e6cc;
   --focus: #{$asphalt};
   // One tick every 9 px, and the line of the ruler in the middle.
   --ruler:
@@ -92,8 +95,13 @@ h2,
   --focus: #fff;
 }
 
-main:focus {
-  outline: none;
+main {
+  // The bottom of the site stays out of sight while a page loads.
+  min-height: calc(100vh - var(--header-height));
+
+  &:focus {
+    outline: none;
+  }
 }
 
 .btn-link {
@@ -133,12 +141,12 @@ main:focus {
   }
 }
 
-// An eight-pointed star of zellige: two squares, one of them turned by 45 degrees.
+// Zellige: eight-pointed stars that touch, and the crosses between them.
 .zellige {
-  height: 44px;
-  background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cg fill='%2317479e'%3E%3Cpath d='M10 10h24v24H10z'/%3E%3Cpath d='M22 5l17 17-17 17L5 22z'/%3E%3Cpath d='M0 0h7L0 7zM44 0v7l-7-7zM0 44v-7l7 7zM44 44h-7l7-7z'/%3E%3C/g%3E%3Cpath fill='%23fff' d='M22 14l8 8-8 8-8-8z'/%3E%3C/svg%3E")
-    center / 44px 44px repeat-x;
+  height: 96px;
+  background: #fcf9f1
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg id='s'%3E%3Cpath fill='%2317479e' d='M48 2l13.5 13.5H80.5V34.5L94 48 80.5 61.5V80.5H61.5L48 94 34.5 80.5H15.5V61.5L2 48 15.5 34.5V15.5H34.5z'/%3E%3Cpath fill='%23fcf9f1' d='M48 17l9 9.2H69.8V39L79 48l-9.2 9V69.8H57L48 79l-9-9.2H26.2V57L17 48l9.2-9V26.2H39z'/%3E%3Cpath fill='%230e3275' d='M48 28l6 6h8v8l6 6-6 6v8h-8l-6 6-6-6h-8v-8l-6-6 6-6v-8h8z'/%3E%3Cpath fill='%23ffcf5c' d='M48 39l9 9-9 9-9-9z'/%3E%3C/g%3E%3Cpath fill='%230e3275' d='M0 0h13L0 13zM96 0v13L83 0zM0 96V83l13 13zM96 96H83l13-13z'/%3E%3C/svg%3E")
+    center top / 48px 48px;
 }
 
 .will-reveal {

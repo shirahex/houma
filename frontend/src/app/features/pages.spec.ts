@@ -93,7 +93,7 @@ describe('Pages', () => {
       });
       await harness.fixture.whenStable();
 
-      expect(page().querySelector('app-neighbours .window')!.textContent).toContain(
+      expect(page().querySelector('app-neighbours li')!.textContent).toContain(
         'Oui, au coin de la rue.',
       );
     });
@@ -103,7 +103,7 @@ describe('Pages', () => {
       refuse(server, '/questions', 503, 'service_unavailable');
       await harness.fixture.whenStable();
 
-      expect(page().querySelectorAll('app-house')).toHaveLength(5);
+      expect(page().querySelectorAll('app-street app-house')).toHaveLength(5);
       expect(caption()).toContain(TEXTS.errors['service_unavailable']);
     });
 

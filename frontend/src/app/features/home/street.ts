@@ -6,7 +6,7 @@ import { answersText } from '../../shared/question-item';
 import { StreetPlate } from '../../shared/street-plate';
 import { TEXTS } from '../../shared/texts';
 import { House } from '../../shared/house/house';
-import { HOUSE_KINDS, HOUSES } from '../../shared/house/house-drawings';
+import { HOUSE_KINDS, HOUSES } from '../../shared/house/houses';
 import { Taxi } from './taxi';
 
 /** The nearest questions as a street: one house for each, the closest first. */
@@ -29,7 +29,7 @@ export class Street {
   protected readonly houses = computed(() =>
     HOUSE_KINDS.map((kind, index) => ({
       kind,
-      width: HOUSES[kind].width,
+      width: HOUSES[kind].width * HOUSES[kind].scale,
       question: this.questions().at(index),
     })),
   );

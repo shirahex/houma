@@ -1,102 +1,137 @@
-:host {
-  display: block;
+.night {
+  overflow: hidden;
+  background: var(--enamel-edge);
+  color: #fff;
 }
 
-.split {
-  display: grid;
-  gap: 32px;
+.inside {
+  max-width: 1120px;
+  padding: 56px 16px 0;
+  margin: 0 auto;
 }
 
 h2 {
+  max-width: 14em;
+  margin-bottom: 28px;
   font-size: 30px;
 }
 
-.question {
-  align-self: center;
+// Like the list of questions: the text beside a ruler that starts at the question.
+.line {
+  display: grid;
+  column-gap: 16px;
+  grid-template-columns: 30px 1fr;
+}
+
+li {
+  // 10 metres of the city are 1 pixel here, between two limits that keep the text readable.
+  padding-top: clamp(26px, calc(var(--gap) * 0.1px), 90px);
+}
+
+.rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 9px;
+    background:
+      linear-gradient(#9db7e4 0 0) 4px 0 / 1px 100% no-repeat,
+      repeating-linear-gradient(#5f7fbd 0 1px, transparent 1px 9px);
+    content: '';
+  }
+}
+
+li .rail {
+  margin-top: calc(-1 * clamp(26px, calc(var(--gap) * 0.1px), 90px));
+}
+
+.house-number {
+  outline: 2px solid #fff;
+}
+
+.lamp {
+  position: absolute;
+  top: calc(clamp(26px, calc(var(--gap) * 0.1px), 90px) + 9px);
+  width: 16px;
+  height: 20px;
+  border-radius: 8px 8px 1px 1px;
+  background: var(--lamp);
+  outline: 5px solid var(--enamel-edge);
 }
 
 .title {
   margin-bottom: 6px;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
+  line-height: 1.3;
   overflow-wrap: anywhere;
   text-wrap: pretty;
 }
 
-blockquote {
-  margin: 20px 0;
+li p {
+  max-width: 34em;
+  overflow-wrap: anywhere;
 }
 
-.facade {
-  padding: 20px 20px 28px;
-  border-top: 14px solid #d5deeb;
-  background: var(--wall);
-  text-align: center;
+.who {
+  margin-bottom: 2px;
 
-  ul {
-    display: grid;
-    align-items: end;
-    margin-top: 20px;
-    gap: 24px;
+  strong {
+    margin-right: 10px;
+    color: var(--lamp);
+    font-size: 26px;
+    font-weight: 600;
   }
 }
 
-li {
-  animation: switch-on 0.5s calc(var(--order) * 0.25s + 0.2s) backwards;
+.btn {
+  margin: 32px 0 40px 46px;
 }
 
-.window {
-  display: grid;
-  min-height: 150px;
-  place-items: center;
-  padding: 44px 16px 16px;
-  border: 6px solid var(--bs-primary);
-  border-radius: 90px 90px 2px 2px;
-  background: var(--lamp);
+.houses {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
 
-  p {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 6;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-  }
-}
-
-.sill {
-  padding: 8px 6px;
-  border-top: 5px solid var(--enamel-edge);
-  margin: 0 -8px;
-  background: #fff;
-  font-size: 15px;
-}
-
-@media (min-width: 768px) {
-  .facade {
-    padding: 28px 28px 36px;
-
-    ul {
-      grid-auto-columns: 1fr;
-      grid-auto-flow: column;
-    }
+  [kind='flats'] {
+    width: 96px;
   }
 
-  .window {
-    min-height: 236px;
+  [kind='medina'] {
+    width: 170px;
   }
 }
 
 @media (min-width: 992px) {
-  .split {
-    gap: 56px;
-    grid-template-columns: 340px 1fr;
+  .inside {
+    display: grid;
+    align-items: end;
+    padding: 80px 28px 0;
+    gap: 40px;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-}
 
-@keyframes switch-on {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+  h2 {
+    font-size: 40px;
+  }
+
+  .btn {
+    margin-bottom: 80px;
+  }
+
+  .houses {
+    [kind='flats'] {
+      width: 222px;
+    }
+
+    [kind='medina'] {
+      width: 270px;
+      // The last house continues outside the page, like a real street.
+      margin-right: -110px;
+    }
   }
 }

@@ -1,98 +1,43 @@
 :host {
+  position: relative;
   display: block;
 }
 
-svg {
+img {
   display: block;
   width: 100%;
-  overflow: visible;
-  fill: #fff;
+  height: auto;
 }
 
-.shade {
-  fill: #d5deeb;
-}
+.light {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.6s 0.4s;
 
-.blue {
-  fill: var(--bs-primary);
-}
-
-.blue-light {
-  fill: #9db7e4;
-}
-
-.deep,
-.window {
-  fill: var(--enamel-edge);
-}
-
-.lamp-cloth {
-  fill: var(--lamp);
-}
-
-.line,
-.studs,
-.shelf {
-  fill: none;
-  stroke: #d5deeb;
-  stroke-width: 2.5;
-}
-
-.studs {
-  stroke: #9db7e4;
-  stroke-dasharray: 2 5;
-}
-
-.scallops {
-  fill: #d5deeb;
-}
-
-.balcony {
-  fill: #fff;
-  stroke: var(--bs-primary);
-  stroke-width: 2;
-}
-
-.lamp,
-.glow {
-  transition: fill 0.5s;
-}
-
-.glow {
-  fill: #274f93;
-}
-
-:host(.lit) {
-  .lamp,
-  .glow {
-    fill: var(--lamp);
+  &.on {
+    opacity: 1;
   }
 }
 
-.neighbour {
-  fill: var(--enamel-edge);
-}
+.house-number {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  animation: hang 0.35s 0.9s backwards;
+  outline: 2px solid #fff;
+  transform: translate(-50%, -50%);
 
-.bubble {
-  animation: appear 0.35s 0.9s backwards;
-  fill: var(--bs-primary);
-  stroke: #fff;
-  stroke-width: 2;
-  transform-box: fill-box;
-  transform-origin: left bottom;
-  transition: transform 0.2s;
-
-  text {
-    fill: #fff;
-    font: 600 24px/1 var(--title-font);
-    stroke: none;
-    text-anchor: middle;
+  @media (min-width: 992px) {
+    width: 32px;
+    height: 32px;
+    font-size: 19px;
   }
 }
 
-@keyframes appear {
+@keyframes hang {
   from {
     opacity: 0;
-    transform: scale(0.4);
+    transform: translate(-50%, -50%) scale(0.4);
   }
 }

@@ -1,6 +1,6 @@
 import { booleanAttribute, Component, input } from '@angular/core';
 import { House } from './house/house';
-import { HouseKind } from './house/house-drawings';
+import { HouseKind } from './house/houses';
 
 /** The top of a page: a piece of blue sky above the white roofs. The page below is the white city. */
 @Component({

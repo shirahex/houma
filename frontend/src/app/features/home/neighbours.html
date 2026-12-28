@@ -1,32 +1,42 @@
-@if (answers().length > 0) {
-  <section class="split" aria-labelledby="neighbours-title">
-    <div class="question">
-      <h2 id="neighbours-title">{{ texts.home.neighbours(author()) }}</h2>
-      <blockquote>
-        <p class="title" dir="auto">{{ question().title }}</p>
-        <p dir="auto">{{ question().content }}</p>
-      </blockquote>
-      <a class="btn btn-outline-primary" [routerLink]="['/questions', question().id]">{{
-        texts.home.readConversation
-      }}</a>
-    </div>
+@if (neighbours().length > 0) {
+  <section class="night on-blue" aria-labelledby="neighbours-title">
+    <div class="inside">
+      <div class="talk">
+        <h2 id="neighbours-title">{{ texts.home.neighbours(author()) }}</h2>
 
-    <div class="facade">
-      <app-street-plate [name]="question().place_name" />
-      <ul class="list-unstyled mb-0">
-        @for (answer of answers(); track answer.id) {
-          <li [style.--order]="$index">
-            <div class="window">
-              <p class="mb-0" dir="auto">{{ answer.content }}</p>
-            </div>
-            <p class="sill">
-              <bdi class="fw-semibold">{{
-                answer.author.display_name ?? texts.common.unnamed
-              }}</bdi>, {{ fromAbout(answer.distance_m) }}
-            </p>
-          </li>
-        }
-      </ul>
+        <div class="line question">
+          <span class="rail"><span class="house-number" aria-hidden="true">?</span></span>
+          <div>
+            <p class="title" dir="auto">{{ question().title }}</p>
+            <p dir="auto">{{ question().content }}</p>
+            <app-street-plate [name]="question().place_name" />
+          </div>
+        </div>
+
+        <ul class="list-unstyled mb-0">
+          @for (neighbour of neighbours(); track neighbour.answer.id) {
+            <li class="line" [style.--gap]="neighbour.gap">
+              <span class="rail"><span class="lamp" aria-hidden="true"></span></span>
+              <div>
+                <p class="who">
+                  <strong class="title-font">{{ neighbour.answer.distance_m | distance }}</strong>
+                  <bdi>{{ neighbour.answer.author.display_name ?? texts.common.unnamed }}</bdi>
+                </p>
+                <p class="mb-0" dir="auto">{{ neighbour.answer.content }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <a class="btn btn-light text-primary" [routerLink]="['/questions', question().id]">{{
+          texts.home.readConversation
+        }}</a>
+      </div>
+
+      <div class="houses">
+        <app-house lit kind="flats" />
+        <app-house lit kind="medina" />
+      </div>
     </div>
   </section>
 }

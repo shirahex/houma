@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { REACHES_KM } from '../../core/reaches';
 import { formatDistance, formatWalkingTime } from '../../shared/format';
+import { House } from '../../shared/house/house';
 import { LitWindow } from '../../shared/lit-window';
 import { TEXTS } from '../../shared/texts';
 
@@ -9,7 +10,7 @@ const MAX_KM = 11;
 /** Explains who can answer: the person moves the red dot away from a question. */
 @Component({
   selector: 'app-reach-ruler',
-  imports: [LitWindow],
+  imports: [House, LitWindow],
   templateUrl: './reach-ruler.html',
   styleUrl: './reach-ruler.scss',
 })

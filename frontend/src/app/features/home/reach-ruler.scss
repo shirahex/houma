@@ -1,4 +1,7 @@
 :host {
+  // The house stays inside the smallest circle.
+  --house: 40px;
+
   display: block;
 }
 
@@ -24,14 +27,23 @@
 
   &.open {
     border-color: var(--bs-primary);
-    background: rgba(var(--bs-primary-rgb), 0.13);
+    // The light of the house, as far as the question can be answered.
+    background: rgb(255 207 92 / 38%);
   }
+}
+
+// The question is asked from this house.
+app-house {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--house);
 }
 
 .house-number {
   position: absolute;
-  bottom: 6px;
-  left: 0;
+  bottom: calc(var(--house) + 4px);
+  left: calc(var(--house) / 2 - 14px);
 }
 
 input {
@@ -115,6 +127,10 @@ li {
 @media (min-width: 768px) {
   .drawing {
     height: 330px;
+  }
+
+  :host {
+    --house: 88px;
   }
 
   ul {

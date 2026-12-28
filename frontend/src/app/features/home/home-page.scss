@@ -32,10 +32,6 @@ h1 {
   margin: 0 auto;
 }
 
-app-neighbours:empty {
-  display: none;
-}
-
 h2 {
   font-size: 30px;
 }
@@ -45,27 +41,8 @@ h2 {
   margin-bottom: 24px;
 }
 
-.wall {
-  background: var(--wall);
-}
-
-footer {
-  overflow: hidden;
-  background: var(--bs-primary);
-  color: #fff;
-
-  .part {
-    padding-top: 28px;
-    padding-bottom: 40px;
-  }
-}
-
-.name {
-  margin: 0;
-  font-size: clamp(110px, 24vw, 300px);
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: right;
+.sand {
+  background: var(--sand);
 }
 
 @media (min-width: 992px) {
@@ -74,7 +51,7 @@ footer {
     display: block;
     min-height: 0;
     // The sky above the tower: enough for the words, and more when the screen is high.
-    padding-top: max(370px - 16vw, 100svh - var(--header-height) - 35vw - 210px);
+    padding-top: max(410px - 20.6vw, 100svh - var(--header-height) - 36.7vw - 210px);
   }
 
   .words {
@@ -83,13 +60,13 @@ footer {
     z-index: 1;
     top: 0;
     left: 0;
-    width: 52vw;
-    padding: 5vh 28px 0 48px;
+    width: 39vw;
+    padding: 5vh 0 0 28px;
   }
 
   h1 {
     max-width: none;
-    font-size: clamp(3.5rem, 5.4vw, 6rem);
+    font-size: clamp(3rem, 5.2vw, 6rem);
   }
 
   .intro {

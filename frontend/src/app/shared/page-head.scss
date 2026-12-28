@@ -28,15 +28,23 @@ app-house {
     right: -120px;
     bottom: -73px;
     display: block;
-    width: 250px;
+    width: 230px;
     animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
 
+    &.medina {
+      width: 170px;
+    }
+
+    &.corner {
+      width: 205px;
+    }
+
     &.flats {
-      width: 145px;
+      width: 92px;
     }
 
     &.tower {
-      width: 150px;
+      width: 158px;
     }
   }
 }
@@ -59,7 +67,7 @@ app-house {
   width: max(100%, 1440px);
   // Hides the thin blue line that some zoom levels leave under the drawing.
   margin-bottom: -1px;
-  fill: #fff;
+  fill: var(--bs-body-bg);
   transform: translateX(-50%);
 }
 

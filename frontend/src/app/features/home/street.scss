@@ -1,6 +1,6 @@
 :host {
-  // One unit of the drawings. The street is 1390 units long and at least as wide as the screen.
-  --unit: max(0.54px, 100vw / 1390);
+  // One unit of the pictures. The whole street is 2356 units long.
+  --unit: 0.34px;
 
   display: block;
 }
@@ -39,7 +39,7 @@ button {
 
   &:hover app-house,
   &[aria-pressed='true'] app-house {
-    transform: scaleY(1.035);
+    transform: scale(1.025);
   }
 
   // The houses would cover an outline. Dark and white, this frame is visible on the walls and the sky.
@@ -143,6 +143,13 @@ button {
 
 .soft {
   color: #c3c9cf;
+}
+
+// From here, the five houses fill the width of the screen.
+@media (min-width: 600px) {
+  :host {
+    --unit: calc(100vw / 2356);
+  }
 }
 
 @media (min-width: 992px) {

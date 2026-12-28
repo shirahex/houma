@@ -1,5 +1,5 @@
 section {
-  padding: 16px 16px 100px;
+  padding: 16px 16px 24px;
 }
 
 .start {
@@ -70,11 +70,10 @@ section {
       padding-bottom: 12px;
     }
 
-    // The map stops above the fixed button.
     .map-side {
       height: calc(100dvh - 330px);
       min-height: 320px;
-      margin-bottom: 84px;
+      margin-bottom: 16px;
     }
   }
 }
@@ -126,14 +125,19 @@ app-street-plate {
   padding-left: 40px;
 }
 
+:host {
+  display: block;
+}
+
+// Stays at the bottom of the screen, and stops before the bottom of the site.
 .ask {
-  position: fixed;
+  position: sticky;
   z-index: 1010;
-  right: 16px;
   bottom: 16px;
-  left: 16px;
+  display: block;
   padding: 13px;
-  outline: 4px solid #fff;
+  margin: 0 16px 16px;
+  outline: 4px solid var(--bs-body-bg);
 }
 
 @media (min-width: 992px) {

@@ -1,7 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ApiClient } from '../../core/api-client';
-import { APP_NAME, APP_NAME_IN_ARABIC } from '../../core/app-name';
 import { CurrentPlace } from '../../core/current-place';
 import { Place } from '../../core/models';
 import { PagedList } from '../../core/paged-list';
@@ -27,8 +26,6 @@ export class HomePage {
   private readonly router = inject(Router);
 
   protected readonly texts = TEXTS;
-  protected readonly appName = APP_NAME;
-  protected readonly appNameInArabic = APP_NAME_IN_ARABIC;
   protected readonly place = this.currentPlace.place;
   protected readonly placeIsChosen = this.currentPlace.isChosen;
 

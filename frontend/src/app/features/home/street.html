@@ -7,7 +7,7 @@
           [attr.aria-pressed]="question === selected()"
           (click)="selected.set(question)"
         >
-          <app-house lit [kind]="house.kind" />
+          <app-house lit asks [kind]="house.kind" />
           <span class="curb title-font">
             <span class="house-number" aria-hidden="true">{{ $index + 1 }}</span>
             {{ question.distance_m ?? 0 | distance }}

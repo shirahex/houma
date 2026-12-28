@@ -32,7 +32,7 @@ export const TEXTS = {
     street: 'Les questions les plus proches',
     read: 'Lire la question',
     noQuestion: 'Aucune question à moins de 10\u00a0km. Posez la première.',
-    neighbours: (author: string) => `${author} demande, les voisins répondent`,
+    neighbours: (author: string) => `${author} demande, les\u00a0voisins\u00a0répondent`,
     readConversation: 'Lire la conversation',
     reach: 'Qui peut répondre\u00a0?',
     reachIntro:
@@ -42,7 +42,6 @@ export const TEXTS = {
     canAnswer: 'Vous pouvez répondre.',
     cannotAnswer: 'Vous êtes trop loin.',
     start: 'Où êtes-vous\u00a0?',
-    meaning: (name: string) => `${name}, « le quartier » en darija.`,
   },
   place: {
     here: 'Vous êtes ici',
