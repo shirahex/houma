@@ -13,6 +13,7 @@ import {
   withInMemoryScrolling,
   withNavigationErrorHandler,
   withPreloading,
+  withViewTransitions,
 } from '@angular/router';
 import { catchError, of, tap, timeout } from 'rxjs';
 import { routes } from './app.routes';
@@ -46,6 +47,8 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       // The other pages are downloaded after the first one, so they still open if the connection drops.
       withPreloading(PreloadAllModules),
+      // The browser fades from one page to the next. An old browser changes at once.
+      withViewTransitions({ skipInitialTransition: true }),
       withNavigationErrorHandler(() => inject(Notices).show(TEXTS.errors['offline'])),
     ),
     provideAppInitializer(restoreSession),

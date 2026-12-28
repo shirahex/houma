@@ -18,6 +18,7 @@ import { isReady, showServerErrors } from '../../shared/forms';
 import { cornersAround } from '../../shared/map/geometry';
 import { MapCircle, MapPin } from '../../shared/map/map-types';
 import { MapView } from '../../shared/map/map-view';
+import { PageHead } from '../../shared/page-head';
 import { PlaceChooser } from '../../shared/place-chooser';
 import { StreetPlate } from '../../shared/street-plate';
 import { TEXTS } from '../../shared/texts';
@@ -27,7 +28,15 @@ const DRAFT = 'question';
 
 @Component({
   selector: 'app-ask-page',
-  imports: [FieldError, MapView, PlaceChooser, ReactiveFormsModule, SimilarQuestions, StreetPlate],
+  imports: [
+    FieldError,
+    MapView,
+    PageHead,
+    PlaceChooser,
+    ReactiveFormsModule,
+    SimilarQuestions,
+    StreetPlate,
+  ],
   templateUrl: './ask-page.html',
 })
 export class AskPage {

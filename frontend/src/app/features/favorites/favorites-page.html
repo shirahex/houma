@@ -1,6 +1,8 @@
-<div class="page">
+<app-page-head house="flats">
   <h1>{{ texts.titles.favorites }}</h1>
-
+  <app-my-lists />
+</app-page-head>
+<div class="page">
   <ul class="list-unstyled mb-0">
     @for (question of favorites.items(); track question.id) {
       <li class="border-bottom py-3">
@@ -22,7 +24,7 @@
       (actionClick)="favorites.loadMore()"
     />
   } @else if (favorites.loading()) {
-    <app-state-message [text]="texts.favorites.loading" />
+    <app-state-message loading [text]="texts.favorites.loading" />
   } @else if (favorites.items().length === 0) {
     <app-state-message
       [text]="texts.favorites.empty"

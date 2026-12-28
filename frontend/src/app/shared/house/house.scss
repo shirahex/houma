@@ -1,0 +1,98 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: #fff;
+}
+
+.shade {
+  fill: #d5deeb;
+}
+
+.blue {
+  fill: var(--bs-primary);
+}
+
+.blue-light {
+  fill: #9db7e4;
+}
+
+.deep,
+.window {
+  fill: var(--enamel-edge);
+}
+
+.lamp-cloth {
+  fill: var(--lamp);
+}
+
+.line,
+.studs,
+.shelf {
+  fill: none;
+  stroke: #d5deeb;
+  stroke-width: 2.5;
+}
+
+.studs {
+  stroke: #9db7e4;
+  stroke-dasharray: 2 5;
+}
+
+.scallops {
+  fill: #d5deeb;
+}
+
+.balcony {
+  fill: #fff;
+  stroke: var(--bs-primary);
+  stroke-width: 2;
+}
+
+.lamp,
+.glow {
+  transition: fill 0.5s;
+}
+
+.glow {
+  fill: #274f93;
+}
+
+:host(.lit) {
+  .lamp,
+  .glow {
+    fill: var(--lamp);
+  }
+}
+
+.neighbour {
+  fill: var(--enamel-edge);
+}
+
+.bubble {
+  animation: appear 0.35s 0.9s backwards;
+  fill: var(--bs-primary);
+  stroke: #fff;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  transition: transform 0.2s;
+
+  text {
+    fill: #fff;
+    font: 600 24px/1 var(--title-font);
+    stroke: none;
+    text-anchor: middle;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}

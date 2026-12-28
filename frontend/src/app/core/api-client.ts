@@ -46,15 +46,15 @@ export class ApiClient {
   }
 
   getNearbyQuestions({ lat, lng }: Coordinates, page: number): Observable<Page<Question>> {
-    return this.http
-      .get<QuestionsResponse>(`${API_URL}/questions`, { params: { lat, lng, page } })
-      .pipe(map(({ questions, next_page }) => ({ items: questions, hasMore: next_page })));
+    return this.getQuestions('/questions', { lat, lng, page });
   }
 
   getFavorites({ lat, lng }: Coordinates, page: number): Observable<Page<Question>> {
-    return this.http
-      .get<QuestionsResponse>(`${API_URL}/favorites`, { params: { lat, lng, page } })
-      .pipe(map(({ questions, next_page }) => ({ items: questions, hasMore: next_page })));
+    return this.getQuestions('/favorites', { lat, lng, page });
+  }
+
+  getMyQuestions({ lat, lng }: Coordinates, page: number): Observable<Page<Question>> {
+    return this.getQuestions('/me/questions', { lat, lng, page });
   }
 
   getQuestion(id: string, { lat, lng }: Coordinates): Observable<Question> {
@@ -92,5 +92,14 @@ export class ApiClient {
 
   unlike(questionId: string): Observable<void> {
     return this.http.delete<void>(`${API_URL}/questions/${questionId}/favorite`);
+  }
+
+  private getQuestions(
+    path: string,
+    params: Coordinates & { page: number },
+  ): Observable<Page<Question>> {
+    return this.http
+      .get<QuestionsResponse>(`${API_URL}${path}`, { params: { ...params } })
+      .pipe(map(({ questions, next_page }) => ({ items: questions, hasMore: next_page })));
   }
 }

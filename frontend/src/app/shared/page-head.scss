@@ -1,0 +1,72 @@
+:host {
+  display: block;
+  overflow: hidden;
+  background: var(--bs-primary);
+  color: #fff;
+}
+
+.content {
+  max-width: 680px;
+  padding: 24px 16px 20px;
+  margin: 0 auto;
+}
+
+app-house {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .content {
+    position: relative;
+    padding: 40px 16px;
+  }
+
+  // The house stands on the white page, in front of the roofs.
+  app-house {
+    position: absolute;
+    z-index: 1;
+    right: -120px;
+    bottom: -73px;
+    display: block;
+    width: 250px;
+    animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+
+    &.flats {
+      width: 145px;
+    }
+
+    &.tower {
+      width: 150px;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+:host(.wide) .content {
+  max-width: 1120px;
+}
+
+.roofs {
+  position: relative;
+  left: 50%;
+  display: block;
+  width: max(100%, 1440px);
+  // Hides the thin blue line that some zoom levels leave under the drawing.
+  margin-bottom: -1px;
+  fill: #fff;
+  transform: translateX(-50%);
+}
+
+.far {
+  fill: #3b66b3;
+}
+
+.lamps {
+  fill: var(--lamp);
+}

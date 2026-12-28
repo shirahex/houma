@@ -1,0 +1,19 @@
+<div class="content">
+  <ng-content />
+  @if (house(); as kind) {
+    <app-house [kind]="kind" [lit]="!nobody()" [class]="kind" />
+  }
+</div>
+<svg class="roofs" viewBox="0 0 1440 72" aria-hidden="true">
+  <path
+    class="far"
+    d="M0 72V40h70V28h60v12h90V22h26V10h38v12h26v24h110V30h84v16h70V18h64v28h96V34h40V20h52v14h44v12h96V26h30V12h44v14h30v20h120V32h70v14h84V24h60v22h106v26z"
+  />
+  <path
+    d="M0 72V56h44v-6h66v6h54V44h18v-8h50v8h18v16h72v-8h88v8h40V48h20v-8h12v-8h40v8h12v8h20v14h92v-8h58v8h46V46h100v14h34v-6h62v6h42V50h16V40h14v-8h34v8h14v10h16v12h88v-8h70v8h52V48h24v-6h56v6h24v14h60v-8h44v18z"
+  />
+  <path
+    class="lamps"
+    d="M66 58h7v9h-7zM200 50h8v12h-8zM350 60h7v8h-7zM484 50h8v12h-8zM508 50h8v12h-8zM690 62h7v7h-7zM792 54h8v11h-8zM816 54h8v11h-8zM1022 44h8v12h-8zM1040 44h8v12h-8zM1200 60h7v8h-7zM1336 52h8v11h-8z"
+  />
+</svg>

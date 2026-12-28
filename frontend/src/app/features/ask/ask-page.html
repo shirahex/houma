@@ -1,7 +1,8 @@
-<div class="page">
+<app-page-head house="corner">
   <h1>{{ texts.titles.ask }}</h1>
-
-  <form class="d-grid gap-4 mt-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
+</app-page-head>
+<div class="page">
+  <form class="d-grid gap-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
     <div>
       <label class="form-label" for="title">{{ texts.ask.title }}</label>
       <input

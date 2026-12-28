@@ -1,6 +1,6 @@
 <ol class="list-unstyled mb-0">
   @for (row of rows(); track row.question.id) {
-    <li>
+    <li [style.--order]="$index % 20">
       @for (km of row.marks; track km) {
         <div class="km-mark">
           <span class="km title-font">{{ km }} km</span>

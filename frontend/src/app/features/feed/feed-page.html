@@ -40,7 +40,7 @@
           (actionClick)="questions.loadMore()"
         />
       } @else if (questions.loading()) {
-        <app-state-message [text]="texts.feed.loading" />
+        <app-state-message loading [text]="texts.feed.loading" />
       } @else if (isEmpty()) {
         <app-state-message
           [text]="texts.feed.empty"

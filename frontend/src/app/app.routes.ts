@@ -6,6 +6,10 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
+    redirectTo: 'autour',
+  },
+  {
+    path: 'autour',
     title: TEXTS.titles.around,
     loadComponent: () => import('./features/feed/feed-page').then((file) => file.FeedPage),
   },
@@ -26,6 +30,13 @@ export const routes: Routes = [
     canActivate: [signedInGuard],
     loadComponent: () =>
       import('./features/favorites/favorites-page').then((file) => file.FavoritesPage),
+  },
+  {
+    path: 'mes-questions',
+    title: TEXTS.titles.mine,
+    canActivate: [signedInGuard],
+    loadComponent: () =>
+      import('./features/my-questions/my-questions-page').then((file) => file.MyQuestionsPage),
   },
   {
     path: 'lieu',

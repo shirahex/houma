@@ -6,15 +6,18 @@ import { CurrentPlace } from '../../core/current-place';
 import { Question } from '../../core/models';
 import { Notices } from '../../core/notices';
 import { PagedList } from '../../core/paged-list';
+import { QUESTIONS_URL } from '../../core/return-url';
 import { errorText } from '../../shared/error-text';
 import { DistancePipe, WalkingTimePipe } from '../../shared/format';
+import { MyLists } from '../../shared/my-lists';
+import { PageHead } from '../../shared/page-head';
 import { QuestionItem } from '../../shared/question-item';
 import { StateMessage } from '../../shared/state-message';
 import { TEXTS } from '../../shared/texts';
 
 @Component({
   selector: 'app-favorites-page',
-  imports: [DistancePipe, QuestionItem, StateMessage, WalkingTimePipe],
+  imports: [DistancePipe, MyLists, PageHead, QuestionItem, StateMessage, WalkingTimePipe],
   templateUrl: './favorites-page.html',
   styleUrl: './favorites-page.scss',
 })
@@ -33,7 +36,7 @@ export class FavoritesPage {
   }
 
   protected exploreQuestions(): void {
-    void this.router.navigateByUrl('/');
+    void this.router.navigateByUrl(QUESTIONS_URL);
   }
 
   /** The question leaves the list at once. The notice gives a few seconds to change one's mind. */

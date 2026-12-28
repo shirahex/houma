@@ -44,6 +44,10 @@ $asphalt: #24282c;
 
 :root {
   --enamel-edge: #{$enamel-edge};
+  // The light of a window: somebody is there. It has no other use.
+  --lamp: #ffcf5c;
+  --wall: #edf1f6;
+  --focus: #{$asphalt};
   // One tick every 9 px, and the line of the ruler in the middle.
   --ruler:
     linear-gradient(#{$asphalt} 0 0) 4px 0 / 1px 100% no-repeat,
@@ -65,6 +69,12 @@ h2 {
   text-wrap: pretty;
 }
 
+app-page-head h1 {
+  @media (min-width: 992px) {
+    font-size: 2.5rem;
+  }
+}
+
 h1,
 h2,
 .title-font {
@@ -74,8 +84,12 @@ h2,
 }
 
 :focus-visible {
-  outline: 3px solid var(--bs-body-color);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+.on-blue {
+  --focus: #fff;
 }
 
 main:focus {
@@ -113,6 +127,10 @@ main:focus {
   max-width: 680px;
   margin: 0 auto;
   padding: 24px 16px 64px;
+
+  &.wide {
+    max-width: 1120px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -120,6 +138,13 @@ main:focus {
   ::before,
   ::after {
     scroll-behavior: auto !important;
+    animation: none !important;
     transition: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

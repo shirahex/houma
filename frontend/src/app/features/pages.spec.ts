@@ -44,9 +44,30 @@ describe('Pages', () => {
     await harness.fixture.whenStable();
   }
 
+  describe('My questions', () => {
+    it('asks a visitor to sign in first', async () => {
+      await harness.navigateByUrl('/mes-questions');
+
+      expect(TestBed.inject(Router).url).toBe('/connexion?retour=%2Fmes-questions');
+    });
+
+    it('lists what I asked, with the number of answers', async () => {
+      TestBed.inject(Session).start(AMINE);
+      await harness.navigateByUrl('/mes-questions');
+      answer('/me/questions', {
+        questions: [buildQuestion({ title: 'Mine', answers_count: 2 })],
+        next_page: false,
+      });
+      await harness.fixture.whenStable();
+
+      expect(page().querySelector('h2')!.textContent).toContain('Mine');
+      expect(text()).toContain('2 réponses');
+    });
+  });
+
   describe('Around me', () => {
     it('shows the questions in the order of the server, with the marks they cross', async () => {
-      await harness.navigateByUrl('/');
+      await harness.navigateByUrl('/autour');
       answer('/questions', {
         questions: [
           buildQuestion({ id: 'a', title: 'Near', distance_m: 310 }),
@@ -69,7 +90,7 @@ describe('Pages', () => {
     });
 
     it('offers Casablanca when there is nothing around', async () => {
-      await harness.navigateByUrl('/');
+      await harness.navigateByUrl('/autour');
       answer('/questions', { questions: [], next_page: false });
       await harness.fixture.whenStable();
       expect(text()).toContain(TEXTS.feed.empty);
@@ -82,7 +103,7 @@ describe('Pages', () => {
     });
 
     it('says what is wrong and tries again', async () => {
-      await harness.navigateByUrl('/');
+      await harness.navigateByUrl('/autour');
       refuse(server, '/questions', 503, 'service_unavailable');
       await harness.fixture.whenStable();
       expect(text()).toContain(TEXTS.errors['service_unavailable']);
@@ -308,7 +329,7 @@ describe('Pages', () => {
       answer('/session', AMINE);
       await harness.fixture.whenStable();
 
-      expect(TestBed.inject(Router).url).toBe('/');
+      expect(TestBed.inject(Router).url).toBe('/autour');
     });
   });
 
@@ -322,7 +343,7 @@ describe('Pages', () => {
         buildQuestion({ id: 'b', title: 'Far', location: far, distance_m: 5_000 }),
       ],
     ): Promise<void> {
-      await harness.navigateByUrl('/');
+      await harness.navigateByUrl('/autour');
       answer('/questions', { questions, next_page: true });
       await harness.fixture.whenStable();
     }

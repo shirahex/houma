@@ -3,17 +3,18 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { ApiClient } from '../../core/api-client';
 import { ApiError } from '../../core/api-error';
-import { ReturnUrl } from '../../core/return-url';
+import { QUESTIONS_URL, ReturnUrl } from '../../core/return-url';
 import { Session } from '../../core/session';
 import { errorText } from '../../shared/error-text';
 import { FieldError } from '../../shared/field-error';
 import { isReady, showServerErrors } from '../../shared/forms';
+import { PageHead } from '../../shared/page-head';
 import { ShowPassword } from '../../shared/show-password';
 import { TEXTS } from '../../shared/texts';
 
 @Component({
   selector: 'app-sign-up-page',
-  imports: [FieldError, ReactiveFormsModule, RouterLink, ShowPassword],
+  imports: [FieldError, PageHead, ReactiveFormsModule, RouterLink, ShowPassword],
   templateUrl: './sign-up-page.html',
 })
 export class SignUpPage {
@@ -23,6 +24,7 @@ export class SignUpPage {
   private readonly session = inject(Session);
 
   protected readonly texts = TEXTS;
+  protected readonly questionsUrl = QUESTIONS_URL;
   protected readonly returnUrl = inject(ReturnUrl).read();
   protected readonly sending = signal(false);
   protected readonly error = signal('');

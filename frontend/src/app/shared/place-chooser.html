@@ -1,25 +1,31 @@
-<p>{{ texts.why }}</p>
-<button type="button" class="btn btn-primary" [disabled]="locating()" (click)="locate()">
-  {{ texts.useMyPosition }}
-</button>
-<p class="mt-2 mb-0" role="status">
-  @if (locating()) {
-    {{ texts.locating }}
-  } @else if (problem(); as problem) {
-    {{ texts[problem] }}
-  }
-</p>
+<div class="chooser">
+  <div>
+    <p>{{ texts.why }}</p>
+    <button type="button" class="btn btn-primary" [disabled]="locating()" (click)="locate()">
+      {{ texts.useMyPosition }}
+    </button>
+    <p class="mt-2 mb-0" role="status">
+      @if (locating()) {
+        {{ texts.locating }}
+      } @else if (problem(); as problem) {
+        {{ texts[problem] }}
+      }
+    </p>
+  </div>
 
-<h2 class="mt-4">{{ texts.districts }}</h2>
-@for (city of cities; track city.name) {
-  <h3 class="fs-6 mt-3">{{ city.name }}</h3>
-  <ul class="list-unstyled d-flex flex-wrap gap-2">
-    @for (district of city.districts; track district.name) {
-      <li>
-        <button type="button" class="district" (click)="placeChosen.emit(district)">
-          <app-street-plate [name]="district.name" />
-        </button>
-      </li>
+  <div>
+    <h2>{{ texts.districts }}</h2>
+    @for (city of cities; track city.name) {
+      <h3 class="fs-6 mt-3">{{ city.name }}</h3>
+      <ul class="list-unstyled d-flex flex-wrap gap-2">
+        @for (district of city.districts; track district.name) {
+          <li>
+            <button type="button" class="district" (click)="placeChosen.emit(district)">
+              <app-street-plate [name]="district.name" />
+            </button>
+          </li>
+        }
+      </ul>
     }
-  </ul>
-}
+  </div>
+</div>

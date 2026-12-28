@@ -1,26 +1,35 @@
-<div class="page">
-  <a class="btn btn-link" routerLink="/">{{ texts.nav.back }}</a>
-
+<app-page-head wide>
+  <a class="btn btn-link link-light" routerLink="/autour">{{ texts.nav.back }}</a>
   @if (question(); as question) {
-    <article class="mt-2">
-      @if (question.distance_m !== null) {
-        <p class="distance mb-2">
-          <strong class="title-font">{{ question.distance_m | distance }}</strong>&ngsp;
-          <span class="text-secondary">{{ question.distance_m | walkingTime }}</span>
-        </p>
-      }
-      <h1 dir="auto">{{ question.title }}</h1>
+    @if (question.distance_m !== null) {
+      <p class="distance mt-2 mb-1">
+        <strong class="title-font">{{ question.distance_m | distance }}</strong>&ngsp;
+        <span>{{ question.distance_m | walkingTime }}</span>
+      </p>
+    }
+    <h1 dir="auto">{{ question.title }}</h1>
+  }
+</app-page-head>
+
+<div class="page wide">
+  @if (question(); as question) {
+    <article>
       <p class="content" dir="auto">{{ question.content }}</p>
 
       <div class="d-flex align-items-center gap-3">
         <app-street-plate [name]="question.place_name" />
         <app-like-button class="ms-auto" [question]="question" />
       </div>
-      <p class="text-secondary mt-3 mb-0">
-        <bdi>{{ question.author.display_name ?? texts.common.unnamed }}</bdi>,
-        {{ question.created_at | timeAgo }}
-      </p>
-      <p class="text-secondary">{{ reach() }}</p>
+      <div class="d-flex align-items-center gap-3 mt-3">
+        <app-lit-window [name]="question.author.display_name" />
+        <p class="mb-0">
+          <bdi class="fw-semibold">{{ question.author.display_name ?? texts.common.unnamed }}</bdi>,
+          <span class="text-secondary">{{ question.created_at | timeAgo }}</span>
+        </p>
+      </div>
+    </article>
+
+    <div class="where">
       @if (map(); as map) {
         <app-map
           class="in-page"
@@ -32,9 +41,10 @@
           [frame]="map.frame"
         />
       }
-    </article>
+      <p class="text-secondary mt-2 mb-0">{{ reach() }}</p>
+    </div>
 
-    <section class="mt-5" aria-labelledby="answers-title">
+    <section aria-labelledby="answers-title">
       <h2 id="answers-title">{{ texts.question.answers }}</h2>
       <ul class="list-unstyled mb-0">
         @for (answer of answers.items(); track answer.id) {
@@ -49,7 +59,7 @@
           (actionClick)="answers.loadMore()"
         />
       } @else if (answers.loading()) {
-        <app-state-message [text]="texts.question.loadingAnswers" />
+        <app-state-message loading [text]="texts.question.loadingAnswers" />
       } @else if (answers.items().length === 0) {
         <p class="py-3 mb-0">{{ texts.question.noAnswer }}</p>
       } @else if (answers.hasMore()) {
@@ -57,9 +67,9 @@
           {{ texts.question.moreAnswers }}
         </button>
       }
-    </section>
 
-    <app-answer-form class="d-block mt-4" [question]="question" (answered)="addAnswer($event)" />
+      <app-answer-form class="d-block mt-4" [question]="question" (answered)="addAnswer($event)" />
+    </section>
   } @else if (error(); as error) {
     <app-state-message
       [text]="errorText(error)"
@@ -67,6 +77,6 @@
       (actionClick)="load()"
     />
   } @else {
-    <app-state-message [text]="texts.question.loading" />
+    <app-state-message loading [text]="texts.question.loading" />
   }
 </div>

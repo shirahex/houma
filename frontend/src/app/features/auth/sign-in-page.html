@@ -1,10 +1,11 @@
-<div class="page">
+<app-page-head house="medina">
   <h1>{{ texts.titles.signIn }}</h1>
-  @if (returnUrl !== '/') {
-    <p>{{ texts.auth.keepsYourWork }}</p>
+  @if (returnUrl !== questionsUrl) {
+    <p class="mb-0">{{ texts.auth.keepsYourWork }}</p>
   }
-
-  <form class="d-grid gap-3 mt-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
+</app-page-head>
+<div class="page">
+  <form class="d-grid gap-3" novalidate [formGroup]="form" (ngSubmit)="submit()">
     <div>
       <label class="form-label" for="email">{{ texts.auth.email }}</label>
       <input

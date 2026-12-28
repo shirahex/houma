@@ -1,10 +1,28 @@
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.chooser {
+  display: grid;
+  gap: 28px;
+}
+
+// In a wide part of a page, the position is on the left and the plates cover the wall on the right.
+@container (min-width: 860px) {
+  .chooser {
+    gap: 64px;
+    grid-template-columns: 300px 1fr;
+  }
+}
+
 .district {
   padding: 0;
   border: 0;
   background: none;
+  transition: transform 0.15s;
 
   &:hover {
-    outline: 3px solid var(--bs-body-color);
-    outline-offset: 2px;
+    transform: translateY(-3px) rotate(-1.5deg);
   }
 }

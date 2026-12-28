@@ -19,8 +19,15 @@ button {
 
     svg {
       fill: var(--bs-danger);
+      animation: beat 0.4s;
       stroke: var(--bs-danger);
     }
+  }
+}
+
+@keyframes beat {
+  40% {
+    transform: scale(1.35);
   }
 }
 

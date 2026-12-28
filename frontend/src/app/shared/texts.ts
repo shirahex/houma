@@ -5,8 +5,9 @@ export const TEXTS = {
   nav: {
     label: 'Navigation principale',
     skip: 'Aller au contenu',
-    around: 'Autour de moi',
+    around: 'Questions',
     favorites: 'Mes favoris',
+    mine: 'Mes questions',
     signIn: 'Se connecter',
     signOut: 'Se déconnecter',
     ask: 'Poser une question',
@@ -17,6 +18,7 @@ export const TEXTS = {
     question: 'Question',
     ask: 'Poser une question',
     favorites: 'Mes favoris',
+    mine: 'Mes questions',
     signIn: 'Se connecter',
     signUp: 'Créer un compte',
     place: 'Choisir un lieu',
@@ -105,6 +107,12 @@ export const TEXTS = {
     published: 'Votre question est publiée.',
   },
   reaches: { 1: 'Ma rue', 3: 'Mon quartier', 10: 'Ma ville' } as Record<number, string>,
+  mine: {
+    lists: 'Mes listes',
+    loading: 'Chargement de vos questions.',
+    empty: "Vous n'avez pas encore posé de question.",
+    more: 'Afficher plus de questions',
+  },
   favorites: {
     loading: 'Chargement de vos favoris.',
     empty:

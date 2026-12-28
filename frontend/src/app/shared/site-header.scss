@@ -3,11 +3,15 @@
   z-index: 1020;
   top: 0;
   display: block;
+  // Stays in place while the page below changes.
+  view-transition-name: site-header;
 }
 
 header {
   height: var(--header-height);
-  padding: 0 8px 0 16px;
+  padding: 0 4px 0 16px;
+  background: var(--bs-primary);
+  color: #fff;
 }
 
 .brand {
@@ -19,6 +23,12 @@ header {
     margin-left: 6px;
     font-size: 22px;
     font-weight: 500;
+  }
+
+  @media (max-width: 419.98px) {
+    [lang='ar'] {
+      display: none;
+    }
   }
 }
 
@@ -53,7 +63,8 @@ nav svg {
   stroke-width: 1.8;
 }
 
-nav .around {
+// On a phone, this link is at the top of the page of the favorites.
+nav .mine {
   display: none;
 }
 
@@ -68,7 +79,7 @@ nav .around {
 
   nav a,
   nav button,
-  nav .around {
+  nav .mine {
     display: flex;
     min-height: 44px;
     padding: 0 14px;

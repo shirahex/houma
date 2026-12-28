@@ -5,11 +5,47 @@ h1,
 
 .content {
   font-size: 1.0625rem;
+  text-wrap: pretty;
   white-space: pre-line;
 }
 
 .distance strong {
   margin-right: 10px;
-  font-size: 27px;
+  font-size: 32px;
   font-weight: 600;
+}
+
+h1 {
+  max-width: 24em;
+}
+
+.where {
+  margin: 24px 0 40px;
+}
+
+@media (min-width: 992px) {
+  .page {
+    display: grid;
+    align-items: start;
+    column-gap: 56px;
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
+
+  // The map stays in view while the answers scroll.
+  .where {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    margin: 0;
+    grid-column: 2;
+    grid-row: 1 / 3;
+
+    app-map {
+      height: 440px;
+    }
+  }
+
+  section {
+    margin-top: 40px;
+    grid-column: 1;
+  }
 }

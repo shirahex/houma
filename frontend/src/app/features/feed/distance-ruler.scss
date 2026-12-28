@@ -6,6 +6,18 @@ ol {
   margin-left: -6px;
 }
 
+// The rows of a page arrive one after the other, from the closest.
+li {
+  animation: arrive 0.35s calc(var(--order) * 0.04s) backwards;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 .row-of-ruler {
   display: grid;
   column-gap: 10px;

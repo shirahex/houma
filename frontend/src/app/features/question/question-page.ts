@@ -8,8 +8,10 @@ import { PagedList } from '../../core/paged-list';
 import { errorText } from '../../shared/error-text';
 import { DistancePipe, TimeAgoPipe, WalkingTimePipe } from '../../shared/format';
 import { LikeButton } from '../../shared/like-button';
+import { LitWindow } from '../../shared/lit-window';
 import { cornersAround } from '../../shared/map/geometry';
 import { MapView } from '../../shared/map/map-view';
+import { PageHead } from '../../shared/page-head';
 import { StateMessage } from '../../shared/state-message';
 import { StreetPlate } from '../../shared/street-plate';
 import { TEXTS } from '../../shared/texts';
@@ -26,7 +28,9 @@ const NEAR_M = 10_000;
     AnswerItem,
     DistancePipe,
     LikeButton,
+    LitWindow,
     MapView,
+    PageHead,
     RouterLink,
     StateMessage,
     StreetPlate,
