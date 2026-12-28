@@ -2,6 +2,8 @@
 
 Ask a question about a place, and get answers from people who are close to it.
 
+**Online: https://houma-six.vercel.app** The first questions can take a few seconds, because the free server stops when nobody visits. The search by meaning works only on a laptop: [why](#development-and-online-version). The two demo accounts [below](#start) work there too.
+
 ![The first page: a street where each house has a real question, at its real distance](docs/screenshots/home.png)
 
 ## Start
@@ -165,7 +167,7 @@ docker compose run --build --rm ai python -m evaluation.evaluate
 
 `docker compose up` runs Angular with its development server and Rails in development mode, so a change in the code is visible at once.
 
-The [Dockerfile](Dockerfile) at the root builds the version for the internet, in one image: Rails in production mode gives the API and the files built by Angular, at one address. It runs on Vercel, which stops it after five minutes without a visitor, so the first page can take a few seconds. The database is on MongoDB Atlas. The secret key and the address of the database are typed in Vercel, never in the code.
+The [Dockerfile](Dockerfile) at the root builds the version for the internet, in one image: Rails in production mode gives the API and the files built by Angular, at one address. It runs anywhere Docker does. On Vercel, [vercel.json](vercel.json) uses it for `/api` only, and the network of Vercel sends the files of Angular. Vercel stops Rails after five minutes without a visitor. The database is on MongoDB Atlas. The secret key and the address of the database are typed in Vercel, never in the code.
 
 The model of the search by meaning needs about 1 GB of memory, so the online version searches the words only, and the page says how to try the AI on a laptop.
 
