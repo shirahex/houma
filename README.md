@@ -41,7 +41,9 @@ If you are not in Casablanca, choose a district on the first screen. The map nee
 | 7, 8 | List my favorites, remove one | "Mes favoris", with undo |
 | 9 | Show the questions on a map | First page, "Carte" on a phone |
 
-Everything is done. The map uses OpenStreetMap and not Google Maps, see [Decisions](#decisions).
+Everything is done. One idea was added: [similar questions](#similar-questions-optional), off by default.
+
+The map uses OpenStreetMap and not Google Maps, see [Decisions](#decisions).
 
 The interface is in French, and the texts of the users can be in any language, in both directions of writing.
 
@@ -56,6 +58,7 @@ flowchart LR
   B[Browser] -->|localhost:4200| A[Angular dev server]
   A -->|/api| R[Rails API]
   R --> M[(MongoDB)]
+  R -.->|optional| P[Python service]
   B -.->|map images| O[OpenStreetMap]
 ```
 
@@ -73,8 +76,35 @@ frontend/src/app/
   core/              session, API client, current place, no HTML
   features/          one folder per page
   shared/            components used by several pages, French texts, map
+ai/                  optional service that compares questions by meaning
 e2e/                 one journey in a real browser
 docs/api.md          the API in detail
+```
+
+### Similar questions (optional)
+
+While someone writes the title of a question, the app shows up to three questions already asked nearby with the same meaning, even in another language. The answer may already be there.
+
+![A title in Arabic finds a question in French](docs/screenshots/similar-questions.png)
+
+```
+docker compose --profile ai up --build
+```
+
+MongoDB first selects at most 100 questions within 10 km. A small FastAPI service then compares their titles with the new one, with the model `paraphrase-multilingual-MiniLM-L12-v2`. It runs on the processor, without a key and without sending a text to another company. If the service is off or slow, the form works the same and shows no error.
+
+I wrote 48 pairs of questions, half with the same meaning and half close but different ("a pharmacy open at night" and "a bakery open at night"). One half of the pairs chose the threshold, 0.63. The other half measured it:
+
+| Pairs measured | Precision | Recall |
+|---|---|---|
+| All (24) | 0.75 | 0.50 |
+| Without Darija (16) | 1.00 | 0.50 |
+| With Darija (8) | 0.50 | 0.50 |
+
+So it misses one similar question in two, and it is weak in Darija. My first criterion (F1) gave a precision of 0.55 on the same second half. I changed it to F0.5, because a wrong suggestion disturbs more than a missing one. The test is small: these numbers show a direction, not a guarantee.
+
+```
+docker compose run --build --rm ai python -m evaluation.evaluate
 ```
 
 ### Development server
@@ -113,6 +143,7 @@ All routes are under `/api/v1`, in JSON. Errors always have the same shape, with
 | GET | `/me` | My account |
 | GET | `/questions?lat=&lng=&page=` | Nearby questions, the closest first |
 | POST | `/questions` | Ask |
+| GET | `/questions/similar?title=&lat=&lng=` | Similar questions nearby |
 | GET | `/questions/:id` | One question |
 | GET, POST | `/questions/:id/answers` | Read, answer |
 | PUT, DELETE | `/questions/:id/favorite` | Like, unlike |
@@ -128,11 +159,14 @@ docker compose exec backend bin/rubocop
 docker compose exec frontend npm test -- --watch=false
 docker compose exec frontend npm run lint
 docker compose run --build --rm e2e
+docker compose run --build --rm ai pytest
 ```
 
 - **RSpec:** every route, known distances, the exact limit of each reach, pagination, simultaneous likes, database stopped.
 - **Angular tests:** the pages with a fake server and a fake map. Drafts, likes that fail, undo, error messages.
 - **Browser test (Playwright):** one complete journey, on a computer and on a 360 px phone. It adds a question and an account to the local database.
+
+- **pytest:** the service of similar questions, with the real model.
 
 GitHub Actions runs all of them, and starts the app with the same command as above.
 

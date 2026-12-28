@@ -94,6 +94,10 @@ The answer adds these fields:
 
 `distance_m` is a straight line, in metres. `within_reach` says if someone at this position can answer. Both are `null` when the request has no position. `favorite` says if the current user likes the question.
 
+### Similar questions
+
+`GET /questions/similar?title=&lat=&lng=` answers 200 with `{ "questions": [] }`: at most three questions within 10 km that mean the same thing as the title, the closest meaning first. It needs the optional service of the `ai/` folder. When this service is off or slow, the list is empty.
+
 ## Answers
 
 | Method | Route | Account | Success |
