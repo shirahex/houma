@@ -1,6 +1,7 @@
 :host {
   display: block;
   min-width: 0;
+  container-type: inline-size;
 }
 
 h2 {
@@ -39,14 +40,14 @@ app-like-button {
   margin-left: auto;
 }
 
-// On a phone, the plate and the heart share the first line.
+// When the list is narrow, the plate and the heart share the first line.
 .meta {
   flex-basis: 100%;
   order: 3;
   font-size: 14px;
 }
 
-@media (min-width: 576px) {
+@container (min-width: 460px) {
   h2 {
     font-size: 19px;
   }

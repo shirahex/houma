@@ -8,7 +8,15 @@
           <span class="line"></span>
         </div>
       }
-      <div class="row-of-ruler">
+      <div
+        class="row-of-ruler"
+        [class.highlighted]="row.question.id === highlighted()"
+        [attr.data-question]="row.question.id"
+        (mouseenter)="questionHovered.emit(row.question.id)"
+        (mouseleave)="questionHovered.emit(null)"
+        (focusin)="questionHovered.emit(row.question.id)"
+        (focusout)="questionHovered.emit(null)"
+      >
         <p class="distance">
           <strong class="title-font">{{ row.distance | distance }}</strong>
           <span class="text-secondary">{{ row.distance | walkingTime }}</span>

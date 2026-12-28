@@ -12,6 +12,18 @@ ol {
   grid-template-columns: 30px 1fr;
 }
 
+.house-number {
+  transition: transform 0.15s;
+}
+
+.highlighted {
+  background: #f1f4f8;
+
+  .house-number {
+    transform: scale(1.28);
+  }
+}
+
 .rail {
   display: flex;
   flex-direction: column;

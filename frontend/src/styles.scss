@@ -60,6 +60,12 @@ $asphalt: #24282c;
 }
 
 h1,
+h2 {
+  // Never leaves a lone word or a question mark on the last line.
+  text-wrap: pretty;
+}
+
+h1,
 h2,
 .title-font {
   font-family: var(--title-font);
