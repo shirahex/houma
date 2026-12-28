@@ -1,4 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
+import { LANGUAGE } from '../core/language';
 import { TEXTS } from './texts';
 
 const WALKING_METRES_PER_MINUTE = 5_000 / 60;
@@ -11,7 +12,7 @@ export function formatDistance(metres: number): string {
   if (metres < 995) {
     return `${Math.round(metres / 10) * 10}\u00a0m`;
   }
-  return `${(metres / 1_000).toFixed(1).replace('.', ',')}\u00a0km`;
+  return `${(metres / 1_000).toFixed(1).replace('.', TEXTS.common.decimalSign)}\u00a0km`;
 }
 
 export function formatWalkingTime(metres: number): string {
@@ -33,7 +34,7 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
 ];
 
 export function formatTimeAgo(date: string, now = Date.now()): string {
-  const format = new Intl.RelativeTimeFormat('fr', { numeric: 'auto' });
+  const format = new Intl.RelativeTimeFormat(LANGUAGE, { numeric: 'auto' });
   const seconds = Math.max(0, (now - Date.parse(date)) / 1_000);
   const unit = UNITS.find(([, size]) => seconds >= size);
 
