@@ -22,6 +22,9 @@ export class StreetPlate {
     if (this.name() === TEXTS.place.myPosition) {
       return TEXTS.place.myPositionInArabic;
     }
+    if (this.name() === TEXTS.place.pickedPoint) {
+      return TEXTS.place.pickedPointInArabic;
+    }
     return DISTRICTS.find(({ name }) => name === this.name())?.arabicName;
   });
 }
