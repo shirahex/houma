@@ -44,6 +44,12 @@ jobs:
       - run: npm test -- --watch=false
       - run: npm run build
 
+  ai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose run --build --rm ai sh -c "ruff check . && ruff format --check . && pytest"
+
   start:
     name: One command starts the app
     runs-on: ubuntu-latest
