@@ -1,5 +1,6 @@
 footer {
-  overflow: hidden;
+  // Not "hidden": it would stop the scroll animations inside.
+  overflow: clip;
   background: var(--sky);
   color: #fff;
 }
@@ -46,6 +47,21 @@ nav p {
   font-size: clamp(110px, 20vw, 270px);
   font-weight: 700;
   line-height: 1.25;
+}
+
+// The name of the app rises with the page.
+@supports (animation-timeline: view()) {
+  .name {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 90px;
+  }
 }
 
 @media (min-width: 992px) {

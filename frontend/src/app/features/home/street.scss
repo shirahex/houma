@@ -5,6 +5,27 @@
   display: block;
 }
 
+.view {
+  position: relative;
+  overflow-x: clip;
+}
+
+// The roofs of the next streets, behind the houses
+.far {
+  position: absolute;
+  bottom: 46px;
+  left: 0;
+  width: 900px;
+  fill: var(--far-roofs);
+  opacity: 0.55;
+
+  @supports (animation-timeline: scroll()) {
+    animation: sink linear both;
+    animation-timeline: scroll();
+    animation-range: 0 900px;
+  }
+}
+
 .houses {
   // Also holds the hidden titles, which would make the page wider.
   position: relative;
@@ -84,11 +105,22 @@ button {
   :host {
     --unit: calc(100vw / 2356);
   }
+
+  .far {
+    bottom: calc(46px - 1.6vw);
+    width: 100%;
+  }
 }
 
 @media (min-width: 992px) {
   .houses {
     overflow: visible;
+  }
+}
+
+@keyframes sink {
+  to {
+    translate: 0 110px;
   }
 }
 

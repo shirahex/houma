@@ -160,10 +160,27 @@ text {
 // The wheels turn while the taxi arrives, then it settles on its springs.
 .wheel {
   animation: roll 1.5s 0.3s cubic-bezier(0.15, 0.75, 0.25, 1) backwards;
+
+  // Then they turn with the scroll of the page, as the taxi drives.
+  @supports (animation-timeline: scroll()) {
+    animation:
+      roll 1.5s 0.3s cubic-bezier(0.15, 0.75, 0.25, 1) backwards,
+      roll-on linear both;
+    animation-timeline: auto, scroll();
+    animation-range:
+      normal,
+      0 900px;
+  }
 }
 
 @keyframes roll {
   from {
     transform: rotate(-1260deg);
+  }
+}
+
+@keyframes roll-on {
+  to {
+    rotate: 1800deg;
   }
 }

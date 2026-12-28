@@ -42,7 +42,8 @@ export class ReachRuler {
           open,
           radius: km * UNITS_PER_KM,
           border: width,
-          angles: Array.from({ length: motifs }, (_, index) => (-90 * (index + 0.5)) / motifs),
+          // More than a quarter of the circle, because the plates turn.
+          angles: Array.from({ length: 2 * motifs }, (_, index) => (-90 * (index + 0.5)) / motifs),
         };
       })
       .reverse(),

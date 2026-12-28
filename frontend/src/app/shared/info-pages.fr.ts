@@ -13,7 +13,7 @@ export const FRENCH_PAGES: readonly InfoPageContent[] = [
         title: "D'où vient l'idée",
         paragraphs: [
           "Amine vient d'arriver dans une nouvelle ville. Il cherche une pharmacie de nuit, un plombier, un café calme. Les personnes du quartier connaissent déjà la réponse, mais il ne les connaît pas encore.",
-          'Houma veut dire « quartier » en darija. Ici, chaque question porte une plaque de rue, et la distance décide qui peut répondre.',
+          'Chaque question porte une plaque de rue, et la distance décide qui peut répondre.',
         ],
       },
       {

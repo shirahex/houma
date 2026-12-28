@@ -1,5 +1,6 @@
 .night {
-  overflow: hidden;
+  // Not "hidden": it would stop the scroll animations inside.
+  overflow: clip;
   background: var(--night);
   color: #fff;
 }
@@ -106,6 +107,29 @@ li p {
   }
 }
 
+// The lamps light up one after the other, and the houses rise at two speeds.
+@supports (animation-timeline: view()) {
+  .lamp {
+    animation: light-up linear both;
+    animation-timeline: view();
+    animation-range: cover 12% cover 32%;
+  }
+
+  .houses app-house {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+
+    &[kind='flats'] {
+      --below: 170px;
+    }
+
+    &[kind='medina'] {
+      --below: 70px;
+    }
+  }
+}
+
 @media (min-width: 992px) {
   .inside {
     display: grid;
@@ -133,5 +157,17 @@ li p {
       // The last house continues outside the page, like a real street.
       margin-right: -110px;
     }
+  }
+}
+
+@keyframes light-up {
+  from {
+    background: #35528f;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 var(--below);
   }
 }

@@ -1,6 +1,7 @@
 :host {
   display: block;
-  overflow: hidden;
+  // Not "hidden": it would stop the scroll animations inside.
+  overflow: clip;
   background: var(--sky);
   color: #fff;
 }
@@ -73,6 +74,18 @@ app-house {
 
 .far {
   fill: var(--far-roofs);
+
+  @supports (animation-timeline: scroll()) {
+    animation: sink linear both;
+    animation-timeline: scroll();
+    animation-range: 0 320px;
+  }
+}
+
+@keyframes sink {
+  to {
+    translate: 0 26px;
+  }
 }
 
 .lamps {

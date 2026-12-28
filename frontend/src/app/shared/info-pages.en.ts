@@ -12,7 +12,7 @@ export const ENGLISH_PAGES: readonly InfoPageContent[] = [
         title: 'Where the idea comes from',
         paragraphs: [
           'Amine has just arrived in a new city. He is looking for a pharmacy open at night, a plumber, a quiet café. The people of the neighbourhood already know the answer, but he does not know them yet.',
-          'Houma means "neighbourhood" in Darija. Here, each question has a street plate, and the distance decides who can answer.',
+          'Each question has a street plate, and the distance decides who can answer.',
         ],
       },
       {

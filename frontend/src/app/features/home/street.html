@@ -1,26 +1,33 @@
-<ul class="houses list-unstyled mb-0" [attr.aria-label]="texts.home.street">
-  @for (house of houses(); track house.kind) {
-    <li [style.--width]="house.width" [style.--order]="$index">
-      @if (house.question; as question) {
-        <button
-          type="button"
-          [attr.aria-pressed]="question === selected()"
-          (click)="selected.set(question)"
-        >
-          <app-house lit asks [kind]="house.kind" />
-          <span class="curb title-font">
-            <span class="house-number" aria-hidden="true">{{ $index + 1 }}</span>
-            {{ question.distance_m ?? 0 | distance }}
-          </span>
-          <span class="visually-hidden" dir="auto">{{ question.title }}</span>
-        </button>
-      } @else {
-        <app-house [kind]="house.kind" />
-        <span class="curb"></span>
-      }
-    </li>
-  }
-</ul>
+<div class="view">
+  <svg class="far" viewBox="0 0 1440 300" aria-hidden="true">
+    <path
+      d="M0 300V40h70V28h60v12h90V22h26V10h38v12h26v24h110V30h84v16h70V18h64v28h96V34h40V20h52v14h44v12h96V26h30V12h44v14h30v20h120V32h70v14h84V24h60v22h106V300z"
+    />
+  </svg>
+  <ul class="houses list-unstyled mb-0" [attr.aria-label]="texts.home.street">
+    @for (house of houses(); track house.kind) {
+      <li [style.--width]="house.width" [style.--order]="$index">
+        @if (house.question; as question) {
+          <button
+            type="button"
+            [attr.aria-pressed]="question === selected()"
+            (click)="selected.set(question)"
+          >
+            <app-house lit asks [kind]="house.kind" />
+            <span class="curb title-font">
+              <span class="house-number" aria-hidden="true">{{ $index + 1 }}</span>
+              {{ question.distance_m ?? 0 | distance }}
+            </span>
+            <span class="visually-hidden" dir="auto">{{ question.title }}</span>
+          </button>
+        } @else {
+          <app-house [kind]="house.kind" />
+          <span class="curb"></span>
+        }
+      </li>
+    }
+  </ul>
+</div>
 
 <app-road
   [place]="place()"

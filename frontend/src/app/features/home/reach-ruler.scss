@@ -7,8 +7,11 @@
 
 .drawing {
   position: relative;
-  overflow: hidden;
+  // Not "hidden": it would stop the scroll animations inside.
+  overflow: clip;
   height: 210px;
+  // The largest circle goes beyond the drawing.
+  mask-image: linear-gradient(transparent, #000 40px);
 }
 
 svg {
@@ -18,9 +21,9 @@ svg {
   width: 100%;
 }
 
-// Raw clay when the person is too far, glazed when they can answer.
+// Raw clay when the person is too far, white enamel when they can answer.
 .glaze {
-  fill: rgb(214 192 148 / 28%);
+  fill: var(--warm);
 }
 
 .scallops {
@@ -54,7 +57,7 @@ path {
 
 .open {
   .glaze {
-    fill: var(--glow);
+    fill: var(--glaze);
   }
 
   .edge,
@@ -68,6 +71,23 @@ path {
 
   .other {
     fill: #e0a02a;
+  }
+}
+
+// The plates turn a little while they enter the screen.
+@supports (animation-timeline: view()) {
+  g {
+    animation: turn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 60%;
+    transform-box: view-box;
+    transform-origin: left bottom;
+  }
+}
+
+@keyframes turn {
+  from {
+    rotate: 14deg;
   }
 }
 

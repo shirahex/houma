@@ -1,6 +1,6 @@
 # Houma
 
-Ask a question about a place, and get answers from people who are close to it. *Houma* (حومة) means neighbourhood in Darija.
+Ask a question about a place, and get answers from people who are close to it.
 
 ![The first page: a street where each house has a real question, at its real distance](docs/screenshots/home.png)
 
