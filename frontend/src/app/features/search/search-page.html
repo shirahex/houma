@@ -20,7 +20,14 @@
     />
   } @else if (results(); as results) {
     @if (!results.by_meaning) {
-      <p class="words-only">{{ texts.search.wordsOnly }}</p>
+      <div class="words-only">
+        <p>{{ texts.search.wordsOnly }}</p>
+        <p class="mb-0">
+          {{ texts.search.tryMeaning }}
+          <code>docker compose --profile ai up --build</code>
+        </p>
+        <a [href]="howTo">{{ texts.search.howTo }}</a>
+      </div>
     }
     @if (results.questions.length > 0) {
       <div role="status">

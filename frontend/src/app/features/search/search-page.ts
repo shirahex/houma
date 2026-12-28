@@ -8,6 +8,7 @@ import { errorText } from '../../shared/error-text';
 import { DistancePipe, WalkingTimePipe } from '../../shared/format';
 import { PageHead } from '../../shared/page-head';
 import { QuestionItem } from '../../shared/question-item';
+import { REPOSITORY } from '../../shared/repository';
 import { SearchBox } from '../../shared/search-box';
 import { StateMessage } from '../../shared/state-message';
 import { StreetPlate } from '../../shared/street-plate';
@@ -38,6 +39,7 @@ export class SearchPage {
 
   protected readonly texts = TEXTS;
   protected readonly errorText = errorText;
+  protected readonly howTo = `${REPOSITORY}#the-optional-ai-service`;
   /** The same need in four languages, to show that the words do not matter. */
   protected readonly examples = ['pharmacie de nuit', 'صيدلية', 'بلومبي', 'quiet place to study'];
   protected readonly place = inject(CurrentPlace).place;

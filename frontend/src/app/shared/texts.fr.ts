@@ -114,7 +114,9 @@ export const FRENCH = {
     closest:
       'Voici les plus proches par le sens, à moins de 10\u00a0km. Vous pouvez aussi poser la vôtre.',
     wordsOnly:
-      'La recherche par le sens est arrêtée. Voici les questions qui contiennent vos mots, dans leur langue.',
+      "La recherche par le sens (IA) n'est pas active ici\u00a0: son modèle demande environ 1\u00a0Go de mémoire, trop pour un hébergement gratuit. Cette page cherche donc les mots.",
+    tryMeaning: "Pour l'essayer, lancez l'application depuis GitHub\u00a0:",
+    howTo: 'Voir comment faire sur GitHub',
     empty: 'Aucune question ne correspond à moins de 10\u00a0km. Posez-la aux voisins.',
   },
   question: {

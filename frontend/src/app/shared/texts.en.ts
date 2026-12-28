@@ -111,7 +111,9 @@ export const ENGLISH: typeof FRENCH = {
     notSure: 'No exact match',
     closest: 'Here are the closest in meaning, within 10\u00a0km. You can also ask your own.',
     wordsOnly:
-      'The search by meaning is off. These questions contain your words, in their language.',
+      'The search by meaning (AI) is not active here: its model needs about 1\u00a0GB of memory, too much for free hosting. So this page searches the words.',
+    tryMeaning: 'To try it, start the app from GitHub:',
+    howTo: 'See how on GitHub',
     empty: 'No question matches within 10\u00a0km. Ask it to the neighbours.',
   },
   question: {
