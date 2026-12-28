@@ -1,3 +1,119 @@
+// Houma's identity: enamel blue plates, asphalt grey, and the red of the small taxis of Casablanca.
+// The red has two uses only: the position of the user and the likes.
+$enamel: #17479e;
+$enamel-edge: #0e3275;
+$taxi: #c8102e;
+$asphalt: #24282c;
+
+@use 'bootstrap/scss/bootstrap' with (
+  $primary: $enamel,
+  $secondary: #5a6168,
+  $danger: $taxi,
+  $dark: $asphalt,
+  $body-color: $asphalt,
+  $body-secondary-color: #5a6168,
+  $border-color: #d3d7db,
+  $font-family-sans-serif: (
+    'IBM Plex Sans Arabic',
+    system-ui,
+    sans-serif,
+  ),
+  $headings-font-family: (
+    'Reem Kufi Variable',
+    sans-serif,
+  ),
+  $headings-font-weight: 600,
+  $h1-font-size: 1.75rem,
+  $h2-font-size: 1.375rem,
+  $border-radius: 3px,
+  $border-radius-sm: 2px,
+  $border-radius-lg: 3px,
+  // 24 px of text, 9 px above and below, 1 px of border: 44 px, comfortable for a finger.
+  $btn-padding-y: 0.5625rem,
+  $input-padding-y: 0.5625rem,
+  $btn-font-weight: 600,
+  $btn-hover-bg-shade-amount: 25%,
+  $focus-ring-color: $asphalt,
+  $focus-ring-width: 0.1875rem,
+  $input-border-color: #868e96,
+  $input-focus-border-color: $asphalt,
+  $input-focus-box-shadow: 0 0 0 0.125rem $asphalt,
+  $form-check-input-border: 1px solid #868e96,
+  $form-label-font-weight: 600
+);
+
 :root {
+  --enamel-edge: #{$enamel-edge};
+  // One tick every 9 px, and the line of the ruler in the middle.
+  --ruler:
+    linear-gradient(#{$asphalt} 0 0) 4px 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(#9aa1a8 0 1px, transparent 1px 9px);
+  --title-font: 'Reem Kufi Variable', sans-serif;
+  --header-height: 60px;
   color-scheme: light;
+}
+
+@media (min-width: 992px) {
+  :root {
+    --header-height: 72px;
+  }
+}
+
+h1,
+h2,
+.title-font {
+  font-family: var(--title-font);
+  // Reem Kufi puts the words very close to each other.
+  word-spacing: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bs-body-color);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.btn-link {
+  --bs-btn-padding-x: 0;
+  text-underline-offset: 4px;
+}
+
+// The house number of a question: the same sign on the ruler and on the map.
+.house-number {
+  position: relative;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--enamel-edge);
+  border-radius: 3px;
+  background: var(--bs-primary);
+  color: #fff;
+  font: 600 15px/1 var(--title-font);
+
+  &::before {
+    position: absolute;
+    border: 1px solid #fff;
+    border-radius: 1px;
+    content: '';
+    inset: 2px;
+  }
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }
