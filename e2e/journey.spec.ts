@@ -1,0 +1,79 @@
+import { expect, test } from '@playwright/test';
+
+// The journey of Amine: he arrives, reads, asks, gets an answer and keeps a question.
+test('a newcomer asks a question, a neighbour answers, and the question becomes a favorite', async ({
+  page,
+}) => {
+  const run = Date.now();
+  const title = `Où trouver un plombier ce soir ? (${run})`;
+  const answer = 'Demande au gardien, il en connaît un.';
+  const header = page.getByRole('navigation', { name: 'Navigation principale' });
+
+  // The images of the map belong to OpenStreetMap. An automatic test must not use their servers.
+  await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
+
+  await test.step('read the nearby questions, the closest first', async () => {
+    await page.goto('/');
+    const distances = page.locator('app-distance-ruler .distance strong');
+    await expect(distances).toHaveCount(20);
+    const metres = (await distances.allTextContents()).map(toMetres);
+    expect(metres).toEqual([...metres].sort((a, b) => a - b));
+  });
+
+  await test.step('choose a district', async () => {
+    await page.getByRole('link', { name: 'Choisir mon lieu' }).click();
+    await page.getByRole('button', { name: 'Gauthier' }).click();
+    await expect(page.getByText('Vous êtes ici')).toBeVisible();
+  });
+
+  await test.step('write a question before having an account', async () => {
+    await page.getByRole('link', { name: 'Poser une question' }).click();
+    await page.getByLabel('Titre').fill(title);
+    await page.getByLabel('Détails').fill("L'eau coule sous l'évier.");
+    await page.getByLabel('Mon quartier').check();
+    await page.getByRole('button', { name: 'Publier ma question' }).click();
+  });
+
+  await test.step('sign up, and find the text again', async () => {
+    await page.getByRole('link', { name: 'Créer un compte' }).click();
+    await page.getByLabel('Email').fill(`newcomer-${run}@houma.example`);
+    await page.getByLabel('Mot de passe').fill('a long password');
+    await page.getByRole('button', { name: 'Créer mon compte' }).click();
+    await expect(page.getByLabel('Titre')).toHaveValue(title);
+    await page.getByRole('button', { name: 'Publier ma question' }).click();
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    await expect(page.getByText('Portée : Mon quartier, 3 km autour du lieu.')).toBeVisible();
+  });
+
+  await test.step('a neighbour signs in, answers and likes', async () => {
+    await header.getByRole('button', { name: 'Se déconnecter' }).click();
+    await header.getByRole('link', { name: 'Se connecter' }).click();
+    await page.getByLabel('Email').fill('salma@houma.example');
+    await page.getByLabel('Mot de passe').fill('houma-demo');
+    await page.getByRole('button', { name: 'Se connecter' }).click();
+
+    await page.getByRole('link', { name: title }).click();
+    await page.getByLabel('Votre réponse').fill(answer);
+    await page.getByRole('button', { name: 'Publier ma réponse' }).click();
+    await expect(page.locator('app-answer-item')).toContainText([answer]);
+    await page.getByRole('button', { name: 'Ajouter aux favoris (0)' }).click();
+    await expect(page.getByRole('button', { name: 'Retirer des favoris (1)' })).toBeVisible();
+  });
+
+  await test.step('remove the favorite, change her mind, and remove it again', async () => {
+    const favorite = page.getByRole('listitem').filter({ hasText: title });
+    await header.getByRole('link', { name: 'Mes favoris' }).click();
+    await favorite.getByRole('button', { name: 'Retirer des favoris' }).click();
+    await expect(favorite).toBeHidden();
+    await page.getByRole('button', { name: 'Annuler' }).click();
+    await expect(favorite).toBeVisible();
+    await favorite.getByRole('button', { name: 'Retirer des favoris' }).click();
+    await expect(favorite).toBeHidden();
+  });
+});
+
+/** "310 m" gives 310, and "1,6 km" gives 1600. */
+function toMetres(text: string): number {
+  const value = Number.parseFloat(text.replace(',', '.'));
+  return text.includes('km') ? value * 1_000 : value;
+}
