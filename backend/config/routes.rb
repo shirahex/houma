@@ -10,6 +10,7 @@ Rails.application.routes.draw do
       end
       resources :questions, only: [ :index, :show, :create ] do
         get :similar, on: :collection, to: "similar_questions#index"
+        get :search, on: :collection, to: "searches#show"
         resources :answers, only: [ :index, :create ]
         resource :favorite, only: [ :update, :destroy ]
       end

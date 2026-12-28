@@ -20,11 +20,8 @@ class SimilarQuestions
 
   private
 
-  # $nearSphere returns the closest first, so the limit keeps the closest ones.
   def candidates
-    Question.collection
-            .find(location: { "$nearSphere" => { "$geometry" => @center.to_geojson, "$maxDistance" => RADIUS_M } })
-            .projection(title: 1).limit(MAX_CANDIDATES)
+    Question.closest_to(@center, within_m: RADIUS_M, limit: MAX_CANDIDATES, fields: %w[title])
             .map { |row| { id: row["_id"].to_s, text: row["title"] } }
   end
 end

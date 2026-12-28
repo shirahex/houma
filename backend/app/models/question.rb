@@ -36,6 +36,12 @@ class Question
     ids.filter_map { |id| by_id[id] }
   end
 
+  # A few fields of the closest questions. $nearSphere sorts them, so the limit keeps the closest.
+  def self.closest_to(center, within_m:, limit:, fields:)
+    collection.find(location: { "$nearSphere" => { "$geometry" => center.to_geojson, "$maxDistance" => within_m } })
+              .projection(fields.index_with(1)).limit(limit)
+  end
+
   def measure_from(position)
     self.distance_m = position&.distance_to(location)
   end

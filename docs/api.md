@@ -100,6 +100,16 @@ The answer adds these fields:
 
 `GET /me/questions?lat=&lng=&page=` needs an account. It answers 200 with one page of the questions I asked, the newest first, in the same shape as `GET /questions`. `lat` and `lng` are optional.
 
+### Search
+
+`GET /questions/search?text=&lat=&lng=` answers 200 with at most 10 questions within 10 km, the best first. The service compares the meaning of the text with the title and the content of the 100 closest questions, in any language.
+
+```json
+{ "questions": [], "by_meaning": true }
+```
+
+`by_meaning` is `false` when the optional service of the `ai/` folder is off. The API then searches the words: at least half of them must be in the question. More than 30 searches in a minute give 429.
+
 ### Similar questions
 
 `GET /questions/similar?title=&lat=&lng=` answers 200 with `{ "questions": [] }`: at most three questions within 10 km that mean the same thing as the title, the closest meaning first. It needs the optional service of the `ai/` folder. When this service is off or slow, the list is empty.
