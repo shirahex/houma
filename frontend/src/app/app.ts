@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NoticeBar } from './shared/notice-bar';
+import { SiteFooter } from './shared/site-footer';
 import { SiteHeader } from './shared/site-header';
 import { TEXTS } from './shared/texts';
 
 @Component({
   selector: 'app-root',
-  imports: [NoticeBar, RouterOutlet, SiteHeader],
+  imports: [NoticeBar, RouterOutlet, SiteFooter, SiteHeader],
   template: `
     <button
       type="button"
@@ -17,6 +18,7 @@ import { TEXTS } from './shared/texts';
     </button>
     <app-site-header />
     <main #content tabindex="-1"><router-outlet /></main>
+    <app-site-footer />
     <app-notice-bar />
   `,
 })

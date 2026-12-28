@@ -1,0 +1,58 @@
+.intro {
+  max-width: 28em;
+  margin-bottom: 0;
+  font-size: 18px;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+p {
+  max-width: 38em;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+details {
+  border-bottom: 1px solid var(--bs-border-color);
+
+  p {
+    padding-right: 40px;
+  }
+}
+
+summary {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  // A plus, and a minus when the answer is open.
+  &::after {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    background:
+      linear-gradient(var(--bs-primary) 0 0) center / 100% 3px no-repeat,
+      linear-gradient(var(--bs-primary) 0 0) center / 3px 100% no-repeat;
+    content: '';
+    transition: transform 0.2s;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+}
+
+[open] summary::after {
+  background: linear-gradient(var(--bs-primary) 0 0) center / 100% 3px no-repeat;
+  transform: rotate(180deg);
+}

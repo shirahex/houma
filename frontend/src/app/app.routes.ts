@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { signedInGuard } from './core/sign-in-redirect';
+import { INFO_PAGES } from './shared/info-pages';
 import { TEXTS } from './shared/texts';
 
 export const routes: Routes = [
@@ -53,6 +54,12 @@ export const routes: Routes = [
     title: TEXTS.titles.signUp,
     loadComponent: () => import('./features/auth/sign-up-page').then((file) => file.SignUpPage),
   },
+  ...INFO_PAGES.map((page) => ({
+    path: page.path,
+    title: page.title,
+    data: { page },
+    loadComponent: () => import('./features/info/info-page').then((file) => file.InfoPage),
+  })),
   {
     path: '**',
     title: TEXTS.titles.notFound,

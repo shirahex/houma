@@ -156,11 +156,19 @@ export const TEXTS = {
     signUp: 'Créer mon compte',
     noAccount: 'Pas encore de compte\u00a0?',
     hasAccount: 'Déjà un compte\u00a0?',
+    rules: 'En créant un compte, vous acceptez les',
+    terms: "conditions d'utilisation",
+    privacyBefore: 'Vos données\u00a0:',
+    privacy: 'confidentialité',
     keepsYourWork: 'Vous reviendrez ensuite là où vous étiez.',
   },
   notFound: {
     text: "Cette page n'existe pas.",
     back: 'Voir les questions',
+  },
+  footer: {
+    label: 'Informations',
+    note: "Projet de démonstration. Les questions d'exemple sont inventées, les lieux existent.",
   },
   common: {
     unnamed: 'Voisin',

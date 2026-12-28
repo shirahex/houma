@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Notices } from '../core/notices';
 import { Session } from '../core/session';
+import { INFO_PAGES } from '../shared/info-pages';
 import { TEXTS } from '../shared/texts';
 import { FakeMap } from '../testing/fake-map';
 import { AMINE, buildQuestion, refuse } from '../testing/fixtures';
@@ -130,6 +131,15 @@ describe('Pages', () => {
       expect(TestBed.inject(Router).url).toBe('/autour');
       const { request } = server.expectOne((sent) => sent.url === '/api/v1/questions');
       expect(request.params.get('lat')).toBe('33.99831');
+    });
+  });
+
+  describe('Information', () => {
+    it.each(INFO_PAGES)('opens $path', async ({ path, title, sections }) => {
+      await harness.navigateByUrl(`/${path}`);
+
+      expect(page().querySelector('h1')!.textContent).toBe(title);
+      expect(page().querySelectorAll('h2')).toHaveLength(sections.length);
     });
   });
 

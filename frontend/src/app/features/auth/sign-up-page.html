@@ -52,6 +52,10 @@
       <app-field-error id="display-name-error" [control]="form.controls.display_name" />
     </div>
 
+    <p class="form-text mb-0">
+      {{ texts.auth.rules }} <a routerLink="/conditions">{{ texts.auth.terms }}</a>.
+      {{ texts.auth.privacyBefore }} <a routerLink="/confidentialite">{{ texts.auth.privacy }}</a>.
+    </p>
     <p class="text-danger mb-0" role="alert">{{ error() }}</p>
     <button class="btn btn-primary" [disabled]="sending()">{{ texts.auth.signUp }}</button>
   </form>
