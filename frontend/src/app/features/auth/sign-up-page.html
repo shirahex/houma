@@ -1,0 +1,58 @@
+<div class="page">
+  <h1>{{ texts.titles.signUp }}</h1>
+  @if (returnUrl !== '/') {
+    <p>{{ texts.auth.keepsYourWork }}</p>
+  }
+
+  <form class="d-grid gap-3 mt-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label class="form-label" for="email">{{ texts.auth.email }}</label>
+      <input
+        id="email"
+        class="form-control"
+        type="email"
+        autocomplete="email"
+        aria-describedby="email-error"
+        formControlName="email"
+      />
+      <app-field-error id="email-error" [control]="form.controls.email" />
+    </div>
+
+    <div>
+      <label class="form-label" for="password">{{ texts.auth.password }}</label>
+      <input
+        id="password"
+        class="form-control"
+        type="password"
+        autocomplete="new-password"
+        aria-describedby="password-hint password-error"
+        formControlName="password"
+      />
+      <p id="password-hint" class="form-text mb-0">{{ texts.auth.passwordHint }}</p>
+      <app-field-error id="password-error" [control]="form.controls.password" />
+    </div>
+
+    <div>
+      <label class="form-label" for="display-name">{{ texts.auth.displayName }}</label>
+      <input
+        id="display-name"
+        class="form-control"
+        type="text"
+        autocomplete="nickname"
+        dir="auto"
+        aria-describedby="display-name-hint display-name-error"
+        formControlName="display_name"
+      />
+      <p id="display-name-hint" class="form-text mb-0">{{ texts.auth.displayNameHint }}</p>
+      <app-field-error id="display-name-error" [control]="form.controls.display_name" />
+    </div>
+
+    <p class="text-danger mb-0" role="alert">{{ error() }}</p>
+    <button class="btn btn-primary" [disabled]="sending()">{{ texts.auth.signUp }}</button>
+  </form>
+
+  <p class="mt-4">
+    {{ texts.auth.hasAccount }}
+    <a routerLink="/connexion" queryParamsHandling="preserve">{{ texts.titles.signIn }}</a>
+  </p>
+</div>

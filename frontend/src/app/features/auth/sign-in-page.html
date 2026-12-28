@@ -1,0 +1,42 @@
+<div class="page">
+  <h1>{{ texts.titles.signIn }}</h1>
+  @if (returnUrl !== '/') {
+    <p>{{ texts.auth.keepsYourWork }}</p>
+  }
+
+  <form class="d-grid gap-3 mt-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label class="form-label" for="email">{{ texts.auth.email }}</label>
+      <input
+        id="email"
+        class="form-control"
+        type="email"
+        autocomplete="email"
+        aria-describedby="email-error"
+        formControlName="email"
+      />
+      <app-field-error id="email-error" [control]="form.controls.email" />
+    </div>
+
+    <div>
+      <label class="form-label" for="password">{{ texts.auth.password }}</label>
+      <input
+        id="password"
+        class="form-control"
+        type="password"
+        autocomplete="current-password"
+        aria-describedby="password-error"
+        formControlName="password"
+      />
+      <app-field-error id="password-error" [control]="form.controls.password" />
+    </div>
+
+    <p class="text-danger mb-0" role="alert">{{ error() }}</p>
+    <button class="btn btn-primary" [disabled]="sending()">{{ texts.auth.signIn }}</button>
+  </form>
+
+  <p class="mt-4">
+    {{ texts.auth.noAccount }}
+    <a routerLink="/inscription" queryParamsHandling="preserve">{{ texts.titles.signUp }}</a>
+  </p>
+</div>
