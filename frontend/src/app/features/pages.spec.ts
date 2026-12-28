@@ -44,6 +44,95 @@ describe('Pages', () => {
     await harness.fixture.whenStable();
   }
 
+  describe('Home', () => {
+    async function open(questions = [buildQuestion()]): Promise<void> {
+      await harness.navigateByUrl('/');
+      answer('/questions', { questions, next_page: false });
+      await harness.fixture.whenStable();
+    }
+
+    const houses = () => [...page().querySelectorAll<HTMLElement>('app-street li button')];
+    const caption = () => page().querySelector('app-street .caption')!.textContent;
+
+    it('puts the nearest questions in the houses, and shows the one the person chooses', async () => {
+      await open([
+        buildQuestion({ id: 'a', title: 'Near', distance_m: 310 }),
+        buildQuestion({ id: 'b', title: 'Far', distance_m: 900 }),
+      ]);
+      expect(houses().map((house) => house.querySelector('.curb')!.textContent)).toEqual([
+        expect.stringContaining('310\u00a0m'),
+        expect.stringContaining('900\u00a0m'),
+      ]);
+      expect(caption()).toContain('Near');
+
+      houses()[1].click();
+      await harness.fixture.whenStable();
+
+      expect(caption()).toContain('Far');
+      expect(page().querySelector('app-street .caption a')!.getAttribute('href')).toBe(
+        '/questions/b',
+      );
+    });
+
+    it('writes real answers in the windows, for the question with the most answers', async () => {
+      await open([
+        buildQuestion({ id: 'a', answers_count: 1 }),
+        buildQuestion({ id: 'b', answers_count: 2 }),
+      ]);
+      answer('/questions/b/answers', {
+        answers: [
+          {
+            id: 'a1',
+            content: 'Oui, au coin de la rue.',
+            distance_m: 200,
+            author: AMINE,
+            created_at: '2026-12-27T10:00:00Z',
+          },
+        ],
+        next_page: false,
+      });
+      await harness.fixture.whenStable();
+
+      expect(page().querySelector('app-neighbours .window')!.textContent).toContain(
+        'Oui, au coin de la rue.',
+      );
+    });
+
+    it('keeps the street when the server does not answer', async () => {
+      await harness.navigateByUrl('/');
+      refuse(server, '/questions', 503, 'service_unavailable');
+      await harness.fixture.whenStable();
+
+      expect(page().querySelectorAll('app-house')).toHaveLength(5);
+      expect(caption()).toContain(TEXTS.errors['service_unavailable']);
+    });
+
+    it('shows who can answer when the red dot moves', async () => {
+      await open();
+      const ruler = page().querySelector<HTMLInputElement>('app-reach-ruler input')!;
+      const allowed = () =>
+        [...page().querySelectorAll('app-reach-ruler li')].map((reach) =>
+          reach.textContent!.includes(TEXTS.home.canAnswer),
+        );
+      expect(allowed()).toEqual([false, true, true]);
+
+      ruler.value = '4';
+      ruler.dispatchEvent(new Event('input'));
+      await harness.fixture.whenStable();
+
+      expect(allowed()).toEqual([false, false, true]);
+    });
+
+    it('starts in the district the person chooses', async () => {
+      await open();
+      await click('Agdal');
+
+      expect(TestBed.inject(Router).url).toBe('/autour');
+      const { request } = server.expectOne((sent) => sent.url === '/api/v1/questions');
+      expect(request.params.get('lat')).toBe('33.99831');
+    });
+  });
+
   describe('My questions', () => {
     it('asks a visitor to sign in first', async () => {
       await harness.navigateByUrl('/mes-questions');

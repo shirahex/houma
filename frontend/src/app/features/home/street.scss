@@ -1,0 +1,192 @@
+:host {
+  // One unit of the drawings. The street is 1390 units long and at least as wide as the screen.
+  --unit: max(0.54px, 100vw / 1390);
+
+  display: block;
+}
+
+.houses {
+  // Also holds the hidden titles, which would make the page wider.
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  // Room for the sign above the last window, which must not be cut by the scroll.
+  padding-top: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+li {
+  width: calc(var(--width) * var(--unit));
+  flex: none;
+  animation: rise 0.7s calc(var(--order) * 0.09s) cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  scroll-snap-align: start;
+}
+
+button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+
+  app-house {
+    transition: transform 0.2s;
+    transform-origin: bottom;
+  }
+
+  &:hover app-house,
+  &[aria-pressed='true'] app-house {
+    transform: scaleY(1.035);
+  }
+
+  // The houses would cover an outline. Dark and white, this frame is visible on the walls and the sky.
+  &:focus-visible {
+    outline: none;
+
+    &::after {
+      position: absolute;
+      border: 4px solid var(--bs-body-color);
+      box-shadow: inset 0 0 0 3px #fff;
+      content: '';
+      inset: 0;
+    }
+  }
+}
+
+// The pavement carries the ruler of the app: one tick every 9 px.
+.curb {
+  position: relative;
+  display: flex;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8px;
+  background:
+    repeating-linear-gradient(90deg, #7b848d 0 1px, transparent 1px 9px) 0 0 / 100% 9px no-repeat,
+    #dfe3e7;
+  color: var(--bs-body-color);
+  font-size: 18px;
+  font-weight: 600;
+  gap: 8px;
+
+  button[aria-pressed='true'] & {
+    background-color: var(--lamp);
+  }
+}
+
+.road {
+  overflow: hidden;
+  background: var(--bs-body-color);
+  color: #fff;
+}
+
+.lane {
+  display: grid;
+  max-width: 1400px;
+  padding: 18px 16px 24px;
+  margin: 0 auto;
+  gap: 18px;
+}
+
+.arrival {
+  display: flex;
+  align-items: center;
+  animation: drive-in 1.5s 0.3s cubic-bezier(0.15, 0.75, 0.25, 1) backwards;
+  gap: 16px;
+
+  app-taxi {
+    width: 132px;
+    flex: none;
+  }
+}
+
+.here {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.caption {
+  // Keeps the page still when a short title replaces a long one.
+  min-height: 132px;
+
+  strong {
+    margin-right: 8px;
+    font-size: 24px;
+  }
+
+  a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: #fff;
+    font-weight: 600;
+    text-underline-offset: 4px;
+  }
+}
+
+.shown {
+  animation: arrive 0.35s backwards;
+}
+
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  font-size: 18px;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.soft {
+  color: #c3c9cf;
+}
+
+@media (min-width: 992px) {
+  .houses {
+    overflow: visible;
+  }
+
+  .lane {
+    align-items: center;
+    padding: 18px 28px 20px;
+    gap: 56px;
+    grid-template-columns: auto 1fr;
+  }
+
+  .arrival app-taxi {
+    width: 190px;
+  }
+
+  .caption {
+    min-height: 118px;
+  }
+
+  .title {
+    font-size: 20px;
+    -webkit-line-clamp: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+
+@keyframes drive-in {
+  from {
+    transform: translateX(-110vw);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

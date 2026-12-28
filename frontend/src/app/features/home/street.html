@@ -1,0 +1,56 @@
+<ul class="houses list-unstyled mb-0" [attr.aria-label]="texts.home.street">
+  @for (house of houses(); track house.kind) {
+    <li [style.--width]="house.width" [style.--order]="$index">
+      @if (house.question; as question) {
+        <button
+          type="button"
+          [attr.aria-pressed]="question === selected()"
+          (click)="selected.set(question)"
+        >
+          <app-house lit [kind]="house.kind" />
+          <span class="curb title-font">
+            <span class="house-number" aria-hidden="true">{{ $index + 1 }}</span>
+            {{ question.distance_m ?? 0 | distance }}
+          </span>
+          <span class="visually-hidden" dir="auto">{{ question.title }}</span>
+        </button>
+      } @else {
+        <app-house [kind]="house.kind" />
+        <span class="curb"></span>
+      }
+    </li>
+  }
+</ul>
+
+<div class="road">
+  <div class="lane">
+    <div class="arrival">
+      <app-taxi />
+      <div>
+        <p class="here title-font">
+          {{ placeIsChosen() ? texts.place.here : texts.place.example }}
+        </p>
+        <app-street-plate [name]="place().name" />
+      </div>
+    </div>
+
+    <div class="caption" aria-live="polite">
+      @if (selected(); as question) {
+        <!-- The animation starts again for each question. -->
+        @for (shown of [question]; track shown.id) {
+          <div class="shown">
+            <p class="mb-1">
+              <strong class="title-font">{{ shown.distance_m ?? 0 | distance }}</strong>
+              <span class="soft">{{ shown.distance_m ?? 0 | walkingTime }}</span>
+            </p>
+            <p class="title" dir="auto">{{ shown.title }}</p>
+            <a [routerLink]="['/questions', shown.id]">{{ texts.home.read }}</a>
+            <span class="soft ms-3">{{ answersText(shown) }}</span>
+          </div>
+        }
+      } @else {
+        <p class="mb-0">{{ message() }}</p>
+      }
+    </div>
+  </div>
+</div>

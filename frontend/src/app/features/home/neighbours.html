@@ -1,0 +1,32 @@
+@if (answers().length > 0) {
+  <section class="split" aria-labelledby="neighbours-title">
+    <div class="question">
+      <h2 id="neighbours-title">{{ texts.home.neighbours(author()) }}</h2>
+      <blockquote>
+        <p class="title" dir="auto">{{ question().title }}</p>
+        <p dir="auto">{{ question().content }}</p>
+      </blockquote>
+      <a class="btn btn-outline-primary" [routerLink]="['/questions', question().id]">{{
+        texts.home.readConversation
+      }}</a>
+    </div>
+
+    <div class="facade">
+      <app-street-plate [name]="question().place_name" />
+      <ul class="list-unstyled mb-0">
+        @for (answer of answers(); track answer.id) {
+          <li [style.--order]="$index">
+            <div class="window">
+              <p class="mb-0" dir="auto">{{ answer.content }}</p>
+            </div>
+            <p class="sill">
+              <bdi class="fw-semibold">{{
+                answer.author.display_name ?? texts.common.unnamed
+              }}</bdi>, {{ fromAbout(answer.distance_m) }}
+            </p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}

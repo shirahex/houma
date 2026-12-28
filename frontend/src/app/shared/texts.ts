@@ -24,6 +24,26 @@ export const TEXTS = {
     place: 'Choisir un lieu',
     notFound: 'Page introuvable',
   },
+  home: {
+    title: 'Demandez au\u00a0quartier.',
+    intro:
+      'Votre question reste accrochée à un lieu. Seules les personnes proches de ce lieu peuvent y répondre.',
+    see: 'Voir les questions',
+    street: 'Les questions les plus proches',
+    read: 'Lire la question',
+    noQuestion: 'Aucune question à moins de 10\u00a0km. Posez la première.',
+    neighbours: (author: string) => `${author} demande, les voisins répondent`,
+    readConversation: 'Lire la conversation',
+    reach: 'Qui peut répondre\u00a0?',
+    reachIntro:
+      "La personne qui pose une question choisit jusqu'où elle porte. Déplacez le point rouge pour vous éloigner de la question.",
+    yourDistance: 'Votre distance à la question',
+    youAreAt: 'Vous êtes à',
+    canAnswer: 'Vous pouvez répondre.',
+    cannotAnswer: 'Vous êtes trop loin.',
+    start: 'Où êtes-vous\u00a0?',
+    meaning: (name: string) => `${name}, « le quartier » en darija.`,
+  },
   place: {
     here: 'Vous êtes ici',
     example: 'Lieu affiché',

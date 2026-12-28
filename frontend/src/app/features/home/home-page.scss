@@ -1,0 +1,113 @@
+.sky {
+  display: flex;
+  min-height: calc(100svh - var(--header-height));
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bs-primary);
+  color: #fff;
+}
+
+.words {
+  padding: 32px 16px 12px;
+  animation: settle 0.7s backwards;
+}
+
+h1 {
+  max-width: 9ch;
+  margin-bottom: 14px;
+  font-size: clamp(3rem, 14vw, 4rem);
+  line-height: 1.02;
+}
+
+.intro {
+  max-width: 30rem;
+  margin-bottom: 22px;
+  font-size: 18px;
+}
+
+.part {
+  display: block;
+  max-width: 1120px;
+  padding: 56px 16px;
+  margin: 0 auto;
+}
+
+app-neighbours:empty {
+  display: none;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+.lead-text {
+  max-width: 38rem;
+  margin-bottom: 24px;
+}
+
+.wall {
+  background: var(--wall);
+}
+
+footer {
+  overflow: hidden;
+  background: var(--bs-primary);
+  color: #fff;
+
+  .part {
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(110px, 24vw, 300px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: right;
+}
+
+@media (min-width: 992px) {
+  .sky {
+    position: relative;
+    display: block;
+    min-height: 0;
+    // The sky above the tower: enough for the words, and more when the screen is high.
+    padding-top: max(370px - 16vw, 100svh - var(--header-height) - 35vw - 210px);
+  }
+
+  .words {
+    position: absolute;
+    // Above the empty sky of the street, which would catch the clicks on the buttons.
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 52vw;
+    padding: 5vh 28px 0 48px;
+  }
+
+  h1 {
+    max-width: none;
+    font-size: clamp(3.5rem, 5.4vw, 6rem);
+  }
+
+  .intro {
+    font-size: 20px;
+  }
+
+  .part {
+    padding: 72px 28px;
+  }
+
+  h2 {
+    font-size: 40px;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

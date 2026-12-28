@@ -1,0 +1,41 @@
+<div class="drawing" aria-hidden="true">
+  @for (reach of reaches(); track reach.km) {
+    <span class="circle" [class.open]="reach.open" [style.--radius]="reach.position"></span>
+  }
+  <span class="house-number">?</span>
+</div>
+
+<input
+  type="range"
+  min="0"
+  step="0.1"
+  [max]="maxKm"
+  [value]="km()"
+  [attr.aria-label]="texts.home.yourDistance"
+  [attr.aria-valuetext]="distance()"
+  (input)="move($event)"
+/>
+<div class="marks title-font" aria-hidden="true">
+  @for (reach of reaches(); track reach.km) {
+    <span [style.left]="reach.position">{{ reach.km }}&nbsp;km</span>
+  }
+</div>
+
+<p class="you mb-0" aria-hidden="true">
+  {{ texts.home.youAreAt }} <strong class="title-font">{{ distance() }}</strong>
+  <span class="text-secondary">{{ walkingTime() }}</span>
+</p>
+
+<ul class="list-unstyled mb-0" aria-live="polite">
+  @for (reach of reaches(); track reach.km) {
+    <li>
+      <app-lit-window name="?" [dark]="!reach.open" />
+      <div>
+        <strong>{{ reach.name }}</strong>, {{ reach.km }}&nbsp;km
+        <div [class.text-secondary]="!reach.open">
+          {{ reach.open ? texts.home.canAnswer : texts.home.cannotAnswer }}
+        </div>
+      </div>
+    </li>
+  }
+</ul>

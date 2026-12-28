@@ -6,7 +6,7 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'autour',
+    loadComponent: () => import('./features/home/home-page').then((file) => file.HomePage),
   },
   {
     path: 'autour',

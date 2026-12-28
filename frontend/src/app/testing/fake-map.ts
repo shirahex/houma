@@ -42,3 +42,16 @@ class VisibleAtOnce implements ResizeObserver {
 }
 
 globalThis.ResizeObserver = VisibleAtOnce;
+
+class SeenAtOnce {
+  constructor(private readonly callback: IntersectionObserverCallback) {}
+
+  observe(target: Element): void {
+    const entry = { target, isIntersecting: true } as IntersectionObserverEntry;
+    this.callback([entry], this as unknown as IntersectionObserver);
+  }
+
+  disconnect = () => undefined;
+}
+
+globalThis.IntersectionObserver = SeenAtOnce as unknown as typeof IntersectionObserver;

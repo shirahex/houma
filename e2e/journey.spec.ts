@@ -21,8 +21,16 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
   // The images of the map belong to OpenStreetMap. An automatic test must not use their servers.
   await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
 
-  await test.step('read the nearby questions, the closest first', async () => {
+  await test.step('look at the street, and choose a house', async () => {
     await page.goto('/');
+    const secondHouse = page.locator('app-street li').nth(1).getByRole('button');
+    await secondHouse.click();
+    const title = await secondHouse.locator('.visually-hidden').innerText();
+    await expect(page.locator('app-street .caption')).toContainText(title);
+    await page.getByRole('link', { name: 'Voir les questions' }).click();
+  });
+
+  await test.step('read the nearby questions, the closest first', async () => {
     const distances = page.locator('app-distance-ruler .distance strong');
     await expect(distances).toHaveCount(20);
     const metres = (await distances.allTextContents()).map(toMetres);
@@ -45,6 +53,8 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
 
   await test.step('sign up, and find the text again', async () => {
     await page.getByRole('link', { name: 'Créer un compte' }).click();
+    // The page of sign-in also has an email. The test is faster than the change of page.
+    await expect(page.getByRole('heading', { name: 'Créer un compte' })).toBeVisible();
     await page.getByLabel('Email').fill(email);
     await page.getByLabel('Mot de passe', { exact: true }).fill('a long password');
     await page.getByRole('button', { name: 'Créer mon compte' }).click();
@@ -58,6 +68,13 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
     await signOut();
     await signIn(email, 'a long password');
     await expect(header.getByRole('button', { name: 'Se déconnecter' })).toBeVisible();
+  });
+
+  await test.step('find the question again in "Mes questions"', async () => {
+    await header.getByRole('link', { name: 'Mes favoris' }).click();
+    const lists = page.getByRole('navigation', { name: 'Mes listes' });
+    await lists.getByRole('link', { name: 'Mes questions' }).click();
+    await expect(page.getByRole('link', { name: title })).toBeVisible();
   });
 
   await test.step('a neighbour signs in, answers and likes', async () => {
