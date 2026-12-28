@@ -1,0 +1,23 @@
+<ol class="list-unstyled mb-0">
+  @for (row of rows(); track row.question.id) {
+    <li>
+      @for (km of row.marks; track km) {
+        <div class="km-mark">
+          <span class="km title-font">{{ km }} km</span>
+          <span class="rail"><span class="tick"></span></span>
+          <span class="line"></span>
+        </div>
+      }
+      <div class="row-of-ruler">
+        <p class="distance">
+          <strong class="title-font">{{ row.distance | distance }}</strong>
+          <span class="text-secondary">{{ row.distance | walkingTime }}</span>
+        </p>
+        <div class="rail">
+          <span class="house-number" aria-hidden="true">{{ row.number }}</span>
+        </div>
+        <app-question-item class="item" [question]="row.question" />
+      </div>
+    </li>
+  }
+</ol>

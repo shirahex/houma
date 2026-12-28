@@ -1,0 +1,63 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-spacing: normal;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 5px 0 12px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.foot {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+app-like-button {
+  margin-left: auto;
+}
+
+// On a phone, the plate and the heart share the first line.
+.meta {
+  flex-basis: 100%;
+  order: 3;
+  font-size: 14px;
+}
+
+@media (min-width: 576px) {
+  h2 {
+    font-size: 19px;
+  }
+
+  .foot {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .meta {
+    flex: 1;
+    order: 0;
+  }
+}

@@ -1,0 +1,44 @@
+<section [attr.aria-label]="texts.feed.label">
+  <h1 class="visually-hidden">{{ texts.titles.around }}</h1>
+
+  <div class="start">
+    <p class="label title-font">{{ placeIsChosen() ? texts.place.here : texts.place.example }}</p>
+    <span class="dot" aria-hidden="true"></span>
+    <app-street-plate big [name]="place().name" />
+    <a class="btn btn-link" routerLink="/lieu">{{
+      placeIsChosen() ? texts.place.change : texts.place.choose
+    }}</a>
+    <p class="intro text-secondary">
+      @if (!placeIsChosen()) {
+        {{ texts.place.firstVisit }}
+      }
+      {{ texts.feed.intro }}
+    </p>
+  </div>
+
+  <app-distance-ruler [questions]="questions.items()" />
+
+  <div class="under-list">
+    @if (questions.error(); as error) {
+      <app-state-message
+        [text]="errorText(error)"
+        [action]="texts.common.retry"
+        (actionClick)="questions.loadMore()"
+      />
+    } @else if (questions.loading()) {
+      <app-state-message [text]="texts.feed.loading" />
+    } @else if (isEmpty()) {
+      <app-state-message
+        [text]="texts.feed.empty"
+        [action]="texts.feed.explore"
+        (actionClick)="exploreCasablanca()"
+      />
+    } @else if (questions.hasMore()) {
+      <button type="button" class="btn btn-outline-primary my-4" (click)="questions.loadMore()">
+        {{ texts.feed.more }}
+      </button>
+    }
+  </div>
+</section>
+
+<a class="ask btn btn-primary d-lg-none" routerLink="/questions/nouvelle">{{ texts.nav.ask }}</a>

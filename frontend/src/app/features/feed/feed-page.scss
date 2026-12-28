@@ -1,0 +1,115 @@
+section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 16px 100px;
+}
+
+.start {
+  display: grid;
+  align-items: center;
+  grid-template:
+    'plate dot label' auto
+    'plate link link' auto
+    'intro intro intro' auto / auto auto 1fr;
+}
+
+app-street-plate {
+  margin-right: 16px;
+  grid-area: plate;
+}
+
+.label {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  grid-area: label;
+}
+
+// The red dot: the start of the ruler, and the position on the map.
+.dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 9px;
+  grid-area: dot;
+
+  &::before {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    margin: 2px;
+    background: var(--bs-danger);
+    box-shadow: 0 0 0 2px var(--bs-danger);
+    content: '';
+  }
+}
+
+.btn-link {
+  grid-area: link;
+  justify-self: start;
+}
+
+.intro {
+  margin: 12px 0 0;
+  font-size: 15px;
+  grid-area: intro;
+}
+
+.under-list {
+  padding-left: 40px;
+}
+
+.ask {
+  position: fixed;
+  z-index: 1010;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  padding: 13px;
+  outline: 4px solid #fff;
+}
+
+@media (min-width: 992px) {
+  section {
+    padding: 26px 28px 60px;
+  }
+
+  // The same columns as the list, so the ruler starts at the red dot.
+  .start {
+    column-gap: 12px;
+    grid-template:
+      'label dot plate link' auto
+      '. dot intro intro' auto / 122px 34px auto 1fr;
+  }
+
+  app-street-plate {
+    margin-right: 0;
+  }
+
+  .label {
+    font-size: 18px;
+    text-align: right;
+  }
+
+  .dot {
+    align-self: stretch;
+    margin: 32px 0 0;
+
+    &::after {
+      width: 9px;
+      flex: 1;
+      margin-top: 4px;
+      background: var(--ruler);
+      content: '';
+    }
+  }
+
+  .btn-link {
+    margin-left: 8px;
+  }
+
+  .under-list {
+    padding-left: 180px;
+  }
+}

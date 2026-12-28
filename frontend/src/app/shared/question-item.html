@@ -1,0 +1,19 @@
+<h2 dir="auto">
+  <a class="text-reset" [routerLink]="['/questions', question().id]">{{ question().title }}</a>
+</h2>
+<p class="excerpt text-secondary" dir="auto">{{ question().content }}</p>
+
+<div class="foot d-flex align-items-center">
+  <app-street-plate [name]="question().place_name" />
+  <div class="meta">
+    <div>{{ answers() }}</div>
+    <div class="text-secondary">
+      <bdi>{{ question().author.display_name ?? texts.common.unnamed }}</bdi>,
+      {{ question().created_at | timeAgo }}
+    </div>
+    @if (question().within_reach === false) {
+      <div class="text-secondary">{{ texts.feed.tooFar }}</div>
+    }
+  </div>
+  <app-like-button [question]="question()" (likedChange)="likedChange.emit($event)" />
+</div>
