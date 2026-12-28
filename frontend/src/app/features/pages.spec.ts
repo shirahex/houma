@@ -215,6 +215,65 @@ describe('Pages', () => {
     });
   });
 
+  describe('Search', () => {
+    const url = '/recherche?texte=' + encodeURIComponent('صيدلية');
+
+    it('starts from the list, and shows the results in the order of the server', async () => {
+      await harness.navigateByUrl('/autour');
+      write('#search', '  pharmacie ');
+      page().querySelector('app-search-box form')!.dispatchEvent(new Event('submit'));
+      await harness.fixture.whenStable();
+      expect(TestBed.inject(Router).url).toBe('/recherche?texte=pharmacie');
+
+      answer('/questions/search', {
+        questions: [
+          buildQuestion({ id: 'a', title: 'Far', distance_m: 5_000 }),
+          buildQuestion({ id: 'b', title: 'Near' }),
+        ],
+        by_meaning: true,
+      });
+      await harness.fixture.whenStable();
+
+      const titles = page().querySelectorAll('app-question-item h2');
+      expect([...titles].map((title) => title.textContent?.trim())).toEqual(['Far', 'Near']);
+      expect(text()).not.toContain(TEXTS.search.wordsOnly);
+    });
+
+    it('says when only the words were searched', async () => {
+      await harness.navigateByUrl(url);
+      answer('/questions/search', { questions: [], by_meaning: false });
+      await harness.fixture.whenStable();
+
+      expect(text()).toContain(TEXTS.search.wordsOnly);
+      expect(text()).toContain(TEXTS.search.empty);
+    });
+
+    it('forgets the previous search when a new one starts', async () => {
+      await harness.navigateByUrl(url);
+      const [first] = server.match((request) => request.url === '/api/v1/questions/search');
+      await harness.navigateByUrl('/recherche?texte=plombier');
+
+      expect(first.cancelled).toBe(true);
+      expect(text()).toContain(TEXTS.search.loading);
+    });
+
+    it('tries again after an error', async () => {
+      await harness.navigateByUrl(url);
+      refuse(server, '/questions/search', 503, 'service_unavailable');
+      await harness.fixture.whenStable();
+      await click(TEXTS.common.retry);
+
+      server.expectOne((request) => request.url === '/api/v1/questions/search');
+    });
+
+    it('gives examples, and searches nothing, without words', async () => {
+      await harness.navigateByUrl('/recherche');
+
+      expect(text()).toContain('صيدلية');
+      server.expectNone((request) => request.url === '/api/v1/questions/search');
+    });
+  });
+
   describe('My questions', () => {
     it('asks a visitor to sign in first', async () => {
       await harness.navigateByUrl('/mes-questions');

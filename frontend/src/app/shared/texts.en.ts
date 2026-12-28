@@ -22,6 +22,7 @@ export const ENGLISH: typeof FRENCH = {
   titles: {
     around: 'Around me',
     question: 'Question',
+    search: 'Search a question',
     ask: 'Ask a question',
     favorites: 'My favorites',
     mine: 'My questions',
@@ -95,6 +96,21 @@ export const ENGLISH: typeof FRENCH = {
     noAnswer: 'No answer yet',
     oneAnswer: '1 answer',
     answers: (count: number) => `${count} answers`,
+  },
+  search: {
+    label: 'What are you looking for?',
+    hint: 'In French, Arabic, Darija or English: the search compares the meaning, not the words.',
+    submit: 'Search',
+    examples: 'For example',
+    loading: 'Searching.',
+    found: (count: number) =>
+      count === 1
+        ? '1 question found within 10\u00a0km'
+        : `${count} questions found within 10\u00a0km`,
+    order: 'The closest meaning is first. The next ones can be off topic.',
+    wordsOnly:
+      'The search by meaning is off. These questions contain your words, in their language.',
+    empty: 'No question matches within 10\u00a0km. Ask it to the neighbours.',
   },
   question: {
     loading: 'Loading the question.',

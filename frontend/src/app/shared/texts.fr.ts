@@ -21,6 +21,7 @@ export const FRENCH = {
   titles: {
     around: 'Autour de moi',
     question: 'Question',
+    search: 'Chercher une question',
     ask: 'Poser une question',
     favorites: 'Mes favoris',
     mine: 'Mes questions',
@@ -96,6 +97,21 @@ export const FRENCH = {
     noAnswer: 'Pas encore de réponse',
     oneAnswer: '1 réponse',
     answers: (count: number) => `${count} réponses`,
+  },
+  search: {
+    label: 'Que cherchez-vous\u00a0?',
+    hint: 'En français, en arabe, en darija ou en anglais\u00a0: la recherche compare le sens, pas les mots.',
+    submit: 'Chercher',
+    examples: 'Par exemple',
+    loading: 'Recherche en cours.',
+    found: (count: number) =>
+      count === 1
+        ? '1 question trouvée à moins de 10\u00a0km'
+        : `${count} questions trouvées à moins de 10\u00a0km`,
+    order: 'La plus proche par le sens est la première. Les suivantes peuvent être hors sujet.',
+    wordsOnly:
+      'La recherche par le sens est arrêtée. Voici les questions qui contiennent vos mots, dans leur langue.',
+    empty: 'Aucune question ne correspond à moins de 10\u00a0km. Posez-la aux voisins.',
   },
   question: {
     loading: 'Chargement de la question.',

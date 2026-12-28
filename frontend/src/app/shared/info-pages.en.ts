@@ -26,7 +26,7 @@ export const ENGLISH_PAGES: readonly InfoPageContent[] = [
         title: 'How it is made',
         paragraphs: [
           'The server uses Ruby on Rails and MongoDB, which sorts the questions by distance. The interface uses Angular and Bootstrap. The maps come from OpenStreetMap.',
-          'An optional service compares the meaning of the questions, even between two languages, to show the ones that already exist nearby.',
+          'An optional service compares the meaning of texts, even between two languages. It is used by the search, and to show the questions that already exist nearby.',
         ],
       },
     ],
@@ -108,7 +108,7 @@ export const ENGLISH_PAGES: readonly InfoPageContent[] = [
         paragraphs: [
           'Your email, your password in an encrypted form that cannot be read back, and your first name or nickname if you give one.',
           'Your questions with their place, your answers, and your favorites.',
-          'The technical log of the server keeps the pages requested and the IP addresses. Emails, passwords and positions are removed from it.',
+          'The technical log of the server keeps the pages requested and the IP addresses. Emails, passwords, positions and searches are removed from it.',
         ],
       },
       {

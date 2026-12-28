@@ -15,6 +15,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/feed/feed-page').then((file) => file.FeedPage),
   },
   {
+    path: 'recherche',
+    title: TEXTS.titles.search,
+    loadComponent: () => import('./features/search/search-page').then((file) => file.SearchPage),
+  },
+  {
     path: 'questions/nouvelle',
     title: TEXTS.titles.ask,
     loadComponent: () => import('./features/ask/ask-page').then((file) => file.AskPage),

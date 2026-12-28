@@ -9,6 +9,7 @@ import { DistancePipe, WalkingTimePipe } from '../../shared/format';
 import { cornersAround } from '../../shared/map/geometry';
 import { MapCircle, MapPin } from '../../shared/map/map-types';
 import { MapView } from '../../shared/map/map-view';
+import { SearchBox } from '../../shared/search-box';
 import { StateMessage } from '../../shared/state-message';
 import { StreetPlate } from '../../shared/street-plate';
 import { TEXTS } from '../../shared/texts';
@@ -24,6 +25,7 @@ const QUESTIONS_IN_FRAME = 8;
     DistanceRuler,
     MapView,
     RouterLink,
+    SearchBox,
     StateMessage,
     StreetPlate,
     WalkingTimePipe,

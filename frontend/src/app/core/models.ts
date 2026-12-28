@@ -66,6 +66,12 @@ export interface PasswordChange {
   password: string;
 }
 
+export interface SearchResults {
+  questions: Question[];
+  /** False when the optional service is off: the API has searched the words only. */
+  by_meaning: boolean;
+}
+
 export interface Page<T> {
   items: T[];
   hasMore: boolean;

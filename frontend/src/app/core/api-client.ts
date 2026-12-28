@@ -11,6 +11,7 @@ import {
   Page,
   PasswordChange,
   Question,
+  SearchResults,
 } from './models';
 
 const API_URL = '/api/v1';
@@ -76,6 +77,12 @@ export class ApiClient {
         params: { title, lat, lng },
       })
       .pipe(map(({ questions }) => questions));
+  }
+
+  search(text: string, { lat, lng }: Coordinates): Observable<SearchResults> {
+    return this.http.get<SearchResults>(`${API_URL}/questions/search`, {
+      params: { text, lat, lng },
+    });
   }
 
   createQuestion(question: NewQuestion): Observable<Question> {

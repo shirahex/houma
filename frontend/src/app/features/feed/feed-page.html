@@ -2,6 +2,8 @@
   <section [attr.aria-label]="texts.feed.label">
     <h1 class="visually-hidden">{{ texts.titles.around }}</h1>
 
+    <app-search-box class="search" />
+
     <div class="start">
       <p class="label title-font">{{ placeIsChosen() ? texts.place.here : texts.place.example }}</p>
       <span class="dot" aria-hidden="true"></span>

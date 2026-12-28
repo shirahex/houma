@@ -46,6 +46,13 @@ test('a newcomer asks a question, a neighbour answers, and the question becomes 
     await expect(page.getByText('Vous êtes ici')).toBeVisible();
   });
 
+  await test.step('search a question, with or without the optional AI service', async () => {
+    await page.getByRole('searchbox').fill('pharmacie');
+    await page.getByRole('button', { name: 'Chercher' }).click();
+    await expect(page.getByRole('link', { name: /^Une pharmacie ouverte/ })).toBeVisible();
+    await header.getByRole('link', { name: 'Questions' }).click();
+  });
+
   await test.step('write a question before having an account', async () => {
     await page.getByRole('link', { name: 'Poser une question' }).click();
     await page.getByLabel('Titre').fill(title);

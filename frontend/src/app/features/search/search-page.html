@@ -1,0 +1,68 @@
+<app-page-head house="shop">
+  <h1>{{ texts.titles.search }}</h1>
+  <p class="mb-0">{{ texts.search.hint }}</p>
+</app-page-head>
+
+<div class="page">
+  <app-search-box [text]="text()" />
+  <div class="around">
+    <app-street-plate [name]="place().name" />
+    <a class="btn btn-link" routerLink="/lieu" [queryParams]="{ retour: here() }">{{
+      texts.place.change
+    }}</a>
+  </div>
+
+  @if (error(); as error) {
+    <app-state-message
+      [text]="errorText(error)"
+      [action]="texts.common.retry"
+      (actionClick)="retry()"
+    />
+  } @else if (results(); as results) {
+    @if (!results.by_meaning) {
+      <p class="words-only">{{ texts.search.wordsOnly }}</p>
+    }
+    @if (results.questions.length > 0) {
+      <div role="status">
+        <h2>{{ texts.search.found(results.questions.length) }}</h2>
+        @if (results.by_meaning && results.questions.length > 1) {
+          <p class="text-secondary mb-0">{{ texts.search.order }}</p>
+        }
+      </div>
+      <ol class="list-unstyled mb-0">
+        @for (question of results.questions; track question.id) {
+          <li class="border-bottom py-3">
+            <p class="mb-1">
+              <strong class="title-font">{{ question.distance_m ?? 0 | distance }}</strong>&ngsp;
+              <span class="text-secondary">{{ question.distance_m ?? 0 | walkingTime }}</span>
+            </p>
+            <app-question-item [question]="question" />
+          </li>
+        }
+      </ol>
+    } @else {
+      <app-state-message
+        [text]="texts.search.empty"
+        [action]="texts.nav.ask"
+        (actionClick)="ask()"
+      />
+    }
+  } @else if (text()) {
+    <app-state-message loading [text]="texts.search.loading" />
+  } @else {
+    <h2>{{ texts.search.examples }}</h2>
+    <ul class="list-unstyled d-flex flex-wrap gap-2">
+      @for (example of examples; track example) {
+        <li>
+          <a
+            class="btn btn-outline-primary"
+            dir="auto"
+            routerLink="/recherche"
+            [queryParams]="{ texte: example }"
+            >{{ example }}</a
+          >
+        </li>
+      }
+    </ul>
+  }
+</div>

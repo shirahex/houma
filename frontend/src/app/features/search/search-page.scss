@@ -1,0 +1,23 @@
+.around {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 12px 0 24px;
+  gap: 16px;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+strong {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.words-only {
+  padding: 10px 14px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 3px;
+  background: var(--sand);
+}

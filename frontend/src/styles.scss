@@ -141,6 +141,13 @@ app-page-head h1 {
   }
 }
 
+// Leaves room for the house on the right.
+app-page-head:not(.wide) p {
+  @media (min-width: 992px) {
+    max-width: 500px;
+  }
+}
+
 h1,
 h2,
 h3,
