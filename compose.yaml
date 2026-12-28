@@ -17,6 +17,8 @@ services:
     build: ./backend
     environment:
       MONGODB_HOST: mongo:27017
+      # Remove this line to start with an empty app.
+      DEMO_DATA: "yes"
     volumes:
       - ./backend:/app
     depends_on:
