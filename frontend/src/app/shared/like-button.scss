@@ -1,0 +1,31 @@
+button {
+  display: flex;
+  min-width: 60px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  gap: 7px;
+
+  &:hover svg {
+    stroke: var(--bs-danger);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--bs-danger);
+
+    svg {
+      fill: var(--bs-danger);
+      stroke: var(--bs-danger);
+    }
+  }
+}
+
+svg {
+  fill: none;
+  stroke: var(--bs-body-color);
+  stroke-width: 1.8;
+}
