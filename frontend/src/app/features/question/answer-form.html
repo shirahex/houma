@@ -1,0 +1,24 @@
+@if (question().within_reach === false) {
+  <p class="mb-1">{{ texts.question.tooFar(question().reach_km) }}</p>
+  <a class="btn btn-link" routerLink="/lieu" [queryParams]="{ retour: currentUrl }">
+    {{ texts.place.change }}
+  </a>
+} @else {
+  <form novalidate [formGroup]="form" (ngSubmit)="submit()">
+    <label class="form-label" for="answer">{{ texts.question.yourAnswer }}</label>
+    <textarea
+      id="answer"
+      class="form-control"
+      rows="4"
+      dir="auto"
+      aria-describedby="answer-error"
+      formControlName="content"
+    ></textarea>
+    <app-field-error id="answer-error" [control]="form.controls.content" />
+    <p class="text-danger mb-2" role="alert">{{ error() }}</p>
+    @if (!user()) {
+      <p class="text-secondary">{{ texts.question.signInFirst }}</p>
+    }
+    <button class="btn btn-primary" [disabled]="sending()">{{ texts.question.publish }}</button>
+  </form>
+}

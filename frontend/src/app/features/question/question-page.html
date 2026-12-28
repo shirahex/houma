@@ -1,0 +1,61 @@
+<div class="page">
+  <a class="btn btn-link" routerLink="/">{{ texts.nav.back }}</a>
+
+  @if (question(); as question) {
+    <article class="mt-2">
+      @if (question.distance_m !== null) {
+        <p class="distance mb-2">
+          <strong class="title-font">{{ question.distance_m | distance }}</strong>&ngsp;
+          <span class="text-secondary">{{ question.distance_m | walkingTime }}</span>
+        </p>
+      }
+      <h1 dir="auto">{{ question.title }}</h1>
+      <p class="content" dir="auto">{{ question.content }}</p>
+
+      <div class="d-flex align-items-center gap-3">
+        <app-street-plate [name]="question.place_name" />
+        <app-like-button class="ms-auto" [question]="question" />
+      </div>
+      <p class="text-secondary mt-3 mb-0">
+        <bdi>{{ question.author.display_name ?? texts.common.unnamed }}</bdi>,
+        {{ question.created_at | timeAgo }}
+      </p>
+      <p class="text-secondary">{{ reach() }}</p>
+    </article>
+
+    <section class="mt-5" aria-labelledby="answers-title">
+      <h2 id="answers-title">{{ texts.question.answers }}</h2>
+      <ul class="list-unstyled mb-0">
+        @for (answer of answers.items(); track answer.id) {
+          <li><app-answer-item [answer]="answer" /></li>
+        }
+      </ul>
+
+      @if (answers.error(); as error) {
+        <app-state-message
+          [text]="errorText(error)"
+          [action]="texts.common.retry"
+          (actionClick)="answers.loadMore()"
+        />
+      } @else if (answers.loading()) {
+        <app-state-message [text]="texts.question.loadingAnswers" />
+      } @else if (answers.items().length === 0) {
+        <p class="py-3 mb-0">{{ texts.question.noAnswer }}</p>
+      } @else if (answers.hasMore()) {
+        <button type="button" class="btn btn-outline-primary my-3" (click)="answers.loadMore()">
+          {{ texts.question.moreAnswers }}
+        </button>
+      }
+    </section>
+
+    <app-answer-form class="d-block mt-4" [question]="question" (answered)="addAnswer($event)" />
+  } @else if (error(); as error) {
+    <app-state-message
+      [text]="errorText(error)"
+      [action]="error.code === 'not_found' ? undefined : texts.common.retry"
+      (actionClick)="load()"
+    />
+  } @else {
+    <app-state-message [text]="texts.question.loading" />
+  }
+</div>

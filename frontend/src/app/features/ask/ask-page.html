@@ -1,0 +1,90 @@
+<div class="page">
+  <h1>{{ texts.titles.ask }}</h1>
+
+  <form class="d-grid gap-4 mt-4" novalidate [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label class="form-label" for="title">{{ texts.ask.title }}</label>
+      <input
+        id="title"
+        class="form-control"
+        type="text"
+        dir="auto"
+        aria-describedby="title-hint title-error"
+        formControlName="title"
+      />
+      <p id="title-hint" class="form-text mb-0">{{ texts.ask.titleHint }}</p>
+      <app-field-error id="title-error" [control]="form.controls.title" />
+    </div>
+
+    <div>
+      <label class="form-label" for="content">{{ texts.ask.content }}</label>
+      <textarea
+        id="content"
+        class="form-control"
+        rows="5"
+        dir="auto"
+        aria-describedby="content-error"
+        formControlName="content"
+      ></textarea>
+      <app-field-error id="content-error" [control]="form.controls.content" />
+    </div>
+
+    <div>
+      <label class="form-label" for="place-name">{{ texts.ask.placeName }}</label>
+      <input
+        id="place-name"
+        class="form-control"
+        type="text"
+        dir="auto"
+        aria-describedby="place-name-hint place-name-error"
+        formControlName="place_name"
+      />
+      <p id="place-name-hint" class="form-text mb-0">{{ texts.ask.placeNameHint }}</p>
+      <app-field-error id="place-name-error" [control]="form.controls.place_name" />
+
+      <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+        @if (form.controls.place_name.value; as name) {
+          <app-street-plate [name]="name" />
+        }
+        <button
+          type="button"
+          class="btn btn-link"
+          [attr.aria-expanded]="choosingPlace()"
+          (click)="choosingPlace.set(!choosingPlace())"
+        >
+          {{ texts.ask.changePlace }}
+        </button>
+      </div>
+      @if (choosingPlace()) {
+        <app-place-chooser class="d-block mt-3" (placeChosen)="choosePlace($event)" />
+      }
+    </div>
+
+    <fieldset>
+      <legend class="form-label fs-6 fw-semibold">{{ texts.ask.reach }}</legend>
+      @for (km of reachesKm; track km) {
+        <div class="form-check py-2">
+          <input
+            class="form-check-input"
+            type="radio"
+            [id]="'reach-' + km"
+            [value]="km"
+            formControlName="reach_km"
+          />
+          <label class="form-check-label" [for]="'reach-' + km">
+            {{ texts.reaches[km] }},
+            <span class="text-secondary">{{ texts.ask.reachChoice(km) }}</span>
+          </label>
+        </div>
+      }
+    </fieldset>
+
+    <div>
+      <p class="text-danger" role="alert">{{ error() }}</p>
+      @if (isVisitor) {
+        <p class="text-secondary">{{ texts.question.signInFirst }}</p>
+      }
+      <button class="btn btn-primary" [disabled]="sending()">{{ texts.ask.publish }}</button>
+    </div>
+  </form>
+</div>
