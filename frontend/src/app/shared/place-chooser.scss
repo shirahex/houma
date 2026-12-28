@@ -1,0 +1,10 @@
+.district {
+  padding: 0;
+  border: 0;
+  background: none;
+
+  &:hover {
+    outline: 3px solid var(--bs-body-color);
+    outline-offset: 2px;
+  }
+}
