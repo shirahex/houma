@@ -17,6 +17,8 @@ class Question
   belongs_to :author, class_name: "User"
 
   index({ location: "2dsphere" })
+  # "Mes questions": the questions of one author, the newest first.
+  index({ author_id: 1, created_at: -1, _id: -1 })
 
   # Not stored: it depends on who is looking.
   attr_accessor :distance_m

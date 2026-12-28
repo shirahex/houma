@@ -4,7 +4,9 @@ Rails.application.routes.draw do
       resource :health, only: :show, controller: :health
       resources :users, only: :create
       resource :session, only: [ :create, :destroy ]
-      resource :me, only: :show, controller: :current_user
+      resource :me, only: :show, controller: :current_user do
+        resources :questions, only: :index, controller: :my_questions
+      end
       resources :questions, only: [ :index, :show, :create ] do
         get :similar, on: :collection, to: "similar_questions#index"
         resources :answers, only: [ :index, :create ]
