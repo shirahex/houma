@@ -1,15 +1,25 @@
-import { Component, inject } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { APP_NAME } from './core/app-name';
+import { NoticeBar } from './shared/notice-bar';
+import { SiteHeader } from './shared/site-header';
+import { TEXTS } from './shared/texts';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: '<router-outlet />',
+  imports: [NoticeBar, RouterOutlet, SiteHeader],
+  template: `
+    <button
+      type="button"
+      class="btn btn-dark visually-hidden-focusable position-absolute top-0 start-0 z-3 m-2"
+      (click)="content.focus()"
+    >
+      {{ texts.skip }}
+    </button>
+    <app-site-header />
+    <main #content tabindex="-1"><router-outlet /></main>
+    <app-notice-bar />
+  `,
 })
 export class App {
-  constructor() {
-    inject(Title).setTitle(APP_NAME);
-  }
+  protected readonly texts = TEXTS.nav;
 }

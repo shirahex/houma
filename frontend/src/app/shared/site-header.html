@@ -1,0 +1,44 @@
+<header class="d-flex align-items-center bg-white border-bottom">
+  <a class="brand title-font text-primary text-decoration-none me-auto" routerLink="/">
+    {{ appName }} <span lang="ar">{{ appNameInArabic }}</span>
+  </a>
+
+  <nav class="d-flex align-items-center" [attr.aria-label]="texts.label">
+    <a
+      class="around"
+      routerLink="/"
+      routerLinkActive="current"
+      ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >{{ texts.around }}</a
+    >
+    <a routerLink="/favoris" routerLinkActive="current" ariaCurrentWhenActive="page">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 20.5S3.5 15.4 3.5 9.3A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.7c0 6.1-8.5 11.2-8.5 11.2z"
+        />
+      </svg>
+      {{ texts.favorites }}
+    </a>
+    @if (user()) {
+      <button type="button" (click)="signOut()">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" />
+        </svg>
+        {{ texts.signOut }}
+      </button>
+    } @else {
+      <a routerLink="/connexion" routerLinkActive="current" ariaCurrentWhenActive="page">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20.5c0-4 3.6-6.3 8-6.3s8 2.3 8 6.3" />
+        </svg>
+        {{ texts.signIn }}
+      </a>
+    }
+  </nav>
+
+  <a class="btn btn-primary d-none d-lg-inline-block ms-2" routerLink="/questions/nouvelle">
+    {{ texts.ask }}
+  </a>
+</header>

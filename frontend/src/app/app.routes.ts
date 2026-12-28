@@ -1,3 +1,51 @@
 import { Routes } from '@angular/router';
+import { signedInGuard } from './core/sign-in-redirect';
+import { TEXTS } from './shared/texts';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: '',
+    pathMatch: 'full',
+    title: TEXTS.titles.around,
+    loadComponent: () => import('./features/feed/feed-page').then((file) => file.FeedPage),
+  },
+  {
+    path: 'questions/nouvelle',
+    title: TEXTS.titles.ask,
+    loadComponent: () => import('./features/ask/ask-page').then((file) => file.AskPage),
+  },
+  {
+    path: 'questions/:id',
+    title: TEXTS.titles.question,
+    loadComponent: () =>
+      import('./features/question/question-page').then((file) => file.QuestionPage),
+  },
+  {
+    path: 'favoris',
+    title: TEXTS.titles.favorites,
+    canActivate: [signedInGuard],
+    loadComponent: () =>
+      import('./features/favorites/favorites-page').then((file) => file.FavoritesPage),
+  },
+  {
+    path: 'lieu',
+    title: TEXTS.titles.place,
+    loadComponent: () => import('./features/place/place-page').then((file) => file.PlacePage),
+  },
+  {
+    path: 'connexion',
+    title: TEXTS.titles.signIn,
+    loadComponent: () => import('./features/auth/sign-in-page').then((file) => file.SignInPage),
+  },
+  {
+    path: 'inscription',
+    title: TEXTS.titles.signUp,
+    loadComponent: () => import('./features/auth/sign-up-page').then((file) => file.SignUpPage),
+  },
+  {
+    path: '**',
+    title: TEXTS.titles.notFound,
+    loadComponent: () =>
+      import('./features/not-found/not-found-page').then((file) => file.NotFoundPage),
+  },
+];

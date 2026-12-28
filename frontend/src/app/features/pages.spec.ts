@@ -1,0 +1,246 @@
+import { HttpTestingController } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { Notices } from '../core/notices';
+import { Session } from '../core/session';
+import { TEXTS } from '../shared/texts';
+import { AMINE, buildQuestion, refuse } from '../testing/fixtures';
+import { testProviders } from '../testing/providers';
+
+/** The pages as a person uses them: open an address, read, write, click. */
+describe('Pages', () => {
+  let harness: RouterTestingHarness;
+  let server: HttpTestingController;
+
+  beforeEach(async () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    TestBed.configureTestingModule({ providers: testProviders });
+    server = TestBed.inject(HttpTestingController);
+    harness = await RouterTestingHarness.create();
+  });
+
+  const page = () => harness.routeNativeElement!;
+  const text = () => page().textContent!.replace(/[ \n]+/g, ' ');
+
+  function answer(path: string, body: object | null): void {
+    server.expectOne((request) => request.url === `/api/v1${path}`).flush(body);
+  }
+
+  function write(selector: string, value: string): void {
+    const field = page().querySelector<HTMLInputElement | HTMLTextAreaElement>(selector)!;
+    field.value = value;
+    field.dispatchEvent(new Event('input'));
+  }
+
+  async function click(label: string): Promise<void> {
+    const found = [...page().querySelectorAll<HTMLElement>('button, a')].find((element) =>
+      element.textContent?.includes(label),
+    );
+    expect(found, `button "${label}"`).toBeDefined();
+    found!.click();
+    await harness.fixture.whenStable();
+  }
+
+  describe('Around me', () => {
+    it('shows the questions in the order of the server, with the marks they cross', async () => {
+      await harness.navigateByUrl('/');
+      answer('/questions', {
+        questions: [
+          buildQuestion({ id: 'a', title: 'Near', distance_m: 310 }),
+          buildQuestion({ id: 'b', title: 'Far', distance_m: 3_912, within_reach: false }),
+        ],
+        next_page: false,
+      });
+      await harness.fixture.whenStable();
+
+      expect([...page().querySelectorAll('h2')].map((h) => h.textContent?.trim())).toEqual([
+        'Near',
+        'Far',
+      ]);
+      expect([...page().querySelectorAll('.km')].map((mark) => mark.textContent)).toEqual([
+        '1 km',
+        '3 km',
+      ]);
+      expect(text()).toContain('3,9\u00a0km');
+      expect(text().split(TEXTS.feed.tooFar)).toHaveLength(2);
+    });
+
+    it('offers Casablanca when there is nothing around', async () => {
+      await harness.navigateByUrl('/');
+      answer('/questions', { questions: [], next_page: false });
+      await harness.fixture.whenStable();
+      expect(text()).toContain(TEXTS.feed.empty);
+
+      await click(TEXTS.feed.explore);
+
+      answer('/questions', { questions: [buildQuestion()], next_page: false });
+      await harness.fixture.whenStable();
+      expect(text()).toContain('Une pharmacie ouverte la nuit ?');
+    });
+
+    it('says what is wrong and tries again', async () => {
+      await harness.navigateByUrl('/');
+      refuse(server, '/questions', 503, 'service_unavailable');
+      await harness.fixture.whenStable();
+      expect(text()).toContain(TEXTS.errors['service_unavailable']);
+
+      await click(TEXTS.common.retry);
+
+      server.expectOne((request) => request.url === '/api/v1/questions');
+    });
+  });
+
+  describe('Ask', () => {
+    it('keeps the draft of a visitor who signs in, then publishes it', async () => {
+      await harness.navigateByUrl('/questions/nouvelle');
+      write('#title', 'Où est le marché ?');
+      write('#content', 'Je cherche des légumes.');
+      await click(TEXTS.ask.publish);
+      expect(TestBed.inject(Router).url).toBe('/connexion?retour=%2Fquestions%2Fnouvelle');
+
+      write('#email', 'amine@example.com');
+      write('#password', 'a long password');
+      await click(TEXTS.auth.signIn);
+      answer('/session', AMINE);
+      await harness.fixture.whenStable();
+      expect(TestBed.inject(Router).url).toBe('/questions/nouvelle');
+      expect(page().querySelector<HTMLInputElement>('#title')!.value).toBe('Où est le marché ?');
+
+      await click(TEXTS.ask.publish);
+      const request = server.expectOne('/api/v1/questions');
+      expect(request.request.body).toEqual({
+        title: 'Où est le marché ?',
+        content: 'Je cherche des légumes.',
+        place_name: 'Centre-ville',
+        location: { lat: 33.59062, lng: -7.61391 },
+        reach_km: 10,
+      });
+    });
+
+    it('shows the missing fields and sends nothing', async () => {
+      TestBed.inject(Session).start(AMINE);
+      await harness.navigateByUrl('/questions/nouvelle');
+
+      await click(TEXTS.ask.publish);
+
+      expect(text().split(TEXTS.fieldErrors['blank'])).toHaveLength(3);
+      expect(document.activeElement?.id ?? '').toBe('title');
+      server.expectNone('/api/v1/questions');
+    });
+  });
+
+  describe('Question', () => {
+    async function open(changes = {}): Promise<void> {
+      await harness.navigateByUrl('/questions/q1');
+      answer('/questions/q1', buildQuestion(changes));
+      answer('/questions/q1/answers', { answers: [], next_page: false });
+      await harness.fixture.whenStable();
+    }
+
+    it('adds my answer to the list', async () => {
+      TestBed.inject(Session).start(AMINE);
+      await open();
+      expect(text()).toContain(TEXTS.question.noAnswer);
+
+      write('#answer', 'Oui, au coin de la rue.');
+      await click(TEXTS.question.publish);
+      answer('/questions/q1/answers', {
+        id: 'a1',
+        content: 'Oui, au coin de la rue.',
+        distance_m: 0,
+        author: AMINE,
+        created_at: new Date().toISOString(),
+      });
+      await harness.fixture.whenStable();
+
+      expect(page().querySelector('app-answer-item')!.textContent).toContain(
+        'Oui, au coin de la rue.',
+      );
+      expect(text()).toContain(TEXTS.question.fromVeryClose);
+    });
+
+    it('explains the reach in place of the form when the person is too far', async () => {
+      await open({ reach_km: 1, within_reach: false });
+
+      expect(page().querySelector('#answer')).toBeNull();
+      expect(text()).toContain(TEXTS.question.tooFar(1));
+      expect(text()).toContain('Ma rue, 1\u00a0km');
+    });
+
+    it('says when the question does not exist', async () => {
+      await harness.navigateByUrl('/questions/unknown');
+      refuse(server, '/questions/unknown', 404, 'not_found');
+      await harness.fixture.whenStable();
+
+      expect(text()).toContain(TEXTS.errors['not_found']);
+    });
+  });
+
+  describe('Favorites', () => {
+    it('asks a visitor to sign in first', async () => {
+      await harness.navigateByUrl('/favoris');
+
+      expect(TestBed.inject(Router).url).toBe('/connexion?retour=%2Ffavoris');
+    });
+
+    it('removes a favorite, and puts it back in its place with undo', async () => {
+      TestBed.inject(Session).start(AMINE);
+      await harness.navigateByUrl('/favoris');
+      const questions = ['a', 'b', 'c'].map((id) =>
+        buildQuestion({ id, title: id, favorite: true }),
+      );
+      answer('/favorites', { questions, next_page: false });
+      await harness.fixture.whenStable();
+      const titles = () => [...page().querySelectorAll('h2')].map((h) => h.textContent?.trim());
+
+      page().querySelectorAll<HTMLElement>('app-like-button button')[1].click();
+      answer('/questions/b/favorite', null);
+      await harness.fixture.whenStable();
+      expect(titles()).toEqual(['a', 'c']);
+
+      TestBed.inject(Notices).current()!.action!.run();
+      answer('/questions/b/favorite', null);
+      await harness.fixture.whenStable();
+      expect(titles()).toEqual(['a', 'b', 'c']);
+    });
+  });
+
+  describe('Accounts', () => {
+    it('gives one message for a wrong email or password', async () => {
+      await harness.navigateByUrl('/connexion');
+      write('#email', 'amine@example.com');
+      write('#password', 'wrong');
+      await click(TEXTS.auth.signIn);
+      refuse(server, '/session', 401, 'invalid_credentials');
+      await harness.fixture.whenStable();
+
+      expect(text()).toContain(TEXTS.errors['invalid_credentials']);
+    });
+
+    it('shows under the field that an email is already used', async () => {
+      await harness.navigateByUrl('/inscription');
+      write('#email', 'amine@example.com');
+      write('#password', 'a long password');
+      await click(TEXTS.auth.signUp);
+      refuse(server, '/users', 409, 'email_taken', { email: [{ code: 'taken' }] });
+      await harness.fixture.whenStable();
+
+      expect(page().querySelector('#email-error')!.textContent).toContain(
+        TEXTS.fieldErrors['taken'],
+      );
+    });
+
+    it('never sends the person to another site after signing in', async () => {
+      await harness.navigateByUrl('/connexion?retour=%2F%2Fevil.example');
+      write('#email', 'amine@example.com');
+      write('#password', 'a long password');
+      await click(TEXTS.auth.signIn);
+      answer('/session', AMINE);
+      await harness.fixture.whenStable();
+
+      expect(TestBed.inject(Router).url).toBe('/');
+    });
+  });
+});
