@@ -114,13 +114,21 @@ export const FRENCH_PAGES: readonly InfoPageContent[] = [
         paragraphs: [
           'Votre email, votre mot de passe sous une forme chiffrée qui ne permet pas de le relire, et votre prénom ou pseudo si vous en donnez un.',
           'Vos questions avec leur lieu, vos réponses, et vos favoris.',
-          'Le journal technique du serveur garde les pages demandées et les adresses IP. Les emails, les mots de passe, les positions et les recherches en sont retirés.',
+          "Le journal technique de l'application garde les pages demandées et les adresses IP. Les emails, les mots de passe, les positions et les recherches en sont retirés.",
+        ],
+      },
+      {
+        title: 'Où sont les données',
+        paragraphs: [
+          'En ligne, sur houma-six.vercel.app, le site est hébergé par Vercel, et les données sont dans une base MongoDB Atlas à Francfort, en Allemagne.',
+          "Vercel reçoit chaque demande avec son adresse IP. Il garde aussi, pendant une heure, l'adresse complète des demandes, qui contient la position utilisée pour trier les questions et les mots d'une recherche.",
+          'Quand une personne lance le site sur son propre ordinateur, les données et le journal restent sur cet ordinateur.',
         ],
       },
       {
         title: 'Votre position',
         paragraphs: [
-          "Elle est envoyée au serveur pour trier les questions et vérifier que vous êtes assez proche pour répondre. Elle n'est pas enregistrée. Avec une réponse, le serveur garde seulement la distance, arrondie à 100\u00a0m.",
+          "Elle est envoyée au serveur pour trier les questions et vérifier que vous êtes assez proche pour répondre. Elle n'est pas enregistrée dans la base de données. Avec une réponse, le serveur garde seulement la distance, arrondie à 100\u00a0m.",
         ],
       },
       {
@@ -148,7 +156,7 @@ export const FRENCH_PAGES: readonly InfoPageContent[] = [
       {
         title: 'Supprimer vos données',
         paragraphs: [
-          'Le site ne permet pas encore de supprimer un compte. Dans cette version de démonstration, toutes les données sont sur la machine où le site est lancé.',
+          'Le site ne permet pas encore de supprimer un compte, en ligne comme sur un ordinateur. Sur votre propre ordinateur, vous pouvez effacer toutes les données avec la commande donnée dans le README.',
         ],
       },
     ],
@@ -198,7 +206,8 @@ export const FRENCH_PAGES: readonly InfoPageContent[] = [
       {
         title: 'Hébergement',
         paragraphs: [
-          "Cette version n'est pas hébergée sur Internet : elle fonctionne sur l'ordinateur de la personne qui la lance.",
+          'La version en ligne, houma-six.vercel.app, est hébergée par Vercel. Ses données sont sur MongoDB Atlas, à Francfort, en Allemagne.',
+          'Le code est public : chacun peut aussi lancer le site sur son propre ordinateur. Il fonctionne alors sur cet ordinateur, avec ses propres données, sans Vercel ni MongoDB Atlas.',
         ],
       },
       {

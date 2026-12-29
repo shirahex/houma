@@ -108,13 +108,21 @@ export const ENGLISH_PAGES: readonly InfoPageContent[] = [
         paragraphs: [
           'Your email, your password in an encrypted form that cannot be read back, and your first name or nickname if you give one.',
           'Your questions with their place, your answers, and your favorites.',
-          'The technical log of the server keeps the pages requested and the IP addresses. Emails, passwords, positions and searches are removed from it.',
+          'The technical log of the application keeps the pages requested and the IP addresses. Emails, passwords, positions and searches are removed from it.',
+        ],
+      },
+      {
+        title: 'Where the data is',
+        paragraphs: [
+          'Online, at houma-six.vercel.app, the site is hosted by Vercel, and the data is in a MongoDB Atlas database in Frankfurt, Germany.',
+          'Vercel receives each request with its IP address. It also keeps, for one hour, the complete address of the requests, which contains the position used to sort the questions and the words of a search.',
+          'When somebody starts the site on their own computer, the data and the log stay on this computer.',
         ],
       },
       {
         title: 'Your position',
         paragraphs: [
-          'It is sent to the server to sort the questions and check that you are close enough to answer. It is not stored. With an answer, the server only keeps the distance, rounded to 100\u00a0m.',
+          'It is sent to the server to sort the questions and check that you are close enough to answer. It is not stored in the database. With an answer, the server only keeps the distance, rounded to 100\u00a0m.',
         ],
       },
       {
@@ -142,7 +150,7 @@ export const ENGLISH_PAGES: readonly InfoPageContent[] = [
       {
         title: 'Deleting your data',
         paragraphs: [
-          'The site does not let you delete an account yet. In this demonstration version, all the data is on the machine where the site is started.',
+          'The site does not let you delete an account yet, online or on a computer. On your own computer, you can erase all the data with the command given in the README.',
         ],
       },
     ],
@@ -190,7 +198,8 @@ export const ENGLISH_PAGES: readonly InfoPageContent[] = [
       {
         title: 'Hosting',
         paragraphs: [
-          'This version is not hosted on the Internet: it runs on the computer of the person who starts it.',
+          'The online version, houma-six.vercel.app, is hosted by Vercel. Its data is on MongoDB Atlas, in Frankfurt, Germany.',
+          'The code is public, so anybody can also start the site on their own computer. It then runs on this computer, with its own data, and without Vercel or MongoDB Atlas.',
         ],
       },
       {
