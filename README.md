@@ -242,4 +242,4 @@ GitHub Actions runs all of them, and starts the app with the same command as abo
 - **An account cannot be deleted by its owner.** The privacy page says it. A real launch would need it first, with a review of the legal pages by a professional.
 - **The search compares the 100 closest questions one by one.** With many more, I would store the 1024 numbers of each question and use a vector index.
 - **The free images of OpenStreetMap are not made for heavy traffic.** I would use a paid provider, with one address to change.
-- **Not tested with a screen reader or on a real phone.** I tested the keyboard, the contrast and a 360 px screen in a desktop browser.
+- **Not tested with a screen reader.** I tested the keyboard, the contrast, a 360 px screen and a real phone.
