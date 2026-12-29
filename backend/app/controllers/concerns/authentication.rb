@@ -22,4 +22,11 @@ module Authentication
   def require_sign_in
     render_error(:sign_in_required, "Sign in to continue.", status: :unauthorized) unless current_user
   end
+
+  def refuse_locked_account
+    return if AccountPolicy.new(current_user).change_allowed?
+
+    render_error(:demo_account, "The name and the password of a demo account cannot be changed online.",
+                 status: :forbidden)
+  end
 end

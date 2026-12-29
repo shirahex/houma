@@ -231,6 +231,8 @@ export const ENGLISH: typeof FRENCH = {
     validation_failed: 'Some fields need a correction.',
     email_taken: 'This email already has an account.',
     too_far: 'You are too far to answer this question.',
+    demo_account:
+      'All the visitors share this demo account, so its name and its password cannot be changed.',
     not_found: 'This question does not exist, or no longer exists.',
   },
   fieldErrors: {

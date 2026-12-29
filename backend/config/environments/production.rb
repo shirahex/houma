@@ -11,4 +11,5 @@ Rails.application.configure do
   config.logger = ActiveSupport::TaggedLogging.logger($stdout)
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
   config.active_support.report_deprecations = false
+  config.x.lock_demo_accounts = true
 end

@@ -122,4 +122,69 @@ RSpec.describe "My account" do
       expect(response).to have_http_status(:unauthorized)
     end
   end
+
+  describe "a demo account, whose password is public" do
+    let(:locked) { true }
+    let(:demo_user) { create_user(email: "amine@houma.example", display_name: "Amine") }
+
+    around do |example|
+      Rails.configuration.x.lock_demo_accounts = locked
+      example.run
+    ensure
+      Rails.configuration.x.lock_demo_accounts = false
+    end
+
+    def change_name
+      patch "/api/v1/me", params: { display_name: "Somebody else" }, as: :json
+    end
+
+    def change_password
+      patch "/api/v1/me/password",
+            params: { current_password: ApiHelpers::PASSWORD, password: "another long password" }, as: :json
+    end
+
+    it "keeps its name online" do
+      sign_in_as(demo_user)
+
+      change_name
+
+      expect(response).to have_http_status(:forbidden)
+      expect(json.dig("error", "code")).to eq("demo_account")
+      expect(demo_user.reload.display_name).to eq("Amine")
+    end
+
+    it "keeps its password online" do
+      sign_in_as(demo_user)
+
+      change_password
+
+      expect(response).to have_http_status(:forbidden)
+      expect(json.dig("error", "code")).to eq("demo_account")
+      expect(demo_user.reload.authenticate(ApiHelpers::PASSWORD)).to be_truthy
+    end
+
+    it "does not lock the other accounts" do
+      sign_in_as(create_user)
+
+      change_name
+      expect(response).to have_http_status(:ok)
+
+      change_password
+      expect(response).to have_http_status(:no_content)
+    end
+
+    context "when the app runs on a laptop" do
+      let(:locked) { false }
+
+      it "can change" do
+        sign_in_as(demo_user)
+
+        change_name
+        expect(response).to have_http_status(:ok)
+
+        change_password
+        expect(response).to have_http_status(:no_content)
+      end
+    end
+  end
 end

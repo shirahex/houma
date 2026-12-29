@@ -187,6 +187,17 @@ describe('Pages', () => {
       expect(TestBed.inject(Notices).current()!.text).toBe(TEXTS.profile.nameSaved);
     });
 
+    it('explains why the name of a demo account does not change', async () => {
+      TestBed.inject(Session).start(AMINE);
+      await harness.navigateByUrl('/profil');
+      write('#display-name', 'Somebody else');
+      await click(TEXTS.profile.saveName);
+      refuse(server, '/me', 403, 'demo_account');
+
+      expect(TestBed.inject(Notices).current()!.text).toBe(TEXTS.errors['demo_account']);
+      expect(TestBed.inject(Session).user()!.display_name).toBe('Amine');
+    });
+
     it('says under the field that the current password is wrong', async () => {
       TestBed.inject(Session).start(AMINE);
       await harness.navigateByUrl('/profil');

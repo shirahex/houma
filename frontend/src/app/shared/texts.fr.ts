@@ -238,6 +238,8 @@ export const FRENCH = {
     validation_failed: 'Certains champs sont à corriger.',
     email_taken: 'Un compte existe déjà avec cet email.',
     too_far: 'Vous êtes trop loin pour répondre à cette question.',
+    demo_account:
+      'Tous les visiteurs partagent ce compte de démonstration : son nom et son mot de passe ne peuvent pas être changés.',
     not_found: "Cette question n'existe pas ou n'existe plus.",
   } as Record<string, string>,
   fieldErrors: {

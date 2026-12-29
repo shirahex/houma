@@ -18,5 +18,8 @@ module Houma
                                         secure: Rails.env.production?
     config.middleware.use ActionDispatch::Cookies
     config.middleware.use config.session_store, config.session_options
+
+    # Read by AccountPolicy. Production turns it on.
+    config.x.lock_demo_accounts = false
   end
 end

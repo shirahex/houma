@@ -24,6 +24,7 @@ Every error has the same shape. `code` is stable and made for programs, `message
 | 401 | `sign_in_required` | The route needs an account |
 | 401 | `invalid_credentials` | Wrong email or wrong password, the answer does not say which |
 | 403 | `too_far` | The person is outside the reach of the question |
+| 403 | `demo_account` | Online only: the name and the password of the two demo accounts cannot be changed |
 | 404 | `not_found` | Nothing has this id |
 | 409 | `email_taken` | The email already has an account |
 | 415 | `json_required` | A `POST` without `Content-Type: application/json` |

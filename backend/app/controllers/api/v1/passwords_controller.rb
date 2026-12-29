@@ -1,7 +1,7 @@
 module Api
   module V1
     class PasswordsController < ApplicationController
-      before_action :require_sign_in
+      before_action :require_sign_in, :refuse_locked_account
       # Somebody who finds an open computer must not be able to guess the password.
       rate_limit to: 10, within: 3.minutes, by: -> { current_user.id.to_s }
 
