@@ -43,12 +43,12 @@ If you are not in Casablanca, choose a district on the first screen. The map nee
 | 7, 8 | List my favorites, remove one | "Mes favoris", with undo |
 | 9 | Show the questions on a map | "Questions", then "Carte" on a phone |
 
-Everything is done. These were added:
+All nine work, including the three optional ones. I also added:
 
 - **A first page** that explains the idea with real data: the five nearest questions live in the five houses of a street, and a ruler shows who can answer.
 - **"Mes questions"**, to come back to what I asked and read the answers.
 - **A profile page:** day or night, language, usual reach of my questions, my place, my name and my password.
-- **The pages of a real site:** about, frequent questions, contact, privacy, terms and legal notice. They describe what the code really does.
+- **Information pages:** about, frequent questions, contact, privacy, terms and legal notice. They describe what the code does with the data.
 - **[Search](#search)**, with half a word, a mistake or another language: "cour" finds "cours", "plombier" finds "بلومبي" and "صيدلية" finds a question written in French.
 - **[Similar questions](#similar-questions)** while someone writes a title.
 
@@ -131,9 +131,9 @@ My first version compared only the meaning. It could not find "cours" in a title
 | Recall of the sure results | 0.51 | 0.51 | 0.48 |
 
 - **Darija in Latin letters is still weak**, above all in a sentence like "bghit nt3llem n3oum" (I want to learn to swim).
-- **The page is careful.** Its sure results contain only half of the good questions. The model sorts well, but its score does not separate a good answer from a bad one, so the others can only appear under "the closest".
+- **The sure results contain only half of the good questions.** The model puts the questions in a good order, but its score does not separate a good answer from a bad one. The others can only appear under "the closest".
 - I tried five models with the searches of the choice. A bigger version of the first model and a small E5 were not better. A model that reads the search and the question together (a reranker) was not better either, and took about 5 seconds to read 40 questions.
-- The searches were written with an AI assistant and there are few of them. These numbers show a direction, not a guarantee.
+- The searches are invented, not typed by real users, and 63 is a small number. Real searches could give other results.
 
 With the service started:
 
@@ -149,7 +149,7 @@ While someone writes the title of a question, the app shows up to three question
 
 The service compares the new title with the titles of the 100 closest questions within 10 km. If it is off or slow, the form works the same and shows no error.
 
-The test has 48 pairs of questions, written with an AI assistant, half with the same meaning and half close but different ("a pharmacy open at night" and "a bakery open at night"). One half of the pairs chose the threshold, 0.72. The other half measured it:
+The test has 48 invented pairs of questions, half with the same meaning and half close but different ("a pharmacy open at night" and "a bakery open at night"). One half of the pairs chose the threshold, 0.72. The other half measured it:
 
 | Pairs measured | Precision | Recall |
 |---|---|---|
@@ -157,7 +157,7 @@ The test has 48 pairs of questions, written with an AI assistant, half with the 
 | Without Darija (16) | 0.86 | 0.75 |
 | With Darija (8) | 0.33 | 0.25 |
 
-It is weak in Darija. The model was chosen for the search: with the first model this feature had a precision of 0.75 and a recall of 0.50, and it was better in Darija (0.50 and 0.50). I kept one model for both, because two would need much more memory. The threshold has the best F0.5 on the first half, because a wrong suggestion disturbs more than a missing one. The test is small: these numbers show a direction, not a guarantee.
+It is weak in Darija. The model was chosen for the search: with the first model this feature had a precision of 0.75 and a recall of 0.50, and it was better in Darija (0.50 and 0.50). I kept one model for both, because two would need much more memory. The threshold has the best F0.5 on the first half, because a wrong suggestion disturbs more than a missing one. With only 24 pairs measured, one pair more or less changes these numbers a lot.
 
 ```
 docker compose run --build --rm ai python -m evaluation.evaluate
@@ -167,7 +167,7 @@ docker compose run --build --rm ai python -m evaluation.evaluate
 
 `docker compose up` runs Angular with its development server and Rails in development mode, so a change in the code is visible at once.
 
-The [Dockerfile](Dockerfile) at the root builds the version for the internet, in one image: Rails in production mode gives the API and the files built by Angular, at one address. It runs anywhere Docker does. On Vercel, [vercel.json](vercel.json) uses it for `/api` only, and the network of Vercel sends the files of Angular. Vercel stops Rails after five minutes without a visitor. The database is on MongoDB Atlas. The secret key and the address of the database are typed in Vercel, never in the code.
+The [Dockerfile](Dockerfile) at the root builds the version for the internet, in one image: Rails in production mode gives the API and the files built by Angular, at one address. On Vercel, [vercel.json](vercel.json) uses it for `/api` only, and the network of Vercel sends the files of Angular. Vercel stops Rails after five minutes without a visitor. The database is on MongoDB Atlas. The secret key and the address of the database are typed in Vercel, never in the code.
 
 The model of the search by meaning needs about 1 GB of memory, so the online version searches the words only, and the page says how to try the AI on a laptop.
 
@@ -234,7 +234,7 @@ GitHub Actions runs all of them, and starts the app with the same command as abo
 
 ## Limits, and what I would do next
 
-- **A position can be faked.** The browser sends it, and a place can also be chosen by hand. The server checks the distance, not the truth. I would compare with the city of the IP address and limit how fast a person can move.
+- **A position can be faked.** The browser sends it, and a place can also be chosen by hand. The server checks the distance, but it cannot check the position itself. I would compare with the city of the IP address and limit how fast a person can move.
 - **A like and its counter are two writes.** If the server stops between them, the counter is wrong by one. A MongoDB transaction would fix it, but it needs a replica set.
 - **Signing out deletes the cookie of the browser.** A copy of the cookie would still work, because the server keeps no list of sessions. I would store the sessions in MongoDB.
 - **There is no email confirmation and no "forgot password".** Both need an email service.
