@@ -25,6 +25,8 @@ The app starts with 40 invented questions in Casablanca and Rabat, and two demo 
 | `amine@houma.example` | `houma-demo` | Has just arrived, asks questions, has favorites |
 | `salma@houma.example` | `houma-demo` | Lives in Gauthier, answers |
 
+Online, everybody shares these two accounts, so their name and their password cannot be changed.
+
 If you are not in Casablanca, choose a district on the first screen. The map needs an internet connection for its background.
 
 - Port 4200 is busy: copy `.env.example` to `.env` and change `WEB_PORT`.
@@ -237,6 +239,8 @@ GitHub Actions runs all of them, and starts the app with the same command as abo
 - **A position can be faked.** The browser sends it, and a place can also be chosen by hand. The server checks the distance, but it cannot check the position itself. I would compare with the city of the IP address and limit how fast a person can move.
 - **A like and its counter are two writes.** If the server stops between them, the counter is wrong by one. A MongoDB transaction would fix it, but it needs a replica set.
 - **Signing out deletes the cookie of the browser.** A copy of the cookie would still work, because the server keeps no list of sessions. I would store the sessions in MongoDB.
+- **The sign-up tells if an email already has an account.** The sign-in gives the same answer for an unknown email and a wrong password, but the sign-up says that the email is taken, so somebody can test an address. I would always give the same answer and send the rest by email, which needs an email service.
+- **Online, Vercel keeps the complete address of the requests for one hour.** This address contains the position and the words of a search. Rails removes them from its own log. I would send them in the body of the request.
 - **There is no email confirmation and no "forgot password".** Both need an email service.
 - **Nothing can be edited, deleted or reported** by the users. This comes before opening the app to the public.
 - **An account cannot be deleted by its owner.** The privacy page says it. A real launch would need it first, with a review of the legal pages by a professional.
